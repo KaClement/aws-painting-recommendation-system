@@ -1,0 +1,3 @@
+typing
+pydantic
+PyMySQL
