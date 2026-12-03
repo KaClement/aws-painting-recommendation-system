@@ -1,3 +1,7 @@
 typing
 pydantic
 PyMySQL
+requests
+pandas
+python-dotenv
+jupyterlab
