@@ -1,7 +1,4 @@
-typing
 pydantic
-PyMySQL
-requests
-pandas
-python-dotenv
-jupyterlab
+fastapi[standard]
+fastapi
+sqlalchemy

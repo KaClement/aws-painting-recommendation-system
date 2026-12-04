@@ -1,6 +1,0 @@
-id:          finance.net_revenue
-domain:      finance
-
-description: Subscription money kept, in USD. Paid orders minus refunded orders.
-measure:     amount_usd
-synonyms:    [net revenue, subscription revenue]
