@@ -2,3 +2,5 @@ pydantic
 fastapi[standard]
 fastapi
 sqlalchemy
+psycopg[binary]
+pandas
