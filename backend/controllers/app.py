@@ -6,6 +6,16 @@ from pydantic import BaseModel
 app = FastAPI()
 
 @app.get("/")
-async def get_movie(query: str): 
-    return query
+async def get_paintings():
+    return {"message" : "Welcome on the homepage"}
+
+@app.post("/")
+async def like_paintings():
+    pass
+
+@app.get("/")
+async def recommend_paintings():
+    pass
+
+
 
