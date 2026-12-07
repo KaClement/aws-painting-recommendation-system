@@ -1,21 +1,24 @@
-from fastapi import FastAPI
-from typing import Any, Annotated
-from pydantic import BaseModel
+from typing import Annotated
+
+from fastapi import Depends, FastAPI
+from sqlalchemy.orm import Session
+
+from backend.config.db import get_session
+from backend.repositories.painting_repository import PaintingRepository
+from backend.views.schemas import PaintingOut
 
 
 app = FastAPI()
 
-@app.get("/")
-async def get_paintings():
-    return {"message" : "Welcome on the homepage"}
-
-@app.post("/")
-async def like_paintings():
-    pass
-
-@app.get("/")
-async def recommend_paintings():
-    pass
+def get_painting_repository(session: Annotated[Session, Depends(get_session)],) -> PaintingRepository:
+    return PaintingRepository(session)
 
 
+@app.get("/paintings", response_model=list[PaintingOut])
+def get_paintings_by_style(
+    style: str,
+    repo: Annotated[PaintingRepository, Depends(get_painting_repository)],
+    limit: int = 20,
+):
+    return repo.find_by_style(style, limit)
 
