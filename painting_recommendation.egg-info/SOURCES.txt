@@ -1,0 +1,13 @@
+README.md
+pyproject.toml
+backend/app.py
+backend/config/db.py
+backend/controllers/app.py
+backend/models/models.py
+backend/repositories/painting_repository.py
+backend/views/schemas.py
+painting_recommendation.egg-info/PKG-INFO
+painting_recommendation.egg-info/SOURCES.txt
+painting_recommendation.egg-info/dependency_links.txt
+painting_recommendation.egg-info/top_level.txt
+scripts/load_csv.py

@@ -18,7 +18,15 @@ def get_painting_repository(session: Annotated[Session, Depends(get_session)],) 
 def get_paintings_by_style(
     style: str,
     repo: Annotated[PaintingRepository, Depends(get_painting_repository)],
-    limit: int = 20,
+    limit: int = 10,
 ):
     return repo.find_by_style(style, limit)
 
+
+@app.get("/artists", response_model=list[PaintingOut])
+def get_paintings_by_artist_name(
+    full_name : str,
+    repo: Annotated[PaintingRepository, Depends(get_painting_repository)],
+    limit: int = 10,
+):
+    return repo.find_by_artist(full_name,limit)

@@ -36,6 +36,3 @@ class Museum(Base):
     address: Mapped[str | None] = mapped_column(String())
     city: Mapped[str | None] = mapped_column(String())
 
-
-    
-

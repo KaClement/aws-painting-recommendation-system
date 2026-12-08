@@ -12,7 +12,7 @@ class PaintingBase(BaseModel):
     artist_id: int
     style: str | None = None
     size: str | None = None
-    museum_id: int
+    museum_id: int | None = None
     link: HttpUrl | None = None
     subject: str | None = Field(default=None, examples=["war"])
 
