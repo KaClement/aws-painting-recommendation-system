@@ -14,7 +14,12 @@ def get_painting_repository(session: Annotated[Session, Depends(get_session)],) 
     return PaintingRepository(session)
 
 
-@app.get("/paintings", response_model=list[PaintingOut])
+@app.get("/paintings/{name}", response_model=list[PaintingOut])
+def get_painting_by_name(name:str, repo: Annotated[PaintingRepository, Depends(get_painting_repository)], limit: int =10):
+    return repo.find_by_name(name)
+
+
+@app.get("/paintings/{style}", response_model=list[PaintingOut])
 def get_paintings_by_style(
     style: str,
     repo: Annotated[PaintingRepository, Depends(get_painting_repository)],

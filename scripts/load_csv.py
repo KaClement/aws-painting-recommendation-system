@@ -24,7 +24,12 @@ def read(name: str, columns: list[str]) -> pd.DataFrame:
 
 
 def to_rows(df: pd.DataFrame) -> list[dict]:
-    """DataFrame -> list of dicts, with NaN replaced by None (SQL NULL)."""
+    """DataFrame -> list of dicts, with NaN replaced by None (SQL NULL).
+
+    Ids are string columns (Wikidata QIDs), so the CSV integer ids become "123".
+    """
+    ids = [c for c in df.columns if c.endswith("_id")]
+    df = df.astype({c: "string" for c in ids})
     return df.astype(object).where(df.notna(), None).to_dict("records")
 
 

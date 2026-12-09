@@ -18,18 +18,22 @@ class PaintingRepository:
 
     """ FIND BY ... """
 
-    def find_by_id()->Painting:
-        pass
+    def find_by_name(self, name: str)->list[Painting]:
+        stmt = (
+            select(Painting)
+            .where(Painting.name == name)
+            .order_by(Painting.name)
 
-    def find_by_name()->list[Painting]:
-        pass
- 
-    def find_by_style(self, style: str, limit: int=20)-> list[Painting]:
+
+        )
+        return list(self.session.scalars(stmt))
+
+
+    def find_by_style(self, style: str)-> list[Painting]:
         stmt = (
             select(Painting)
             .where(Painting.style == style)
             .order_by(Painting.name)
-            .limit(limit)
         )
         return list(self.session.scalars(stmt))
 
