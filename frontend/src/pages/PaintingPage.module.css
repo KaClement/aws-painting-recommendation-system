@@ -9,35 +9,43 @@
 
 /* Stage: the painting on a darker band */
 .stage {
+  --logo-bg: var(--bg-deep);
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - var(--bar-h, 84px));
+  min-height: 320px;
   background: var(--bg-deep);
-  padding-bottom: 40px;
+  padding-bottom: 16px;
 }
 
 .stageBar {
+  padding: 8px var(--gutter);
+}
+
+/* Share / full screen: bottom-right corner of the painting, on hover. */
+.imageTools {
+  position: absolute;
+  right: calc(var(--gutter) + 12px);
+  bottom: 12px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-block: 16px 24px;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 160ms ease, transform 160ms ease;
 }
 
-.back {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  font-size: 15px;
-  color: var(--text-soft);
-  text-decoration: none;
+.imageWrap:hover .imageTools,
+.imageTools:focus-within {
+  opacity: 1;
+  transform: none;
 }
 
-.back:hover {
-  color: var(--text);
-}
-
-.stageTools {
-  display: flex;
-  gap: 4px;
+/* Touch screens have no hover: keep them visible. */
+@media (hover: none) {
+  .imageTools {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .iconButton {
@@ -46,21 +54,24 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 0;
-  border-radius: var(--radius);
-  background: transparent;
-  color: var(--text-soft);
-}
-
-.iconButton:hover {
-  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--bg-deep) 72%, transparent);
+  backdrop-filter: blur(6px);
   color: var(--text);
 }
 
+.iconButton:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .imageWrap {
+  position: relative;
   width: 100%;
-  max-width: 900px;
-  height: min(600px, 70vh);
+  max-width: 1400px;
+  flex: 1 1 auto;
+  min-height: 0;
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
@@ -72,27 +83,42 @@
   background: #000;
 }
 
+.imageWrap:fullscreen .imageTools {
+  right: 16px;
+  bottom: 16px;
+}
+
 .image {
   width: 100%;
   height: 100%;
   border-radius: 4px;
 }
 
-/* Sticky action bar */
+/* Action bar, "Gilt frame": a double gold rule on top, echoing the logo. */
 .actionBar {
   position: sticky;
   top: 0;
   z-index: 10;
   background: var(--surface-bar);
+  border-top: 1px solid var(--accent);
   border-bottom: 1px solid var(--line);
+}
+
+.actionBar::before {
+  content: "";
+  position: absolute;
+  inset: 3px 0 auto;
+  height: 1px;
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+  pointer-events: none;
 }
 
 .actionBarInner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 16px;
-  padding-block: 14px;
+  gap: 8px 20px;
+  padding-block: 14px 12px;
 }
 
 .titleBlock {
@@ -105,16 +131,28 @@
 
 .title {
   margin: 0;
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.05;
+  text-wrap: balance;
 }
 
 .byline {
   margin: 0;
-  font-size: 15px;
+  font-size: 14px;
   color: var(--muted);
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .artistName {
@@ -125,82 +163,469 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 
+.anchor {
+  position: relative;
+}
+
+/* Text buttons in small caps; a gold underline marks "on". */
 .toggle {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 11px;
   border: 0;
-  border-radius: var(--radius);
   background: transparent;
   color: var(--muted);
-  font-size: 14px;
-  transition: background 120ms ease, color 120ms ease;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: color 120ms ease;
+}
+
+.toggle::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  bottom: 6px;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 160ms ease;
 }
 
 .toggle:hover {
-  background: var(--surface);
   color: var(--text);
 }
 
 .toggle[aria-pressed="true"] {
-  background: var(--line);
   color: var(--accent);
 }
 
-.iconOnly {
-  width: 44px;
-  padding: 0;
-  justify-content: center;
+.toggle[aria-pressed="true"]::after {
+  transform: scaleX(1);
 }
 
 .divider {
   width: 1px;
-  height: 28px;
-  margin: 0 6px;
+  height: 26px;
+  margin: 0 8px;
+  background: var(--line-strong);
+}
+
+/* Popovers (Seen details, lists) */
+.popTitle {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--accent);
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+}
+
+.segmented button {
+  min-height: 40px;
+  border: 0;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 14px;
+}
+
+.segmented button + button {
+  border-left: 1px solid var(--line-strong);
+}
+
+.segmented button[aria-checked="true"] {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.field input,
+.newList input {
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+
+.popDone {
+  align-self: flex-end;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.listChoices {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.listChoices button {
+  width: 100%;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  text-align: left;
+  font-size: 14px;
+}
+
+.listChoices button:hover {
   background: var(--line);
 }
 
-.reviewButton {
-  min-height: 44px;
-  padding: 0 18px;
-  border: 0;
-  border-radius: var(--radius);
-  background: var(--accent);
+.check {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
   color: var(--on-accent);
-  font-size: 14px;
-  font-weight: 600;
 }
 
-.reviewButton:hover {
-  background: var(--accent-hover);
+.listChoices button[aria-pressed="true"] .check {
+  border-color: var(--accent);
+  background: var(--accent);
 }
 
-/* Content */
-.content {
+.listName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.listCount {
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.newList {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 48px;
+  gap: 6px;
+}
+
+.newList input {
+  flex: 1;
+  min-width: 0;
+}
+
+.newList button {
+  width: 40px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--accent);
+}
+
+.newList button:disabled {
+  border-color: var(--line-strong);
+  color: var(--star-off);
+  cursor: default;
+}
+
+/* Content: a reviews column with a sidebar, then full-width rows. */
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+  grid-template-rows: auto auto auto auto 1fr;
+  grid-template-areas:
+    "about ratings"
+    "reviews where"
+    "reviews details"
+    "reviews ."
+    "reviews .";
+  gap: 40px 56px;
   padding-top: 40px;
-  padding-bottom: 80px;
+  padding-bottom: 96px;
 }
 
-.sectionHeading {
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
+.areaAbout {
+  grid-area: about;
 }
 
-.reviews {
-  flex: 999 1 560px;
+.areaRatings {
+  grid-area: ratings;
+}
+
+.areaReviews {
+  grid-area: reviews;
+}
+
+.areaWhere {
+  grid-area: where;
+}
+
+.areaDetails {
+  grid-area: details;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.section {
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.sectionHeading {
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--accent);
+}
+
+.subHeading {
+  margin: 8px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.empty {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* About */
+.about {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+/* Ratings */
+.ratings {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.average {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: none;
+}
+
+.averageNumber {
+  font-family: var(--font-serif);
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 0.9;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.averageCount {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.histogram {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.histEnd {
+  display: inline-flex;
+  padding-bottom: 1px;
+}
+
+.histEnd:first-child > span > span:not(:first-child) {
+  display: none;
+}
+
+.bars {
+  flex: 1;
+  height: 56px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.bars li {
+  flex: 1;
+  background: color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius: 1px 1px 0 0;
+  transition: background 120ms ease;
+}
+
+.bars li:hover {
+  background: var(--accent);
+}
+
+.counts {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.counts strong {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reviews */
+.writeReview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.writeLabel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.writeRating {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.writeReview textarea {
+  width: 100%;
+  min-height: 84px;
+  padding: 10px 12px;
+  resize: vertical;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.writeReview textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.writeFooter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.writeHint {
+  flex: 1;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.postButton {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.postButton:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.postButton:disabled {
+  background: var(--line);
+  color: var(--muted);
+  cursor: default;
+}
+
+.textButton {
+  min-height: 32px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.textButton:hover {
+  color: var(--accent);
 }
 
 .review {
@@ -210,13 +635,9 @@
   border-bottom: 1px solid var(--line);
 }
 
-.review:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
 .reviewBody {
   min-width: 0;
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -224,6 +645,10 @@
 
 .reviewMeta {
   margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 6px;
   font-size: 14px;
   color: var(--muted);
 }
@@ -233,27 +658,67 @@
   font-weight: 600;
 }
 
+.reviewActions {
+  margin-left: auto;
+  display: inline-flex;
+  gap: 8px;
+}
+
 .reviewText {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.5;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.4;
   color: var(--text-soft);
 }
 
-.empty {
-  margin: 0;
-  font-size: 15px;
+/* Where to see it */
+.where {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.museumName {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.museumPlace {
+  font-size: 14px;
   color: var(--muted);
 }
 
-.details {
-  flex: 1 1 320px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.status {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
 }
 
+.status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--star-off);
+}
+
+.statusOn {
+  color: var(--text);
+}
+
+.statusOn::before {
+  background: var(--accent);
+}
+
+/* Details */
 .detailList {
   margin: 0;
   display: grid;
@@ -270,37 +735,97 @@
   margin: 0;
 }
 
+/* Painting tiles */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 24px 20px;
+}
+
+/* Lists */
+.listCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px 20px;
+}
+
+.listCard {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.listCovers {
+  display: flex;
+  margin-bottom: 8px;
+}
+
+.listCover {
+  width: 38%;
+  aspect-ratio: 4 / 5;
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+.listCover + .listCover {
+  margin-left: -7%;
+}
+
+.listTitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.listMeta {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 /* Toast */
 .toast {
   position: fixed;
   left: 50%;
   bottom: 24px;
   transform: translateX(-50%);
-  z-index: 20;
+  z-index: 40;
   pointer-events: none;
 }
 
 .toastInner {
   display: inline-block;
   padding: 10px 16px;
-  border-radius: var(--radius);
+  border-radius: 2px;
   background: var(--text);
   color: var(--on-accent);
   font-size: 14px;
   font-weight: 500;
 }
 
+@media (max-width: 900px) {
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      "about"
+      "ratings"
+      "reviews"
+      "where"
+      "details";
+  }
+}
+
 @media (max-width: 640px) {
   .stage {
-    padding-bottom: 24px;
-  }
-
-  .imageWrap {
-    height: 52vh;
+    padding-bottom: 12px;
   }
 
   .title {
-    font-size: 22px;
+    font-size: 26px;
   }
 
   /* On phones the bar stops being sticky; it would eat the screen. */
@@ -308,11 +833,28 @@
     position: static;
   }
 
+  .toggle {
+    padding: 0 8px;
+  }
+
+  .toggle::after {
+    left: 8px;
+    right: 8px;
+  }
+
   .divider {
     display: none;
   }
 
-  .reviewButton {
-    flex: 1 1 100%;
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imageTools,
+  .toggle::after,
+  .bars li {
+    transition: none;
   }
 }

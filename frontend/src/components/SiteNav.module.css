@@ -1,0 +1,182 @@
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 12px 28px;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 8px;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 160ms ease;
+}
+
+.link:hover {
+  color: var(--text);
+}
+
+.link:hover::after,
+.active::after {
+  transform: scaleX(1);
+}
+
+.active {
+  color: var(--accent);
+}
+
+.anchor {
+  position: relative;
+}
+
+.signIn {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.signIn:hover {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.provider,
+.providerAlt {
+  min-height: 44px;
+  border-radius: 2px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.provider {
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.provider:hover {
+  background: var(--accent-hover);
+}
+
+.providerAlt {
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+}
+
+.providerAlt:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.member {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.member:hover {
+  color: var(--accent);
+}
+
+.handle {
+  max-width: 16ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iconButton {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--text-soft);
+}
+
+.iconButton:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.menu {
+  display: none;
+}
+
+.menuLinks {
+  display: flex;
+  flex-direction: column;
+}
+
+.menuLinks .link {
+  padding: 0 4px;
+}
+
+.menuLinks .link::after {
+  left: 4px;
+  right: auto;
+  width: 24px;
+}
+
+@media (max-width: 760px) {
+  .nav {
+    gap: 8px;
+  }
+
+  .links {
+    display: none;
+  }
+
+  .menu {
+    display: block;
+  }
+
+  .handle {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link::after {
+    transition: none;
+  }
+}

@@ -23,6 +23,10 @@ export interface Painting {
   style: string;
   subject?: string;
   museum?: Museum;
+  /** One condensed paragraph: origin, how it was painted, a fun fact. */
+  description?: string;
+  /** Whether the museum currently shows it. Unknown when undefined. */
+  onDisplay?: boolean;
   imageUrl?: string;
   /** Placeholder colour shown while there is no image. */
   tint: string;
@@ -35,11 +39,30 @@ export interface Friend {
 
 export interface Review {
   id: string;
+  /** Who wrote it: a friend, another member, or the viewer. */
   friend: Friend;
   /** 0–5 in half steps. */
   rating: number;
-  seenInPerson: boolean;
+  /** Undefined when the author didn't say. */
+  seenInPerson?: boolean;
   text: string;
+}
+
+export interface RatingSummary {
+  /** Number of ratings at 0.5, 1, 1.5 … 5 stars (10 buckets). */
+  histogram: number[];
+  seenCount: number;
+  listCount: number;
+}
+
+export type SeenHow = "in-person" | "online";
+
+/** A list made by a member: a playlist of paintings. */
+export interface PaintingList {
+  id: string;
+  name: string;
+  owner: Friend;
+  paintingIds: string[];
 }
 
 export interface CatalogueStats {

@@ -1,0 +1,55 @@
+.logo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 9px; /* room for the eye above the frame */
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  outline: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  outline-offset: 3px;
+  color: var(--text);
+  font-family: "Cormorant SC", Georgia, serif;
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logo:hover {
+  color: var(--text);
+}
+
+.logo:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+.word {
+  padding: 10px 12px 7px calc(12px + 0.16em);
+}
+
+.eye {
+  position: absolute;
+  left: 50%;
+  top: -9px;
+  transform: translateX(-50%);
+  box-sizing: content-box;
+  width: 28px;
+  height: 16px;
+  padding: 0 4px;
+  background: var(--logo-bg, var(--bg));
+}
+
+.lid {
+  stroke: currentColor;
+}
+
+.iris {
+  fill: var(--accent);
+}
+
+.glint {
+  fill: var(--logo-bg, var(--bg));
+}

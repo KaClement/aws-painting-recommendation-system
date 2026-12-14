@@ -9,9 +9,9 @@ import {
   getLandingCollage,
 } from "../services/paintings";
 import type { CatalogueStats, Painting } from "../types";
+import { APP_NAME } from "../config";
+import Logo from "../components/Logo";
 import styles from "./LandingPage.module.css";
-
-const APP_NAME = "[App name]";
 
 const features: { icon: IconName; title: string; text: string }[] = [
   {
@@ -21,8 +21,8 @@ const features: { icon: IconName; title: string; text: string }[] = [
   },
   {
     icon: "star",
-    title: "Rate, review, share",
-    text: "Five stars, a few words, and see what your friends thought of the same work.",
+    title: "Rate, review, make lists",
+    text: "Stars in half steps, a few words, and lists of paintings to keep or share.",
   },
   {
     icon: "pin",
@@ -51,74 +51,78 @@ export default function LandingPage() {
 
   return (
     <div className={styles.page}>
-      <header>
-        <nav className={`container ${styles.nav}`} aria-label="Main">
-          <Link to="/" className={styles.logo}>
-            {APP_NAME}
-          </Link>
-          <span className={styles.spacer} />
-          <Link to={`/paintings/${FEATURED_PAINTING_ID}`} className={styles.navLink}>
-            Explore paintings
-          </Link>
-          <button type="button" className={styles.signInSmall} onClick={() => signIn("google")}>
-            Sign in
-          </button>
-        </nav>
-      </header>
+      {/* Header, hero and features always fill the first screen, so the
+          numbers below are never visible before scrolling. */}
+      <div className={styles.firstScreen}>
+        <header>
+          <nav className={`container ${styles.nav}`} aria-label="Main">
+            <Logo />
+            <span className={styles.spacer} />
+            <Link to={`/paintings/${FEATURED_PAINTING_ID}`} className={styles.navLink}>
+              Explore<span className={styles.navLinkLong}>&nbsp;paintings</span>
+            </Link>
+            <button type="button" className={styles.signInSmall} onClick={() => signIn("google")}>
+              Sign in
+            </button>
+          </nav>
+        </header>
 
-      <main className={`container ${styles.main}`}>
-        <section className={styles.hero} aria-labelledby="hero-title">
-          <div className={styles.heroText}>
-            <h1 id="hero-title" className={styles.headline}>
-              Keep track of every painting you love.
-            </h1>
-            <p className={styles.lede}>
-              Log what you’ve seen, in person or online. Rate it, review it, make lists, and find
-              out where to see the next one.
-            </p>
-            <div className={styles.authButtons}>
-              <button type="button" className={styles.primaryAuth} onClick={() => signIn("google")}>
-                Continue with Google
-              </button>
-              <button type="button" className={styles.secondaryAuth} onClick={() => signIn("github")}>
-                Continue with GitHub
-              </button>
-              <p className={styles.authNote}>
-                No new password: sign in with an account you already have.
+        <main className={`container ${styles.top}`}>
+          <section className={styles.hero} aria-labelledby="hero-title">
+            <div className={styles.heroText}>
+              <h1 id="hero-title" className={styles.headline}>
+                Keep track of every painting you love.
+              </h1>
+              <p className={styles.lede}>
+                Log what you’ve seen, in person or online. Rate it, review it, make lists, and find
+                out where to see the next one.
               </p>
+              <div className={styles.authButtons}>
+                <button type="button" className={styles.primaryAuth} onClick={() => signIn("google")}>
+                  Continue with Google
+                </button>
+                <button type="button" className={styles.secondaryAuth} onClick={() => signIn("github")}>
+                  Continue with GitHub
+                </button>
+                <Link to={`/paintings/${FEATURED_PAINTING_ID}`} className={styles.guestLink}>
+                  Continue without an account
+                </Link>
+              </div>
             </div>
-          </div>
 
-          <div className={styles.collage} aria-hidden="true">
-            {collage.length > 0 &&
-              collageColumns.map((column, c) => (
-                <div key={c} className={styles.collageColumn} style={{ paddingTop: column.offset }}>
-                  {column.tiles.map(([index, ratio]) => {
-                    const painting = collage[index];
-                    if (!painting) return null;
-                    return (
-                      <div key={painting.id} style={{ aspectRatio: ratio }}>
-                        <PaintingImage painting={painting} decorative className={styles.collageTile} />
-                      </div>
-                    );
-                  })}
-                </div>
-              ))}
-          </div>
-        </section>
+            <div className={styles.collage} aria-hidden="true">
+              {collage.length > 0 &&
+                collageColumns.map((column, c) => (
+                  <div key={c} className={styles.collageColumn} style={{ paddingTop: column.offset }}>
+                    {column.tiles.map(([index, ratio]) => {
+                      const painting = collage[index];
+                      if (!painting) return null;
+                      return (
+                        <div key={painting.id} style={{ aspectRatio: ratio }}>
+                          <PaintingImage painting={painting} decorative className={styles.collageTile} />
+                        </div>
+                      );
+                    })}
+                  </div>
+                ))}
+            </div>
+          </section>
 
-        <section className={styles.features} aria-label="What you can do">
-          {features.map((f) => (
-            <article key={f.title} className={styles.feature}>
-              <span className={styles.featureIcon}>
-                <Icon name={f.icon} size={28} />
-              </span>
-              <h2 className={styles.featureTitle}>{f.title}</h2>
-              <p className={styles.featureText}>{f.text}</p>
-            </article>
-          ))}
-        </section>
+          <section className={styles.features} aria-label="What you can do">
+            {features.map((f) => (
+              <article key={f.title} className={styles.feature}>
+                <span className={styles.featureIcon}>
+                  <Icon name={f.icon} size={28} />
+                </span>
+                <h2 className={styles.featureTitle}>{f.title}</h2>
+                <p className={styles.featureText}>{f.text}</p>
+              </article>
+            ))}
+          </section>
+        </main>
+      </div>
 
+      <div className={`container ${styles.rest}`}>
         {stats && (
           <section className={styles.stats} aria-label="In the catalogue">
             <Stat value={stats.paintings} label="paintings" />
@@ -128,14 +132,14 @@ export default function LandingPage() {
         )}
 
         <footer className={styles.footer}>
-          <span>{APP_NAME}</span>
+          <span className={styles.footerName}>{APP_NAME}</span>
           <nav className={styles.footerLinks} aria-label="Footer">
             <a href="#">About</a>
             <a href="#">Privacy</a>
             <a href="#">Contact</a>
           </nav>
         </footer>
-      </main>
+      </div>
     </div>
   );
 }

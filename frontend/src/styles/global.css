@@ -22,11 +22,13 @@
 
   --font-head: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-body: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Reading serif for titles and running text. Cormorant SC is the logo only. */
+  --font-serif: "Newsreader", Georgia, serif;
 
   --radius: 10px;
   --radius-lg: 16px;
-  --gutter: 32px;
-  --max-width: 1160px;
+  --gutter: clamp(16px, 2vw, 32px);
+  --max-width: 1920px;
 
   color-scheme: dark;
 }

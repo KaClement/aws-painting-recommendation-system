@@ -1,13 +1,21 @@
 // Stroke icons, drawn in currentColor. Always decorative: label the button
 // that holds the icon, not the icon.
 const paths = {
+  // Same eye as the logo: almond lid, solid iris, highlight cut out of the iris.
   eye: (
     <>
-      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
-      <circle cx="12" cy="12" r="3" />
+      <mask id="icon-eye-glint">
+        <rect width="24" height="24" fill="#fff" />
+        <circle cx="13.3" cy="10.7" r="1.1" fill="#000" />
+      </mask>
+      <path d="M1.2 12C4.4 7.6 8 5.6 12 5.6s7.6 2 10.8 6.4C19.6 16.4 16 18.4 12 18.4S4.4 16.4 1.2 12Z" />
+      <circle cx="12" cy="12" r="3.7" fill="currentColor" stroke="none" mask="url(#icon-eye-glint)" />
     </>
   ),
-  bookmark: <path d="M5 3h14v18l-7-4-7 4z" />,
+  bookmark: <path d="M6 3h12v18l-6-4-6 4z" />,
+  check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  plus: <path d="M12 5v14M5 12h14" />,
+  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   heart: (
     <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z" />
   ),

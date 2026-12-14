@@ -1,43 +1,74 @@
-import { useEffect, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import Avatar from "../components/Avatar";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useParams } from "react-router-dom";
 import Icon from "../components/Icon";
 import PaintingImage from "../components/PaintingImage";
-import StarRating, { Stars } from "../components/StarRating";
-import { getFriendReviews, getPainting } from "../services/paintings";
-import type { Painting, Review } from "../types";
+import SiteNav from "../components/SiteNav";
+import { me } from "../services/mockData";
+import {
+  getListsWithPainting,
+  getMoreByArtist,
+  getMyLists,
+  getPainting,
+  getPopularReviews,
+  getRatingSummary,
+  getSimilarPaintings,
+} from "../services/paintings";
+import type { Painting, PaintingList, RatingSummary, Review } from "../types";
 import NotFoundPage from "./NotFoundPage";
+import ActionBar, { initialReactions, type Reactions } from "./painting/ActionBar";
+import {
+  AboutSection,
+  DetailsSection,
+  ListsSection,
+  PaintingRow,
+  RatingsSection,
+  ReviewsSection,
+  WhereSection,
+} from "./painting/Sections";
 import styles from "./PaintingPage.module.css";
 
-type LoadState =
-  | { status: "loading" }
-  | { status: "missing" }
-  | { status: "ready"; painting: Painting; reviews: Review[] };
-
-// The viewer's own reactions. Local state only until the backend stores them.
-interface Reactions {
-  seen: boolean;
-  wantToSee: boolean;
-  liked: boolean;
-  rating: number;
+interface PageData {
+  painting: Painting;
+  popularReviews: Review[];
+  summary: RatingSummary;
+  similar: Painting[];
+  byArtist: Painting[];
+  lists: PaintingList[];
 }
 
-const initialReactions: Reactions = { seen: false, wantToSee: false, liked: false, rating: 0 };
+type LoadState = { status: "loading" } | { status: "missing" } | { status: "ready"; data: PageData };
+
+async function loadPage(id: string): Promise<PageData | undefined> {
+  const painting = await getPainting(id);
+  if (!painting) return undefined;
+  const [popularReviews, summary, similar, byArtist, lists] = await Promise.all([
+    getPopularReviews(id),
+    getRatingSummary(id),
+    getSimilarPaintings(id),
+    getMoreByArtist(id),
+    getListsWithPainting(id),
+  ]);
+  return { painting, popularReviews, summary, similar, byArtist, lists };
+}
 
 export default function PaintingPage() {
   const { id = "" } = useParams();
   const [state, setState] = useState<LoadState>({ status: "loading" });
   const [reactions, setReactions] = useState<Reactions>(initialReactions);
+  const [myLists, setMyLists] = useState<PaintingList[]>([]);
+  const [myReview, setMyReview] = useState<Review | null>(null);
   const [notice, setNotice] = useState("");
   const imageRef = useRef<HTMLDivElement>(null);
+  const pageRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let cancelled = false;
     setState({ status: "loading" });
     setReactions(initialReactions);
-    Promise.all([getPainting(id), getFriendReviews(id)]).then(([painting, reviews]) => {
-      if (cancelled) return;
-      setState(painting ? { status: "ready", painting, reviews } : { status: "missing" });
+    setMyReview(null);
+    loadPage(id).then((data) => {
+      if (!cancelled) setState(data ? { status: "ready", data } : { status: "missing" });
     });
     return () => {
       cancelled = true;
@@ -45,7 +76,15 @@ export default function PaintingPage() {
   }, [id]);
 
   useEffect(() => {
-    if (state.status === "ready") document.title = `${state.painting.name} · ${state.painting.artist.fullName}`;
+    getMyLists().then(setMyLists);
+  }, []);
+
+  useEffect(() => {
+    if (state.status === "ready") {
+      const { painting } = state.data;
+      document.title = `${painting.name} · ${painting.artist.fullName}`;
+      window.scrollTo(0, 0);
+    }
   }, [state]);
 
   useEffect(() => {
@@ -54,22 +93,59 @@ export default function PaintingPage() {
     return () => window.clearTimeout(t);
   }, [notice]);
 
+  // The stage fills the first screen minus the action bar, so everything else
+  // only appears on scroll. The bar's height changes as it wraps.
+  useEffect(() => {
+    const bar = barRef.current;
+    const page = pageRef.current;
+    if (!bar || !page) return;
+    const ro = new ResizeObserver(() => page.style.setProperty("--bar-h", `${bar.offsetHeight}px`));
+    ro.observe(bar);
+    return () => ro.disconnect();
+  }, [state.status]);
+
+  const updateReactions = useCallback((update: (r: Reactions) => Reactions) => setReactions(update), []);
+
   if (state.status === "missing") return <NotFoundPage />;
   if (state.status === "loading") return <div className={styles.loading} aria-busy="true" />;
 
-  const { painting, reviews } = state;
-  const { artist, museum } = painting;
+  const { painting, popularReviews, summary, similar, byArtist, lists } = state.data;
 
-  const toggleSeen = () =>
-    // Seeing a painting fulfils "want to see".
-    setReactions((r) => ({ ...r, seen: !r.seen, wantToSee: r.seen ? r.wantToSee : false }));
-  const toggleWant = () => setReactions((r) => ({ ...r, wantToSee: !r.wantToSee }));
-  const toggleLike = () => setReactions((r) => ({ ...r, liked: !r.liked }));
-  const setRating = (rating: number) => setReactions((r) => ({ ...r, rating }));
+  function toggleList(listId: string) {
+    setMyLists((all) =>
+      all.map((l) =>
+        l.id !== listId
+          ? l
+          : {
+              ...l,
+              paintingIds: l.paintingIds.includes(painting.id)
+                ? l.paintingIds.filter((p) => p !== painting.id)
+                : [...l.paintingIds, painting.id],
+            },
+      ),
+    );
+  }
+
+  function createList(name: string) {
+    setMyLists((all) => [...all, { id: `new-${Date.now()}`, name, owner: me, paintingIds: [painting.id] }]);
+    setNotice(`Added to “${name}”`);
+  }
+
+  function postReview(text: string) {
+    setMyReview({
+      id: "mine",
+      friend: me,
+      rating: reactions.rating,
+      seenInPerson: reactions.seenHow ? reactions.seenHow === "in-person" : undefined,
+      text,
+    });
+    // Writing a review means you've seen it.
+    if (!reactions.seen) setReactions((r) => ({ ...r, seen: true, watchlist: false }));
+  }
 
   async function share() {
     const url = window.location.href;
-    const title = `${painting.name} by ${artist.fullName}`;
+    const title = `${painting.name} by ${painting.artist.fullName}`;
     try {
       if (navigator.share) {
         await navigator.share({ title, url });
@@ -82,144 +158,58 @@ export default function PaintingPage() {
     }
   }
 
-  function viewFullScreen() {
+  function toggleFullScreen() {
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+      return;
+    }
     imageRef.current?.requestFullscreen?.().catch(() => setNotice("Full screen isn’t available"));
   }
 
   return (
-    <div className={styles.page}>
+    <div ref={pageRef} className={styles.page}>
       <section className={styles.stage} aria-label="Painting">
-        <div className={`container ${styles.stageBar}`}>
-          <Link to="/" className={styles.back}>
-            <Icon name="chevronLeft" size={18} />
-            Back
-          </Link>
-          <div className={styles.stageTools}>
+        <SiteNav className={styles.stageBar} />
+        <div ref={imageRef} className={styles.imageWrap}>
+          <PaintingImage painting={painting} fit="contain" className={styles.image} />
+          {/* Bottom-right of the painting; shown on hover or keyboard focus. */}
+          <div className={styles.imageTools}>
             <button type="button" className={styles.iconButton} aria-label="Share" onClick={share}>
               <Icon name="share" />
             </button>
-            <button
-              type="button"
-              className={styles.iconButton}
-              aria-label="View full screen"
-              onClick={viewFullScreen}
-            >
+            <button type="button" className={styles.iconButton} aria-label="Toggle full screen" onClick={toggleFullScreen}>
               <Icon name="expand" />
             </button>
           </div>
         </div>
-        <div ref={imageRef} className={styles.imageWrap}>
-          <PaintingImage painting={painting} fit="contain" className={styles.image} />
-        </div>
       </section>
 
-      <div className={styles.actionBar}>
-        <div className={`container ${styles.actionBarInner}`}>
-          <div className={styles.titleBlock}>
-            <h1 className={styles.title}>{painting.name}</h1>
-            <p className={styles.byline}>
-              <span className={styles.artistName}>{artist.fullName}</span>
-              {" · "}
-              {painting.style}
-              {painting.subject ? ` · ${painting.subject}` : ""}
-            </p>
-          </div>
-
-          <div className={styles.actions}>
-            <button
-              type="button"
-              className={styles.toggle}
-              aria-pressed={reactions.seen}
-              onClick={toggleSeen}
-            >
-              <Icon name="eye" size={18} />
-              Seen
-            </button>
-            <button
-              type="button"
-              className={styles.toggle}
-              aria-pressed={reactions.wantToSee}
-              onClick={toggleWant}
-            >
-              <Icon name="bookmark" size={18} />
-              Want to see
-            </button>
-            <button
-              type="button"
-              className={`${styles.toggle} ${styles.iconOnly}`}
-              aria-pressed={reactions.liked}
-              aria-label="Like"
-              onClick={toggleLike}
-            >
-              <Icon name="heart" />
-            </button>
-            <button
-              type="button"
-              className={`${styles.toggle} ${styles.iconOnly}`}
-              aria-label="Add to list"
-              onClick={() => setNotice("Lists are coming soon")}
-            >
-              <Icon name="list" />
-            </button>
-            <span className={styles.divider} aria-hidden="true" />
-            <StarRating value={reactions.rating} onChange={setRating} />
-          </div>
-
-          <button
-            type="button"
-            className={styles.reviewButton}
-            onClick={() => setNotice("Reviews are coming soon")}
-          >
-            Review
-          </button>
-        </div>
-      </div>
+      <ActionBar
+        painting={painting}
+        reactions={reactions}
+        onReactionsChange={updateReactions}
+        myLists={myLists}
+        onToggleList={toggleList}
+        onCreateList={createList}
+        barRef={barRef}
+      />
 
       <main className={`container ${styles.content}`}>
-        <section className={styles.reviews} aria-labelledby="friends-heading">
-          <h2 id="friends-heading" className={`eyebrow ${styles.sectionHeading}`}>
-            From friends
-          </h2>
-          {reviews.length === 0 ? (
-            <p className={styles.empty}>None of your friends have logged this painting yet.</p>
-          ) : (
-            reviews.map((review) => (
-              <article key={review.id} className={styles.review}>
-                <Avatar handle={review.friend.handle} color={review.friend.avatarColor} />
-                <div className={styles.reviewBody}>
-                  <p className={styles.reviewMeta}>
-                    <strong>{review.friend.handle}</strong> <Stars value={review.rating} />
-                    {" · "}
-                    {review.seenInPerson ? "seen in person" : "online"}
-                  </p>
-                  <p className={styles.reviewText}>{review.text}</p>
-                </div>
-              </article>
-            ))
-          )}
-        </section>
-
-        <aside className={styles.details} aria-labelledby="details-heading">
-          <h2 id="details-heading" className={`eyebrow ${styles.sectionHeading}`}>
-            Details
-          </h2>
-          <dl className={styles.detailList}>
-            <dt>Artist</dt>
-            <dd>
-              {artist.fullName}, {artist.nationality}, {artist.birth}–{artist.death}
-            </dd>
-            <dt>Style</dt>
-            <dd>{painting.style}</dd>
-            {painting.subject && (
-              <>
-                <dt>Subject</dt>
-                <dd>{painting.subject}</dd>
-              </>
-            )}
-            <dt>Museum</dt>
-            <dd>{museum ? `${museum.name}, ${museum.city}` : "Not on public display"}</dd>
-          </dl>
-        </aside>
+        <AboutSection painting={painting} className={styles.areaAbout} />
+        <RatingsSection summary={summary} className={styles.areaRatings} />
+        <ReviewsSection
+          className={styles.areaReviews}
+          popular={popularReviews}
+          myReview={myReview}
+          myRating={reactions.rating}
+          onPost={postReview}
+          onDelete={() => setMyReview(null)}
+        />
+        <WhereSection painting={painting} className={styles.areaWhere} />
+        <DetailsSection painting={painting} className={styles.areaDetails} />
+        <PaintingRow id="similar-heading" title="Similar paintings" paintings={similar} />
+        <PaintingRow id="artist-heading" title={`More by ${painting.artist.fullName}`} paintings={byArtist} />
+        <ListsSection lists={lists} />
       </main>
 
       <div className={styles.toast} role="status" aria-live="polite">
