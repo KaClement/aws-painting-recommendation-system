@@ -4,3 +4,6 @@ fastapi
 sqlalchemy
 psycopg[binary]
 pandas
+authlib
+itsdangerous
+pyjwt

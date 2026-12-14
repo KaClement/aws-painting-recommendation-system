@@ -6,12 +6,18 @@ from sqlalchemy.orm import Session
 from backend.config.db import get_session
 from backend.repositories.painting_repository import PaintingRepository
 from backend.views.schemas import PaintingOut
-
+from backend.repositories.user_repository import UserRepository
 
 app = FastAPI()
 
 def get_painting_repository(session: Annotated[Session, Depends(get_session)],) -> PaintingRepository:
     return PaintingRepository(session)
+
+def get_user_repository(session: Annotated[Session, Depends(get_session)],) -> UserRepository:
+    return UserRepostiroy(session)
+
+
+
 
 
 @app.get("/paintings/{name}", response_model=list[PaintingOut])

@@ -3,9 +3,13 @@
 so here, we receive json,and send json. we need to make sure these object serialize and deserialize with the correct types.
 
 also it performs data validation with pydantic. """
+import uuid
+from datetime import datetime
 from typing import Annotated
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, HttpUrl, PlainSerializer
+from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field, HttpUrl, PlainSerializer
+
+from backend.models.models import OAuthProvider
 
 # Validated as an http(s) URL, then kept as a plain str: the DB driver can't
 # store pydantic's HttpUrl object, so model_dump() must give a str.
@@ -37,3 +41,45 @@ class PaintingOut(PaintingBase):
     """Output (server -> client). Built from ORM objects."""
     model_config = ConfigDict(from_attributes=True)
     painting_id: str
+
+
+
+# ---------------------------------------------------------------- users
+
+
+class UserBase(BaseModel):
+    """Fields shared by input and output schemas."""
+    display_name: str | None = Field(default=None, max_length=100, examples=["Ada Lovelace"])
+    avatar_url: HttpUrlStr | None = None
+
+
+class UserCreate(UserBase):
+    """Input (OAuth callback -> server): the provider's userinfo, normalized.
+    Used to find or create the User + OAuthAccount. No password: login is OAuth only."""
+    provider: OAuthProvider
+    # the provider's stable id ("sub" for Google, numeric id for GitHub)
+    provider_user_id: str
+    # nullable: GitHub can hide the email
+    email: EmailStr | None = None
+
+
+class UserUpdate(UserBase):
+    """Input (client -> server) for PATCH /me. email is not editable: it comes from the provider."""
+
+
+class OAuthAccountOut(BaseModel):
+    """Output: a provider linked to the user. provider_user_id is not exposed."""
+    model_config = ConfigDict(from_attributes=True)
+    provider: OAuthProvider
+    provider_email: EmailStr | None = None
+    created_at: datetime
+
+
+class UserOut(UserBase):
+    """Output (server -> client) for GET /me. Built from ORM objects."""
+    model_config = ConfigDict(from_attributes=True)
+    user_id: uuid.UUID
+    email: EmailStr | None = None
+    created_at: datetime
+    last_login_at: datetime | None = None
+    oauth_accounts: list[OAuthAccountOut] = []
