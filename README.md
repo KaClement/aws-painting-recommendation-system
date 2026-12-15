@@ -10,8 +10,11 @@ Needs Docker with Compose. From a fresh clone:
 
 ```sh
 cp .env.example .env
+mkdir -p data/images
 docker compose up --build
 ```
+
+`mkdir` makes `data/images` yours: if Docker created it, it would belong to root. If `id -u` or `id -g` is not 1000, edit `UID` and `GID` in `.env`.
 
 Then open http://localhost:5173.
 

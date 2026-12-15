@@ -12,6 +12,8 @@ x-backend: &backend
     - ./backend:/app/backend
     - ./scripts:/app/scripts
     - ./data:/app/data # images land in ./data/images, which git ignores
+  # Your own uid/gid, so the saved images belong to you and not to root.
+  user: "${UID:-1000}:${GID:-1000}"
 
 services:
   db:
