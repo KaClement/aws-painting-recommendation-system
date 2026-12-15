@@ -23,7 +23,9 @@ Then open http://localhost:5173.
 - Backend and frontend reload when you edit `backend/`, `scripts/` or `frontend/src/`.
 - Re-run the loader any time with `docker compose run --rm loader` (add `--artist Q…` after `loader` to load another painter; `--limit N` changes the count). If Wikidata is down but paintings are already loaded, it keeps them and exits normally. It never drops tables, so rows other than the catalogue are kept, and images already on disk are not downloaded again.
 - Paintings come from Wikidata (CC0) and images from Wikimedia Commons; each painting page links the image's Commons page, which has its author and licence.
-- Sign-in with OAuth is paused: the sign-in buttons do nothing yet.
+- Sign-in with OAuth is paused: the sign-in buttons do nothing yet. Meanwhile every member feature (seen, rating, watchlist, likes, reviews, lists) belongs to one stand-in member named `you`, created at startup. When sign-in arrives, it replaces `get_current_member` in `backend/config/members.py` and nothing else.
+- Each member change also appends an event to the `user_painting_interactions` table (seen, rate, like, watchlist, review, list_add and so on), which is what your recommender can read. `RecommendationService.for_user` is its entry point.
+- There is no migration tool: at startup `backend/config/schema.py` creates missing tables and adds the member columns to an older database.
 
 ### Recommendations
 
