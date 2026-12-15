@@ -90,11 +90,12 @@ function ReviewItem({ review, actions }: { review: Review; actions?: ReactNode }
 }
 
 interface ReviewsSectionProps {
+  /** Reviews by other members. */
   popular: Review[];
   myReview: Review | null;
   myRating: number;
   onPost: (text: string) => void;
-  onDelete: () => void;
+  onDelete: (reviewId: string) => void;
   className?: string;
 }
 
@@ -163,7 +164,7 @@ export function ReviewsSection({
               >
                 Edit
               </button>
-              <button type="button" className={styles.textButton} onClick={onDelete}>
+              <button type="button" className={styles.textButton} onClick={() => onDelete(myReview!.id)}>
                 Delete
               </button>
             </span>

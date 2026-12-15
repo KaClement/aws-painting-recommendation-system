@@ -4,31 +4,15 @@ import Icon from "../../components/Icon";
 import Popover from "../../components/Popover";
 import StarRating from "../../components/StarRating";
 import { artistPath, stylePath, subjectPath } from "../../links";
-import type { Painting, PaintingList, SeenHow } from "../../types";
+import type { Painting, PaintingList } from "../../types";
+import type { Reactions } from "../../services/member";
 import styles from "../PaintingPage.module.css";
-
-/** The viewer's own reactions. Local state only until the backend stores them. */
-export interface Reactions {
-  seen: boolean;
-  seenHow: SeenHow | null;
-  /** yyyy-mm-dd, or "" when not given. */
-  seenOn: string;
-  watchlist: boolean;
-  rating: number;
-}
-
-export const initialReactions: Reactions = {
-  seen: false,
-  seenHow: null,
-  seenOn: "",
-  watchlist: false,
-  rating: 0,
-};
 
 interface ActionBarProps {
   painting: Painting;
   reactions: Reactions;
-  onReactionsChange: (update: (r: Reactions) => Reactions) => void;
+  /** Apply a change now and save it; the page keeps what the server answers. */
+  onReactionsChange: (patch: Partial<Reactions>) => void;
   myLists: PaintingList[];
   onToggleList: (listId: string) => void;
   onCreateList: (name: string) => void;
@@ -40,7 +24,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 export default function ActionBar({
   painting,
   reactions,
-  onReactionsChange: update,
+  onReactionsChange: change,
   myLists,
   onToggleList,
   onCreateList,
@@ -54,11 +38,11 @@ export default function ActionBar({
 
   function toggleSeen() {
     if (reactions.seen) {
-      update((r) => ({ ...r, seen: false, seenHow: null, seenOn: "" }));
+      change({ seen: false, seenHow: null, seenOn: "" });
       setSeenOpen(false);
     } else {
-      // Seeing a painting takes it off the watchlist.
-      update((r) => ({ ...r, seen: true, watchlist: false, seenOn: r.seenOn || today() }));
+      // Seeing a painting takes it off the watchlist; the server does that too.
+      change({ seen: true, watchlist: false, seenOn: reactions.seenOn || today() });
       setSeenOpen(true);
     }
   }
@@ -119,7 +103,7 @@ export default function ActionBar({
                     type="button"
                     role="radio"
                     aria-checked={reactions.seenHow === how}
-                    onClick={() => update((r) => ({ ...r, seenHow: r.seenHow === how ? null : how }))}
+                    onClick={() => change({ seenHow: reactions.seenHow === how ? null : how })}
                   >
                     {text}
                   </button>
@@ -132,7 +116,7 @@ export default function ActionBar({
                   type="date"
                   value={reactions.seenOn}
                   max={today()}
-                  onChange={(e) => update((r) => ({ ...r, seenOn: e.target.value }))}
+                  onChange={(e) => change({ seenOn: e.target.value })}
                 />
               </label>
               <button type="button" className={styles.popDone} onClick={() => setSeenOpen(false)}>
@@ -145,7 +129,7 @@ export default function ActionBar({
             type="button"
             className={styles.toggle}
             aria-pressed={reactions.watchlist}
-            onClick={() => update((r) => ({ ...r, watchlist: !r.watchlist }))}
+            onClick={() => change({ watchlist: !reactions.watchlist })}
           >
             <Icon name="bookmark" size={18} />
             Watchlist
@@ -201,7 +185,7 @@ export default function ActionBar({
           </div>
 
           <span className={styles.divider} aria-hidden="true" />
-          <StarRating value={reactions.rating} onChange={(rating) => update((r) => ({ ...r, rating }))} />
+          <StarRating value={reactions.rating} onChange={(rating) => change({ rating })} />
         </div>
       </div>
     </div>

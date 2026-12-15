@@ -1,14 +1,18 @@
 import enum
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 
 from sqlalchemy import (
     BigInteger,
+    Boolean,
+    CheckConstraint,
+    Date,
     DateTime,
     Enum,
     ForeignKey,
     Index,
     Integer,
+    Numeric,
     SmallInteger,
     String,
     UniqueConstraint,
@@ -122,6 +126,17 @@ class InteractionType(str, enum.Enum):
     UNDISLIKE = "undislike"
     CLICK_LINK = "click_link"
     SHARE = "share"
+    SEEN = "seen"
+    UNSEEN = "unseen"
+    WATCHLIST = "watchlist"
+    UNWATCHLIST = "unwatchlist"
+    # rating is set on the event; a cleared rating is a RATE with rating NULL
+    RATE = "rate"
+    REVIEW = "review"
+    UNREVIEW = "unreview"
+    # list_id is set on the event
+    LIST_ADD = "list_add"
+    LIST_REMOVE = "list_remove"
 
 
 class UserPaintingInteraction(Base):
@@ -140,16 +155,27 @@ class UserPaintingInteraction(Base):
     # time spent on the painting, set for VIEW events
     dwell_ms: Mapped[int | None] = mapped_column(Integer)
     session_id: Mapped[str | None] = mapped_column(String())
+    # set for RATE events (NULL = rating cleared)
+    rating: Mapped[float | None] = mapped_column(Numeric(2, 1, asdecimal=False))
+    # set for LIST_ADD / LIST_REMOVE; no foreign key so the history outlives the list
+    list_id: Mapped[int | None] = mapped_column(Integer)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     user: Mapped[User] = relationship(back_populates="interactions")
     painting: Mapped[Painting] = relationship()
 
 
+SEEN_HOW = ("in-person", "online")
+
+
 class UserPaintingState(Base):
     """Current state per (user, painting), updated on each event.
     Avoids replaying like/unlike events to answer "did the user like this?"."""
     __tablename__ = "user_painting_state"
+    __table_args__ = (
+        CheckConstraint("rating IS NULL OR (rating >= 0.5 AND rating <= 5)", name="ck_state_rating_range"),
+        CheckConstraint("seen_how IS NULL OR seen_how IN ('in-person', 'online')", name="ck_state_seen_how"),
+    )
 
     user_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("users.user_id", ondelete="CASCADE"), primary_key=True
@@ -159,6 +185,62 @@ class UserPaintingState(Base):
     )
     # -1 dislike, 0 neutral, 1 like
     reaction: Mapped[int] = mapped_column(SmallInteger, default=0, server_default="0")
+    # 0.5 to 5 in half steps (the API enforces the steps); NULL = not rated
+    rating: Mapped[float | None] = mapped_column(Numeric(2, 1, asdecimal=False))
+    seen: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    seen_how: Mapped[str | None] = mapped_column(String())
+    seen_on: Mapped[date | None] = mapped_column(Date)
+    watchlist: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
     view_count: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     total_dwell_ms: Mapped[int] = mapped_column(BigInteger, default=0, server_default="0")
     last_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+# ------------------------------------------------- reviews and lists
+
+
+class Review(Base):
+    """One review per member and painting; posting again replaces the text."""
+    __tablename__ = "reviews"
+    __table_args__ = (UniqueConstraint("user_id", "painting_id"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.user_id", ondelete="CASCADE"))
+    painting_id: Mapped[str] = mapped_column(
+        ForeignKey("paintings.painting_id", ondelete="RESTRICT"), index=True
+    )
+    text: Mapped[str] = mapped_column(String())
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    user: Mapped[User] = relationship()
+
+
+class PaintingList(Base):
+    __tablename__ = "lists"
+    __table_args__ = (UniqueConstraint("user_id", "name"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.user_id", ondelete="CASCADE"), index=True
+    )
+    name: Mapped[str] = mapped_column(String())
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    user: Mapped[User] = relationship()
+    items: Mapped[list["ListItem"]] = relationship(
+        order_by="ListItem.added_at, ListItem.painting_id",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
+
+
+class ListItem(Base):
+    __tablename__ = "list_items"
+
+    list_id: Mapped[int] = mapped_column(
+        ForeignKey("lists.id", ondelete="CASCADE"), primary_key=True
+    )
+    painting_id: Mapped[str] = mapped_column(
+        ForeignKey("paintings.painting_id", ondelete="RESTRICT"), primary_key=True, index=True
+    )
+    added_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

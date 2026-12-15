@@ -1,14 +1,6 @@
-// Data access for pages. The catalogue comes from the backend (/api); ratings,
-// reviews and lists are still mocked, each function async so swapping a body
-// for a fetch() changes no caller.
-import type { CatalogueStats, Painting, PaintingList, RatingSummary, Review } from "../types";
+// Catalogue data from the backend (/api). Member data (ratings, reviews, lists) is in member.ts.
+import type { CatalogueStats, Painting } from "../types";
 import { apiGet } from "./api";
-import {
-  myLists,
-  popularReviewsByPainting,
-  publicLists,
-  reviewsByPainting,
-} from "./mockData";
 
 // Shapes of the API's responses after camelize(); see backend/views/schemas.py.
 interface ApiArtist {
@@ -112,38 +104,4 @@ export async function getSimilarPaintings(paintingId: string, limit = 6): Promis
 export async function getMoreByArtist(paintingId: string, artistId: string, limit = 6): Promise<Painting[]> {
   const rows = await listPaintings({ artistId, limit: limit + 1 });
   return rows.filter((p) => p.id !== paintingId).slice(0, limit);
-}
-
-export async function getFriendReviews(paintingId: string): Promise<Review[]> {
-  return reviewsByPainting[paintingId] ?? [];
-}
-
-export async function getPopularReviews(paintingId: string): Promise<Review[]> {
-  return popularReviewsByPainting[paintingId] ?? [];
-}
-
-/** Mock: a stable, made-up rating spread per painting, peaking near 4 stars. */
-export async function getRatingSummary(paintingId: string): Promise<RatingSummary> {
-  let seed = [...paintingId].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7);
-  const rand = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
-  const peak = 6 + Math.floor(rand() * 3); // bucket 6–8 = 3.5–4.5 stars
-  const histogram = Array.from({ length: 10 }, (_, i) =>
-    Math.round(200 * Math.exp(-((i - peak) ** 2) / 6) * (0.7 + rand() * 0.6)),
-  );
-  const ratings = histogram.reduce((a, b) => a + b, 0);
-  return {
-    histogram,
-    seenCount: Math.round(ratings * (1.6 + rand())),
-    listCount: publicLists.filter((l) => l.paintingIds.includes(paintingId)).length,
-  };
-}
-
-/** Public lists by other members that include this painting. */
-export async function getListsWithPainting(paintingId: string): Promise<PaintingList[]> {
-  return publicLists.filter((l) => l.paintingIds.includes(paintingId));
-}
-
-/** The viewer's own lists. Copies, so the page can change them locally. */
-export async function getMyLists(): Promise<PaintingList[]> {
-  return myLists.map((l) => ({ ...l, paintingIds: [...l.paintingIds] }));
 }

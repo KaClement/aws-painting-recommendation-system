@@ -3,19 +3,25 @@ import { useParams } from "react-router-dom";
 import Icon from "../components/Icon";
 import PaintingImage from "../components/PaintingImage";
 import SiteNav from "../components/SiteNav";
-import { me } from "../services/mockData";
 import {
+  addToList,
+  createList as createMyList,
+  deleteReview,
+  emptyReactions,
   getListsWithPainting,
-  getMoreByArtist,
   getMyLists,
-  getPainting,
-  getPopularReviews,
+  getMyReactions,
   getRatingSummary,
-  getSimilarPaintings,
-} from "../services/paintings";
+  getReviews,
+  postReview as saveReview,
+  removeFromList,
+  saveMyReactions,
+  type Reactions,
+} from "../services/member";
+import { getMoreByArtist, getPainting, getSimilarPaintings } from "../services/paintings";
 import type { Painting, PaintingList, RatingSummary, Review } from "../types";
 import NotFoundPage from "./NotFoundPage";
-import ActionBar, { initialReactions, type Reactions } from "./painting/ActionBar";
+import ActionBar from "./painting/ActionBar";
 import {
   AboutSection,
   CreditsSection,
@@ -30,7 +36,6 @@ import styles from "./PaintingPage.module.css";
 
 interface PageData {
   painting: Painting;
-  popularReviews: Review[];
   summary: RatingSummary;
   similar: Painting[];
   byArtist: Painting[];
@@ -42,23 +47,23 @@ type LoadState = { status: "loading" } | { status: "missing" } | { status: "erro
 async function loadPage(id: string): Promise<PageData | undefined> {
   const painting = await getPainting(id);
   if (!painting) return undefined;
-  const [popularReviews, summary, similar, byArtist, lists] = await Promise.all([
-    getPopularReviews(id),
+  const [summary, similar, byArtist, lists] = await Promise.all([
     getRatingSummary(id),
     // Optional rows: a failure here leaves the row out instead of the whole page.
     getSimilarPaintings(id).catch(() => []),
     getMoreByArtist(id, painting.artist.id).catch(() => []),
     getListsWithPainting(id),
   ]);
-  return { painting, popularReviews, summary, similar, byArtist, lists };
+  return { painting, summary, similar, byArtist, lists };
 }
 
 export default function PaintingPage() {
   const { id = "" } = useParams();
   const [state, setState] = useState<LoadState>({ status: "loading" });
-  const [reactions, setReactions] = useState<Reactions>(initialReactions);
+  const [reactions, setReactions] = useState<Reactions>(emptyReactions);
   const [myLists, setMyLists] = useState<PaintingList[]>([]);
   const [myReview, setMyReview] = useState<Review | null>(null);
+  const [otherReviews, setOtherReviews] = useState<Review[]>([]);
   const [notice, setNotice] = useState("");
   const imageRef = useRef<HTMLDivElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
@@ -67,8 +72,9 @@ export default function PaintingPage() {
   useEffect(() => {
     let cancelled = false;
     setState({ status: "loading" });
-    setReactions(initialReactions);
+    setReactions(emptyReactions);
     setMyReview(null);
+    setOtherReviews([]);
     loadPage(id)
       .then((data) => {
         if (!cancelled) setState(data ? { status: "ready", data } : { status: "missing" });
@@ -82,8 +88,26 @@ export default function PaintingPage() {
   }, [id]);
 
   useEffect(() => {
-    getMyLists().then(setMyLists);
+    getMyLists().then(setMyLists).catch(() => setNotice("Your lists couldn’t be loaded"));
   }, []);
+
+  // The member's own data. A failure leaves the page readable, just without it.
+  useEffect(() => {
+    let cancelled = false;
+    getMyReactions(id)
+      .then((r) => !cancelled && setReactions(r))
+      .catch(() => {});
+    getReviews(id)
+      .then((r) => {
+        if (cancelled) return;
+        setMyReview(r.mine);
+        setOtherReviews(r.others);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [id]);
 
   useEffect(() => {
     if (state.status === "ready") {
@@ -110,7 +134,30 @@ export default function PaintingPage() {
     return () => ro.disconnect();
   }, [state.status]);
 
-  const updateReactions = useCallback((update: (r: Reactions) => Reactions) => setReactions(update), []);
+  /** Counts and list cards that other changes can move: reload them after a save. */
+  const refreshShared = useCallback(() => {
+    Promise.all([getRatingSummary(id), getListsWithPainting(id)])
+      .then(([summary, lists]) =>
+        setState((s) => (s.status === "ready" ? { status: "ready", data: { ...s.data, summary, lists } } : s)),
+      )
+      .catch(() => {});
+  }, [id]);
+
+  const updateReactions = useCallback(
+    (patch: Partial<Reactions>) => {
+      setReactions((r) => ({ ...r, ...patch }));
+      saveMyReactions(id, patch)
+        .then((saved) => {
+          setReactions(saved);
+          refreshShared();
+        })
+        .catch(() => {
+          setNotice("Couldn’t save that");
+          getMyReactions(id).then(setReactions).catch(() => {});
+        });
+    },
+    [id, refreshShared],
+  );
 
   if (state.status === "missing") return <NotFoundPage />;
   if (state.status === "error") {
@@ -123,38 +170,52 @@ export default function PaintingPage() {
   }
   if (state.status === "loading") return <div className={styles.loading} aria-busy="true" />;
 
-  const { painting, popularReviews, summary, similar, byArtist, lists } = state.data;
+  const { painting, summary, similar, byArtist, lists } = state.data;
+
+  function replaceList(saved: PaintingList) {
+    setMyLists((all) => all.map((l) => (l.id === saved.id ? saved : l)));
+    refreshShared();
+  }
 
   function toggleList(listId: string) {
-    setMyLists((all) =>
-      all.map((l) =>
-        l.id !== listId
-          ? l
-          : {
-              ...l,
-              paintingIds: l.paintingIds.includes(painting.id)
-                ? l.paintingIds.filter((p) => p !== painting.id)
-                : [...l.paintingIds, painting.id],
-            },
-      ),
-    );
+    const list = myLists.find((l) => l.id === listId);
+    if (!list) return;
+    const save = list.paintingIds.includes(painting.id) ? removeFromList : addToList;
+    save(listId, painting.id)
+      .then(replaceList)
+      .catch(() => setNotice("Couldn’t update the list"));
   }
 
   function createList(name: string) {
-    setMyLists((all) => [...all, { id: `new-${Date.now()}`, name, owner: me, paintingIds: [painting.id] }]);
-    setNotice(`Added to “${name}”`);
+    createMyList(name)
+      .then((created) => addToList(created.id, painting.id))
+      .then((saved) => {
+        setMyLists((all) => [...all, saved]);
+        setNotice(`Added to “${saved.name}”`);
+        refreshShared();
+      })
+      .catch(() => setNotice("Couldn’t create the list (is the name already used?)"));
+  }
+
+  async function reloadReviews() {
+    const [reviews, saved] = await Promise.all([getReviews(id), getMyReactions(id)]);
+    setMyReview(reviews.mine);
+    setOtherReviews(reviews.others);
+    setReactions(saved);
+    refreshShared();
   }
 
   function postReview(text: string) {
-    setMyReview({
-      id: "mine",
-      friend: me,
-      rating: reactions.rating,
-      seenInPerson: reactions.seenHow ? reactions.seenHow === "in-person" : undefined,
-      text,
-    });
-    // Writing a review means you've seen it.
-    if (!reactions.seen) setReactions((r) => ({ ...r, seen: true, watchlist: false }));
+    // The server marks the painting seen, which is why the state is read back.
+    saveReview(id, text)
+      .then(reloadReviews)
+      .catch(() => setNotice("Couldn’t post the review"));
+  }
+
+  function removeReview(reviewId: string) {
+    deleteReview(reviewId)
+      .then(reloadReviews)
+      .catch(() => setNotice("Couldn’t delete the review"));
   }
 
   async function share() {
@@ -213,11 +274,11 @@ export default function PaintingPage() {
         <RatingsSection summary={summary} className={styles.areaRatings} />
         <ReviewsSection
           className={styles.areaReviews}
-          popular={popularReviews}
+          popular={otherReviews}
           myReview={myReview}
           myRating={reactions.rating}
           onPost={postReview}
-          onDelete={() => setMyReview(null)}
+          onDelete={removeReview}
         />
         <WhereSection painting={painting} className={styles.areaWhere} />
         <DetailsSection painting={painting} className={styles.areaDetails} />

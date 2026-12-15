@@ -30,3 +30,26 @@ export async function apiGet<T>(path: string, params: Record<string, string | nu
   if (!res.ok) throw new Error(`GET /api${path} failed: ${res.status}`);
   return camelize((await res.json()) as T);
 }
+
+const snakeKey = (key: string) => key.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
+
+function snakeize(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(snakeize);
+  if (value !== null && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [snakeKey(k), snakeize(v)]));
+  }
+  return value;
+}
+
+/** POST/PUT/DELETE /api/<path> with a camelCase body sent as snake_case. Resolves to
+ *  undefined when the answer has no body (204); throws on any failure, 409 included. */
+export async function apiSend<T = undefined>(method: "POST" | "PUT" | "DELETE", path: string, body?: object) {
+  const res = await fetch(`/api${path}`, {
+    method,
+    headers: body ? { "Content-Type": "application/json" } : undefined,
+    body: body ? JSON.stringify(snakeize(body)) : undefined,
+  });
+  if (!res.ok) throw new Error(`${method} /api${path} failed: ${res.status}`);
+  if (res.status === 204) return undefined;
+  return camelize((await res.json()) as T);
+}

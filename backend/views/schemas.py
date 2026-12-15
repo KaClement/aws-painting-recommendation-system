@@ -4,10 +4,12 @@ so here, we receive json,and send json. we need to make sure these object serial
 
 also it performs data validation with pydantic. """
 import uuid
-from datetime import datetime
-from typing import Annotated
+from datetime import date, datetime
+from typing import Annotated, Literal
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field, HttpUrl, PlainSerializer
+from pydantic import (
+    AfterValidator, BaseModel, ConfigDict, EmailStr, Field, HttpUrl, PlainSerializer, field_validator,
+)
 
 from backend.models.models import OAuthProvider
 
@@ -128,3 +130,95 @@ class UserOut(UserBase):
     created_at: datetime
     last_login_at: datetime | None = None
     oauth_accounts: list[OAuthAccountOut] = []
+
+
+# ------------------------------------------------------ member features
+
+
+SeenHow = Literal["in-person", "online"]
+
+
+class MemberPaintingState(BaseModel):
+    """Output of GET/PUT /api/me/paintings/{id}: the member's own state for one painting."""
+    model_config = ConfigDict(from_attributes=True)
+    rating: float | None = None
+    seen: bool = False
+    seen_how: SeenHow | None = None
+    seen_on: date | None = None
+    watchlist: bool = False
+    liked: bool = False
+
+
+class MemberPaintingStateUpdate(BaseModel):
+    """Input of PUT: only the fields sent change. rating null clears it."""
+    model_config = ConfigDict(extra="forbid")
+    rating: float | None = None
+    seen: bool | None = None
+    seen_how: SeenHow | None = None
+    seen_on: date | None = None
+    watchlist: bool | None = None
+    liked: bool | None = None
+
+    @field_validator("rating")
+    @classmethod
+    def half_steps(cls, v: float | None) -> float | None:
+        if v is not None and not (0.5 <= v <= 5 and (v * 2).is_integer()):
+            raise ValueError("rating must be 0.5 to 5 in half steps")
+        return v
+
+    @field_validator("seen", "watchlist", "liked")
+    @classmethod
+    def not_null(cls, v: bool | None) -> bool | None:
+        if v is None:
+            raise ValueError("must be true or false")
+        return v
+
+
+class ReviewCreate(BaseModel):
+    text: str = Field(min_length=1, max_length=5000)
+
+    @field_validator("text")
+    @classmethod
+    def strip(cls, v: str) -> str:
+        v = v.strip()
+        if not v:
+            raise ValueError("text must not be blank")
+        return v
+
+
+class ReviewOut(BaseModel):
+    id: int
+    painting_id: str
+    author: str | None
+    text: str
+    # the author's rating and how they saw it, read from their current state
+    rating: float | None = None
+    seen_how: SeenHow | None = None
+    mine: bool
+    created_at: datetime
+
+
+class RatingsOut(BaseModel):
+    """histogram[i] = number of ratings of (i + 1) / 2 stars."""
+    histogram: list[int]
+    seen_count: int
+    list_count: int
+
+
+class ListCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=100)
+
+    @field_validator("name")
+    @classmethod
+    def strip(cls, v: str) -> str:
+        v = v.strip()
+        if not v:
+            raise ValueError("name must not be blank")
+        return v
+
+
+class ListOut(BaseModel):
+    id: int
+    name: str
+    owner: str | None
+    painting_ids: list[str]

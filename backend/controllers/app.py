@@ -6,9 +6,12 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from backend.config.db import engine, get_session
+from backend.config.db import SessionLocal, engine, get_session
+from backend.config.members import ensure_stand_in_member
+from backend.config.schema import ensure_schema
 from backend.config.settings import IMAGES_DIR
-from backend.models.models import Base, Painting
+from backend.controllers import member
+from backend.models.models import Painting
 from backend.repositories.catalogue_repository import CatalogueRepository
 from backend.repositories.painting_repository import PaintingRepository
 from backend.repositories.user_repository import UserRepository
@@ -27,7 +30,9 @@ from backend.views.schemas import (
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     # No Alembic: tables are created at startup; the loader upserts into them.
-    Base.metadata.create_all(engine)
+    ensure_schema(engine)
+    with SessionLocal.begin() as session:
+        ensure_stand_in_member(session)
     yield
 
 
@@ -166,6 +171,7 @@ def health(session: SessionDep):
 
 
 app.include_router(api)
+app.include_router(member.router)
 
 IMAGES_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/images", StaticFiles(directory=IMAGES_DIR), name="images")

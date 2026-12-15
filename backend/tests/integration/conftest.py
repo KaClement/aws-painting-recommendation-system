@@ -69,8 +69,10 @@ def client(engine, tmp_path, monkeypatch):
         s.add_all(paintings)
 
     def override():
+        # Commits like backend.config.db.get_session, so writes persist across requests.
         with Session() as session:
             yield session
+            session.commit()
 
     monkeypatch.setattr(app_module, "IMAGES_DIR", tmp_path)
     app_module.app.dependency_overrides[get_session] = override
