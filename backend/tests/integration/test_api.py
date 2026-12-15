@@ -1,5 +1,6 @@
 """Intent: the catalogue API of the task's brief: filters on /api/paintings,
-joins on artists and museums, the recommendation stub, stats and health."""
+joins on artists and museums, the /similar route, stats and health."""
+from backend.controllers import app as app_module
 
 
 def ids(response):
@@ -43,6 +44,8 @@ def test_painting_detail_embeds_artist_and_museum(client):
     assert body["artist"]["full_name"] == "Francisco Goya"
     assert body["artist"]["birth"] == 1746
     assert body["museum"]["name"] == "Museo del Prado"
+    assert body["museum"]["country"] == "Spain"
+    assert body["year"] == 1795
     assert client.get("/api/paintings/Q0").status_code == 404
 
 
@@ -52,8 +55,14 @@ def test_image_url_only_when_the_file_is_on_disk(client, tmp_path):
     assert client.get("/api/paintings/Q152867").json()["image_url"] == "/images/Q152867.jpg"
 
 
-def test_similar_is_empty_until_the_recommender_is_written(client):
-    assert client.get("/api/paintings/Q152867/similar").json() == []
+def test_similar_keeps_the_recommenders_order_and_drops_unknown_ids(client):
+    class Fake:
+        def similar_paintings(self, painting_id, limit):
+            return ["Q1173", "Q404", "Q152867", "Q1091086", "Q1173"]
+
+    app_module.app.dependency_overrides[app_module.get_recommendation_service] = lambda: Fake()
+    r = client.get("/api/paintings/Q152867/similar")
+    assert ids(r) == ["Q1173", "Q152867", "Q1091086"]
     assert client.get("/api/paintings/Q0/similar").status_code == 404
 
 

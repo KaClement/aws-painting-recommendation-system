@@ -32,6 +32,8 @@ class Painting(Base):
     artist_id: Mapped[str | None] = mapped_column(ForeignKey("artists.artist_id"))
     style: Mapped[str | None] = mapped_column(String())
     size: Mapped[str | None] = mapped_column(String())
+    # year of creation (Wikidata P571), the first one when several are given
+    year: Mapped[int | None] = mapped_column(Integer)
     museum_id: Mapped[str | None] = mapped_column(ForeignKey("museums.museum_id"))
     link: Mapped[str | None] = mapped_column(String())
     subject: Mapped[str | None] = mapped_column(String())
@@ -58,6 +60,7 @@ class Museum(Base):
     name: Mapped[str | None] = mapped_column(String())
     address: Mapped[str | None] = mapped_column(String())
     city: Mapped[str | None] = mapped_column(String())
+    country: Mapped[str | None] = mapped_column(String())
 
 
 # ---------------------------------------------------------------- users

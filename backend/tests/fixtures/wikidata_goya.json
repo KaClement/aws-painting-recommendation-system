@@ -1,0 +1,1102 @@
+{
+ "paintings": {
+  "head": {
+   "vars": [
+    "painting",
+    "paintingLabel",
+    "image",
+    "collection",
+    "height",
+    "width",
+    "sitelinks",
+    "year",
+    "genres",
+    "movements"
+   ]
+  },
+  "results": {
+   "bindings": [
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q152867"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "La maja desnuda"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Maja%20desnuda%20%28museo%20del%20Prado%29.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q160112"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "98"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "191"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "45"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1795"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "nude, portrait"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Romanticism"
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1091086"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "The Third of May 1808"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Francisco%20de%20Goya%20y%20Lucientes%20-%20Los%20fusilamientos%20del%20tres%20de%20mayo%20-%201814.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q160112"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "268"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "347"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "45"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1814"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "history painting"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Romanticism"
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1150997"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Saturn Devouring His Son"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Francisco%20de%20Goya%2C%20Saturno%20devorando%20a%20su%20hijo%20%281819-1823%29.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q160112"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "143.5"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "81.4"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "37"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1820"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "mythological painting, Expressionism"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Romanticism"
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q920030"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Charles IV of Spain and His Family"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/La%20familia%20de%20Carlos%20IV%2C%20por%20Francisco%20de%20Goya.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q160112"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "280"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "336"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "30"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1800"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "group portrait"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Romanticism"
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q2735507"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "The Clothed Maja"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Goya%20Maja%20ubrana2.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1322403"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "95"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "190"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "28"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1800"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "portrait"
+     },
+     "movements": {
+      "type": "literal",
+      "value": ""
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q2735507"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "The Clothed Maja"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Goya%20Maja%20ubrana2.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q160112"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "95"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "190"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "28"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1800"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "portrait"
+     },
+     "movements": {
+      "type": "literal",
+      "value": ""
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q2983399"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "The Second of May 1808"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/El%20dos%20de%20mayo%20de%201808%20en%20Madrid.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q160112"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "268.5"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "347.5"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "25"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1814"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "history painting"
+     },
+     "movements": {
+      "type": "literal",
+      "value": ""
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q500936"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "The Dog"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Goya%20Dog.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q160112"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "131"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "79"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "19"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1820"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "animal art, landscape painting"
+     },
+     "movements": {
+      "type": "literal",
+      "value": ""
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q2528477"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Witches' Sabbath"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/El%20Aquelarre.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q160112"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "140"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "438"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "18"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1820"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "genre art"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Romanticism"
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q2413468"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "The Colossus"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/El%20coloso.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q160112"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "116"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "105"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "16"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1818"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "mythological painting"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Romanticism"
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q2736334"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Witches' Sabbath"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/GOYA%20-%20El%20aquelarre%20%28Museo%20L%C3%A1zaro%20Galdiano%2C%20Madrid%2C%201797-98%29.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q386570"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "43"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "30"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "15"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1798"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "fantastic art"
+     },
+     "movements": {
+      "type": "literal",
+      "value": ""
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q3035829"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Manuel Osorio Manrique de Zúñiga"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Don%20Manuel%20Osorio%20Manrique%20de%20Z%C3%BA%C3%B1iga.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q160236"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "127"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "101.6"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "15"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1780"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "portrait"
+     },
+     "movements": {
+      "type": "literal",
+      "value": ""
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1585399"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Portrait of Doña Isabel de Porcel"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Do%C3%B1a%20Isabel%20de%20Porcel%20by%20Francisco%20de%20Goya.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q180788"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "82"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "55"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "15"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1805"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "portrait"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Romanticism"
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q2088930"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "The Milkmaid of Bordeaux"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Goya%20MilkMaid.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q160112"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "74"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "68"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "15"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1827"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "portrait"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Neoclassicism"
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q3543882"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Atropos"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Atropos%20o%20Las%20Parcas.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q160112"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "123"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "266"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "14"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1820"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "mythological painting"
+     },
+     "movements": {
+      "type": "literal",
+      "value": ""
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q6025697"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Boys playing soldiers"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Muchachos%20jugando%20a%20soldados.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q160112"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "146"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "94"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "13"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1778"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "genre art"
+     },
+     "movements": {
+      "type": "literal",
+      "value": ""
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1747282"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Fight with Cudgels"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Duelo%20a%20garrotazos%2C%20por%20Goya.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q160112"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "125"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "261"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "13"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1820"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "genre art"
+     },
+     "movements": {
+      "type": "literal",
+      "value": ""
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q3825327"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Blind Man's Bluff"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/La%20gallina%20ciega%20%28cart%C3%B3n%20restaurado%29%20por%20Francisco%20de%20Goya.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q160112"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "269"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "350"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "13"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1788"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "genre art"
+     },
+     "movements": {
+      "type": "literal",
+      "value": ""
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q920041"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "The Burial of the Sardine"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/GOYA%20-%20Entierro%20de%20la%20Sardina%20%28Real%20Academia%20de%20Bellas%20Artes%20de%20San%20Fernando%2C%201812-14%29.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1322403"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "80"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "60"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "12"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1900"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "genre art"
+     },
+     "movements": {
+      "type": "literal",
+      "value": ""
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q926809"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Portrait of the Marchioness of Santa Cruz"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Retrato%20de%20la%20Marquesa%20de%20Santa%20Cruz.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q160112"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "124.7"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "207.7"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "12"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1805"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "historiated portrait"
+     },
+     "movements": {
+      "type": "literal",
+      "value": ""
+     }
+    }
+   ]
+  }
+ },
+ "artist": {
+  "head": {
+   "vars": [
+    "artistLabel",
+    "given",
+    "family",
+    "nationality",
+    "movements",
+    "birthYear",
+    "deathYear"
+   ]
+  },
+  "results": {
+   "bindings": [
+    {
+     "artistLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Francisco Goya"
+     },
+     "given": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Francisco José"
+     },
+     "family": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Goya"
+     },
+     "nationality": {
+      "type": "literal",
+      "value": "Spain"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Romanticism, Rococo"
+     },
+     "birthYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1746"
+     },
+     "deathYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1828"
+     }
+    }
+   ]
+  }
+ },
+ "museums": {
+  "head": {
+   "vars": [
+    "museum",
+    "museumLabel",
+    "addr",
+    "city",
+    "country"
+   ]
+  },
+  "results": {
+   "bindings": [
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q160112"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Museo del Prado"
+     },
+     "addr": {
+      "xml:lang": "es",
+      "type": "literal",
+      "value": "Paseo del Prado, 28014 Madrid"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Madrid"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Spain"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q386570"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Lázaro Galdiano Museum"
+     },
+     "addr": {
+      "xml:lang": "es",
+      "type": "literal",
+      "value": "Calle Serrano 122, 28006 Madrid"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Madrid"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Spain"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1322403"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Royal Academy of Fine Arts of San Fernando"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Madrid"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Spain"
+     }
+    }
+   ]
+  }
+ }
+}

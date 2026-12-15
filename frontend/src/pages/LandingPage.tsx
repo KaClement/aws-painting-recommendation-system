@@ -4,7 +4,6 @@ import Icon, { type IconName } from "../components/Icon";
 import PaintingImage from "../components/PaintingImage";
 import { signIn } from "../services/auth";
 import {
-  FEATURED_PAINTING_ID,
   getCatalogueStats,
   getLandingCollage,
 } from "../services/paintings";
@@ -45,8 +44,9 @@ export default function LandingPage() {
   const [stats, setStats] = useState<CatalogueStats | null>(null);
 
   useEffect(() => {
-    getLandingCollage().then(setCollage);
-    getCatalogueStats().then(setStats);
+    // The page is usable without them: on failure the collage and numbers stay empty.
+    getLandingCollage().then(setCollage).catch(() => {});
+    getCatalogueStats().then(setStats).catch(() => {});
   }, []);
 
   return (
@@ -58,7 +58,7 @@ export default function LandingPage() {
           <nav className={`container ${styles.nav}`} aria-label="Main">
             <Logo />
             <span className={styles.spacer} />
-            <Link to={`/paintings/${FEATURED_PAINTING_ID}`} className={styles.navLink}>
+            <Link to="/paintings" className={styles.navLink}>
               Explore<span className={styles.navLinkLong}>&nbsp;paintings</span>
             </Link>
             <button type="button" className={styles.signInSmall} onClick={() => signIn("google")}>
@@ -84,7 +84,7 @@ export default function LandingPage() {
                 <button type="button" className={styles.secondaryAuth} onClick={() => signIn("github")}>
                   Continue with GitHub
                 </button>
-                <Link to={`/paintings/${FEATURED_PAINTING_ID}`} className={styles.guestLink}>
+                <Link to="/paintings" className={styles.guestLink}>
                   Continue without an account
                 </Link>
               </div>
@@ -125,9 +125,9 @@ export default function LandingPage() {
       <div className={`container ${styles.rest}`}>
         {stats && (
           <section className={styles.stats} aria-label="In the catalogue">
-            <Stat value={stats.paintings} label="paintings" />
-            <Stat value={stats.artists} label="artists" />
-            <Stat value={stats.museums} label="museums" />
+            <Stat value={stats.paintings} one="painting" many="paintings" />
+            <Stat value={stats.artists} one="artist" many="artists" />
+            <Stat value={stats.museums} one="museum" many="museums" />
           </section>
         )}
 
@@ -146,11 +146,11 @@ export default function LandingPage() {
   );
 }
 
-function Stat({ value, label }: { value: number; label: string }) {
+function Stat({ value, one, many }: { value: number; one: string; many: string }) {
   return (
     <div className={styles.stat}>
       <span className={styles.statValue}>{numberFormat.format(value)}</span>
-      <span className={styles.statLabel}>{label}</span>
+      <span className={styles.statLabel}>{value === 1 ? one : many}</span>
     </div>
   );
 }

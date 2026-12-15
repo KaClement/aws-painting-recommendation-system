@@ -1,5 +1,5 @@
-// Paths for the catalogue's browse pages. The pages themselves don't exist yet,
-// so these currently land on the 404 page.
+// Paths for the catalogue's browse pages. Only /paintings exists so far; the
+// others currently land on the 404 page.
 const slug = (s: string) =>
   s
     .toLowerCase()
@@ -15,7 +15,7 @@ export const museumPath = (id: string) => `/museums/${id}`;
 
 export const memberPath = (handle: string) => `/members/${encodeURIComponent(handle)}`;
 
-/** Main sections in the site header. None of these pages exist yet. */
+/** Main sections in the site header. Only Paintings has a page yet. */
 export const siteSections = [
   { label: "Paintings", path: "/paintings" },
   { label: "Artists", path: "/artists" },

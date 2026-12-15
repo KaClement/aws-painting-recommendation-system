@@ -10,9 +10,6 @@ import {
   reviewsByPainting,
 } from "./mockData";
 
-/** The Third of May 1808: where the landing page's "explore" links go. */
-export const FEATURED_PAINTING_ID = "Q1091086";
-
 // Shapes of the API's responses after camelize(); see backend/views/schemas.py.
 interface ApiArtist {
   artistId: string;
@@ -25,6 +22,7 @@ interface ApiMuseum {
   museumId: string;
   name: string | null;
   city: string | null;
+  country: string | null;
   address: string | null;
 }
 interface ApiPainting {
@@ -33,6 +31,7 @@ interface ApiPainting {
   artistId: string | null;
   style: string | null;
   subject: string | null;
+  year: number | null;
   link: string | null;
   imageUrl: string | null;
   artist: ApiArtist | null;
@@ -60,8 +59,9 @@ function toPainting(p: ApiPainting): Painting {
     },
     style: p.style ?? "",
     subject: p.subject ?? undefined,
+    year: p.year ?? undefined,
     museum: p.museum
-      ? { id: p.museum.museumId, name: p.museum.name ?? "Museum", city: p.museum.city ?? undefined, address: p.museum.address ?? undefined }
+      ? { id: p.museum.museumId, name: p.museum.name ?? "Museum", city: p.museum.city ?? undefined, country: p.museum.country ?? undefined, address: p.museum.address ?? undefined }
       : undefined,
     imageUrl: p.imageUrl ?? undefined,
     commonsUrl: commonsFilePage(p.link),

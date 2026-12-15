@@ -49,6 +49,18 @@ class PaintingRepository:
         )
         return self.session.scalars(stmt).unique().one_or_none()
 
+    def get_many(self, painting_ids: list[str]) -> list[Painting]:
+        """One query; keeps the order of `painting_ids` and drops unknown ones."""
+        if not painting_ids:
+            return []
+        stmt = (
+            select(Painting)
+            .where(Painting.painting_id.in_(painting_ids))
+            .options(joinedload(Painting.artist), joinedload(Painting.museum))
+        )
+        by_id = {p.painting_id: p for p in self.session.scalars(stmt).unique()}
+        return [by_id[i] for i in dict.fromkeys(painting_ids) if i in by_id]
+
     def counts(self) -> dict[str, int]:
         count = lambda col: self.session.scalar(select(func.count()).select_from(col)) or 0
         return {

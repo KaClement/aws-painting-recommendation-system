@@ -18,7 +18,7 @@ Then open http://localhost:5173.
 - `db` is Postgres. `loader` runs once: it fetches the 10 most famous Goya paintings from Wikidata, upserts them by QID and downloads each image at 1280 px to `data/images/<QID>.jpg` (git ignores `data/`). `backend` starts after it, and `frontend` is the Vite dev server.
 - The API is at http://localhost:8000/api (interactive docs at `/docs`) and the images at `/images`. Vite proxies both, so the frontend only talks to its own origin.
 - Backend and frontend reload when you edit `backend/`, `scripts/` or `frontend/src/`.
-- Re-run the loader any time with `docker compose run --rm loader`. It never drops tables, so rows other than the catalogue are kept, and images already on disk are not downloaded again.
+- Re-run the loader any time with `docker compose run --rm loader` (add `--artist Q…` after `loader` to load another painter; `--limit N` changes the count). If Wikidata is down but paintings are already loaded, it keeps them and exits normally. It never drops tables, so rows other than the catalogue are kept, and images already on disk are not downloaded again.
 - Paintings come from Wikidata (CC0) and images from Wikimedia Commons; each painting page links the image's Commons page, which has its author and licence.
 - Sign-in with OAuth is paused: the sign-in buttons do nothing yet.
 
@@ -30,5 +30,11 @@ Then open http://localhost:5173.
 
 ```sh
 pip install -r requirements-dev.txt
+docker run --rm -d -p 55432:5432 -e POSTGRES_PASSWORD=pw -e POSTGRES_DB=videre_test postgres:17-alpine
+export TEST_DATABASE_URL=postgresql+psycopg://postgres:pw@localhost:55432/videre_test
 python -m pytest backend/tests
 ```
+
+The tests drop and recreate tables in `TEST_DATABASE_URL`, so use a throwaway database whose name contains `test`.
+
+There are no migrations: after pulling a change to the models, reset the database with `docker compose down -v`.

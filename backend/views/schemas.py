@@ -27,6 +27,7 @@ class PaintingBase(BaseModel):
     artist_id: str | None = Field(examples=["Q5432"])
     style: str | None = None
     size: str | None = None
+    year: int | None = None
     museum_id: str | None = Field(default=None, examples=["Q160112"])
     link: HttpUrlStr | None = None
     subject: str | None = Field(default=None, examples=["war"])
@@ -59,6 +60,7 @@ class MuseumOut(BaseModel):
     name: str | None = None
     address: str | None = None
     city: str | None = None
+    country: str | None = None
 
 
 class MuseumWithCount(MuseumOut):

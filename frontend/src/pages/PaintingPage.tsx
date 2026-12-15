@@ -37,7 +37,7 @@ interface PageData {
   lists: PaintingList[];
 }
 
-type LoadState = { status: "loading" } | { status: "missing" } | { status: "ready"; data: PageData };
+type LoadState = { status: "loading" } | { status: "missing" } | { status: "error" } | { status: "ready"; data: PageData };
 
 async function loadPage(id: string): Promise<PageData | undefined> {
   const painting = await getPainting(id);
@@ -45,8 +45,9 @@ async function loadPage(id: string): Promise<PageData | undefined> {
   const [popularReviews, summary, similar, byArtist, lists] = await Promise.all([
     getPopularReviews(id),
     getRatingSummary(id),
-    getSimilarPaintings(id),
-    getMoreByArtist(id, painting.artist.id),
+    // Optional rows: a failure here leaves the row out instead of the whole page.
+    getSimilarPaintings(id).catch(() => []),
+    getMoreByArtist(id, painting.artist.id).catch(() => []),
     getListsWithPainting(id),
   ]);
   return { painting, popularReviews, summary, similar, byArtist, lists };
@@ -68,9 +69,13 @@ export default function PaintingPage() {
     setState({ status: "loading" });
     setReactions(initialReactions);
     setMyReview(null);
-    loadPage(id).then((data) => {
-      if (!cancelled) setState(data ? { status: "ready", data } : { status: "missing" });
-    });
+    loadPage(id)
+      .then((data) => {
+        if (!cancelled) setState(data ? { status: "ready", data } : { status: "missing" });
+      })
+      .catch(() => {
+        if (!cancelled) setState({ status: "error" });
+      });
     return () => {
       cancelled = true;
     };
@@ -108,6 +113,14 @@ export default function PaintingPage() {
   const updateReactions = useCallback((update: (r: Reactions) => Reactions) => setReactions(update), []);
 
   if (state.status === "missing") return <NotFoundPage />;
+  if (state.status === "error") {
+    return (
+      <main className="container" style={{ minHeight: "60vh", display: "flex", flexDirection: "column", justifyContent: "center", gap: 12 }}>
+        <h1 style={{ margin: 0, fontSize: 28 }}>The catalogue couldn’t be reached.</h1>
+        <p style={{ margin: 0, color: "var(--muted)" }}>Try again in a moment.</p>
+      </main>
+    );
+  }
   if (state.status === "loading") return <div className={styles.loading} aria-busy="true" />;
 
   const { painting, popularReviews, summary, similar, byArtist, lists } = state.data;

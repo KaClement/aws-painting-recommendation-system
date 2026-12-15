@@ -203,8 +203,8 @@ export function WhereSection({ painting, className }: { painting: Painting; clas
           <Link to={museumPath(museum.id)} className={`${styles.link} ${styles.museumName}`}>
             {museum.name}
           </Link>
-          {(museum.city || museum.address) && (
-            <span className={styles.museumPlace}>{[museum.address, museum.city].filter(Boolean).join(", ")}</span>
+          {(museum.city || museum.address || museum.country) && (
+            <span className={styles.museumPlace}>{[museum.address, museum.city, museum.country].filter(Boolean).join(", ")}</span>
           )}
           {onDisplay !== undefined && (
             <span className={`${styles.status} ${onDisplay ? styles.statusOn : ""}`}>
@@ -221,6 +221,12 @@ export function WhereSection({ painting, className }: { painting: Painting; clas
 
 /* ---------- Details ---------- */
 
+function artistFacts(artist: Painting["artist"]): string {
+  const years = artist.birth && artist.death ? `${artist.birth}–${artist.death}` : undefined;
+  const facts = [artist.nationality, years].filter(Boolean).join(", ");
+  return facts ? `, ${facts}` : "";
+}
+
 export function DetailsSection({ painting, className }: { painting: Painting; className?: string }) {
   const { artist, museum } = painting;
   return (
@@ -233,6 +239,12 @@ export function DetailsSection({ painting, className }: { painting: Painting; cl
           </Link>
           {artistFacts(artist)}
         </dd>
+        {painting.year && (
+          <>
+            <dt>Year</dt>
+            <dd>{painting.year}</dd>
+          </>
+        )}
         {painting.style && (
           <>
             <dt>Style</dt>
@@ -260,7 +272,7 @@ export function DetailsSection({ painting, className }: { painting: Painting; cl
               <Link to={museumPath(museum.id)} className={styles.link}>
                 {museum.name}
               </Link>
-              {museum.city && `, ${museum.city}`}
+              {[museum.city, museum.country].filter(Boolean).map((part) => `, ${part}`)}
             </>
           ) : (
             "Not in a public collection"
@@ -288,45 +300,16 @@ export function PaintingRow({ id, title, paintings }: { id: string; title: React
 
 /* ---------- Lists that include it ---------- */
 
-function artistFacts(artist: Painting["artist"]): string {
-  const years = artist.birth && artist.death ? `${artist.birth}–${artist.death}` : undefined;
-  const facts = [artist.nationality, years].filter(Boolean).join(", ");
-  return facts ? `, ${facts}` : "";
-}
-
-/* ---------- Credits ---------- */
-
-/** Wikidata's data is CC0; the image's author and licence are on its Commons page. */
-export function CreditsSection({ painting }: { painting: Painting }) {
-  return (
-    <p className={styles.credits}>
-      Details from{" "}
-      <a href={`https://www.wikidata.org/wiki/${painting.id}`} className={styles.link}>
-        Wikidata
-      </a>{" "}
-      (CC0).
-      {painting.commonsUrl && (
-        <>
-          {" "}
-          Image from{" "}
-          <a href={painting.commonsUrl} className={styles.link}>
-            Wikimedia Commons
-          </a>
-          ; author and licence on that page.
-        </>
-      )}
-    </p>
-  );
-}
-
 function ListCard({ list }: { list: PaintingList }) {
   const [covers, setCovers] = useState<Painting[]>([]);
   const coverIds = list.paintingIds.slice(0, 3).join(",");
   useEffect(() => {
     let cancelled = false;
-    Promise.all(coverIds.split(",").filter(Boolean).map(getPainting)).then((found) => {
-      if (!cancelled) setCovers(found.filter((p): p is Painting => Boolean(p)));
-    });
+    Promise.all(coverIds.split(",").filter(Boolean).map(getPainting))
+      .then((found) => {
+        if (!cancelled) setCovers(found.filter((p): p is Painting => Boolean(p)));
+      })
+      .catch(() => {}); // covers are decorative: show the card without them
     return () => {
       cancelled = true;
     };
@@ -357,5 +340,30 @@ export function ListsSection({ lists }: { lists: PaintingList[] }) {
         ))}
       </div>
     </Section>
+  );
+}
+
+/* ---------- Credits ---------- */
+
+/** Wikidata's data is CC0; the image's author and licence are on its Commons page. */
+export function CreditsSection({ painting }: { painting: Painting }) {
+  return (
+    <p className={styles.credits}>
+      Details from{" "}
+      <a href={`https://www.wikidata.org/wiki/${painting.id}`} className={styles.link}>
+        Wikidata
+      </a>{" "}
+      (CC0).
+      {painting.commonsUrl && (
+        <>
+          {" "}
+          Image from{" "}
+          <a href={painting.commonsUrl} className={styles.link}>
+            Wikimedia Commons
+          </a>
+          ; author and licence on that page.
+        </>
+      )}
+    </p>
   );
 }

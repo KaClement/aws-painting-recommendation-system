@@ -13,6 +13,7 @@ export interface Museum {
   id: string;
   name: string;
   city?: string;
+  country?: string;
   address?: string;
 }
 
@@ -23,6 +24,7 @@ export interface Painting {
   /** Empty when Wikidata has no movement for it. */
   style: string;
   subject?: string;
+  year?: number;
   museum?: Museum;
   /** One condensed paragraph: origin, how it was painted, a fun fact. */
   description?: string;

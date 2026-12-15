@@ -99,7 +99,7 @@ def similar_paintings(
 ):
     if repo.get(painting_id) is None:
         raise HTTPException(404, "Painting not found")
-    return [painting_out(p) for p in recommender.similar_paintings(painting_id, limit)]
+    return [painting_out(p) for p in repo.get_many(recommender.similar_paintings(painting_id, limit))]
 
 
 @api.get("/artists", response_model=list[ArtistWithCount])

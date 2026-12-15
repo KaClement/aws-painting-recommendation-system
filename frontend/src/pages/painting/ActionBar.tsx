@@ -80,10 +80,14 @@ export default function ActionBar({
             <Link to={artistPath(artist.id)} className={`${styles.link} ${styles.artistName}`}>
               {artist.fullName}
             </Link>
-            {" · "}
-            <Link to={stylePath(painting.style)} className={styles.link}>
-              {painting.style}
-            </Link>
+            {painting.style && (
+              <>
+                {" · "}
+                <Link to={stylePath(painting.style)} className={styles.link}>
+                  {painting.style}
+                </Link>
+              </>
+            )}
             {painting.subject && (
               <>
                 {" · "}

@@ -1,0 +1,25 @@
+""" for serializing and de-serializiong object.
+
+so here, we receive json,and send json. we need a factory for making sure these object serialize and deserialize well.
+
+also it performs data validation with pydantic. """
+from pydantic import BaseModel, Field, HttpUrl, ConfigDict
+
+class PaintingBase(BaseModel):
+    painting_id : int
+    name: str | None = None
+    artist_id: int
+    style: str | None = None
+    size: str | None = None
+    museum_id: int
+    link: HttpUrl | None = None
+    subject: str | None = Field(default= None, examples=['war'])
+
+class PaintingCreate(PaintingBase):
+    pass
+
+class PaintingOut(PaintingBase):
+    pass
+
+
+

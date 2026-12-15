@@ -33,7 +33,7 @@ export default function PaintingImage({
     );
   }
 
-  // No image in the mock data yet: a tinted placeholder.
+  // No local copy of the image (not downloaded yet): a tinted placeholder.
   return (
     <div
       className={`${classes} ${styles.placeholder}`}
