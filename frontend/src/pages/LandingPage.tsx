@@ -134,7 +134,9 @@ export default function LandingPage() {
         <footer className={styles.footer}>
           <span className={styles.footerName}>{APP_NAME}</span>
           <nav className={styles.footerLinks} aria-label="Footer">
-            <a href="#">About</a>
+            <Link to="/paintings">Paintings</Link>
+            <a href="https://www.wikidata.org">Data: Wikidata (CC0)</a>
+            <a href="https://commons.wikimedia.org">Images: Wikimedia Commons</a>
             <a href="#">Privacy</a>
             <a href="#">Contact</a>
           </nav>

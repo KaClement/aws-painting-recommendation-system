@@ -18,6 +18,7 @@ import NotFoundPage from "./NotFoundPage";
 import ActionBar, { initialReactions, type Reactions } from "./painting/ActionBar";
 import {
   AboutSection,
+  CreditsSection,
   DetailsSection,
   ListsSection,
   PaintingRow,
@@ -45,7 +46,7 @@ async function loadPage(id: string): Promise<PageData | undefined> {
     getPopularReviews(id),
     getRatingSummary(id),
     getSimilarPaintings(id),
-    getMoreByArtist(id),
+    getMoreByArtist(id, painting.artist.id),
     getListsWithPainting(id),
   ]);
   return { painting, popularReviews, summary, similar, byArtist, lists };
@@ -210,6 +211,7 @@ export default function PaintingPage() {
         <PaintingRow id="similar-heading" title="Similar paintings" paintings={similar} />
         <PaintingRow id="artist-heading" title={`More by ${painting.artist.fullName}`} paintings={byArtist} />
         <ListsSection lists={lists} />
+        <CreditsSection painting={painting} />
       </main>
 
       <div className={styles.toast} role="status" aria-live="polite">

@@ -1,0 +1,66 @@
+# Development stack: hot reload on backend and frontend.
+#   cp .env.example .env && docker compose up --build
+# Open http://localhost:5173
+
+x-backend: &backend
+  build:
+    context: .
+    dockerfile: infra/docker/backend.Dockerfile
+  environment:
+    DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-videre}:${POSTGRES_PASSWORD:-videre}@db:5432/${POSTGRES_DB:-videre}
+  volumes:
+    - ./backend:/app/backend
+    - ./scripts:/app/scripts
+    - ./data:/app/data # images land in ./data/images, which git ignores
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-videre}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-videre}
+      POSTGRES_DB: ${POSTGRES_DB:-videre}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # One-shot: upserts 10 Goya paintings from Wikidata and downloads their images.
+  # Re-run on demand: docker compose run --rm loader
+  loader:
+    <<: *backend
+    command: ["python", "-m", "scripts.load_wikidata"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  backend:
+    <<: *backend
+    command: ["uvicorn", "backend.controllers.app:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    ports:
+      - "8000:8000"
+    depends_on:
+      loader:
+        condition: service_completed_successfully
+
+  frontend:
+    build:
+      context: .
+      dockerfile: infra/docker/frontend.Dockerfile
+    environment:
+      API_PROXY_TARGET: http://backend:8000
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/index.html:/app/index.html
+      - ./frontend/vite.config.ts:/app/vite.config.ts
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

@@ -1,11 +1,11 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import Avatar from "../../components/Avatar";
 import PaintingImage from "../../components/PaintingImage";
 import PaintingTile from "../../components/PaintingTile";
 import { Stars, StarRow, formatRating } from "../../components/StarRating";
 import { artistPath, museumPath, stylePath, subjectPath } from "../../links";
-import { getPaintingById } from "../../services/paintings";
+import { getPainting } from "../../services/paintings";
 import type { Painting, PaintingList, RatingSummary, Review } from "../../types";
 import styles from "../PaintingPage.module.css";
 
@@ -203,9 +203,9 @@ export function WhereSection({ painting, className }: { painting: Painting; clas
           <Link to={museumPath(museum.id)} className={`${styles.link} ${styles.museumName}`}>
             {museum.name}
           </Link>
-          <span className={styles.museumPlace}>
-            {museum.city}, {museum.country}
-          </span>
+          {(museum.city || museum.address) && (
+            <span className={styles.museumPlace}>{[museum.address, museum.city].filter(Boolean).join(", ")}</span>
+          )}
           {onDisplay !== undefined && (
             <span className={`${styles.status} ${onDisplay ? styles.statusOn : ""}`}>
               {onDisplay ? "On display" : "Not on display right now"}
@@ -231,14 +231,18 @@ export function DetailsSection({ painting, className }: { painting: Painting; cl
           <Link to={artistPath(artist.id)} className={styles.link}>
             {artist.fullName}
           </Link>
-          , {artist.nationality}, {artist.birth}–{artist.death}
+          {artistFacts(artist)}
         </dd>
-        <dt>Style</dt>
-        <dd>
-          <Link to={stylePath(painting.style)} className={styles.link}>
-            {painting.style}
-          </Link>
-        </dd>
+        {painting.style && (
+          <>
+            <dt>Style</dt>
+            <dd>
+              <Link to={stylePath(painting.style)} className={styles.link}>
+                {painting.style}
+              </Link>
+            </dd>
+          </>
+        )}
         {painting.subject && (
           <>
             <dt>Subject</dt>
@@ -256,7 +260,7 @@ export function DetailsSection({ painting, className }: { painting: Painting; cl
               <Link to={museumPath(museum.id)} className={styles.link}>
                 {museum.name}
               </Link>
-              , {museum.city}
+              {museum.city && `, ${museum.city}`}
             </>
           ) : (
             "Not in a public collection"
@@ -284,31 +288,73 @@ export function PaintingRow({ id, title, paintings }: { id: string; title: React
 
 /* ---------- Lists that include it ---------- */
 
+function artistFacts(artist: Painting["artist"]): string {
+  const years = artist.birth && artist.death ? `${artist.birth}–${artist.death}` : undefined;
+  const facts = [artist.nationality, years].filter(Boolean).join(", ");
+  return facts ? `, ${facts}` : "";
+}
+
+/* ---------- Credits ---------- */
+
+/** Wikidata's data is CC0; the image's author and licence are on its Commons page. */
+export function CreditsSection({ painting }: { painting: Painting }) {
+  return (
+    <p className={styles.credits}>
+      Details from{" "}
+      <a href={`https://www.wikidata.org/wiki/${painting.id}`} className={styles.link}>
+        Wikidata
+      </a>{" "}
+      (CC0).
+      {painting.commonsUrl && (
+        <>
+          {" "}
+          Image from{" "}
+          <a href={painting.commonsUrl} className={styles.link}>
+            Wikimedia Commons
+          </a>
+          ; author and licence on that page.
+        </>
+      )}
+    </p>
+  );
+}
+
+function ListCard({ list }: { list: PaintingList }) {
+  const [covers, setCovers] = useState<Painting[]>([]);
+  const coverIds = list.paintingIds.slice(0, 3).join(",");
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all(coverIds.split(",").filter(Boolean).map(getPainting)).then((found) => {
+      if (!cancelled) setCovers(found.filter((p): p is Painting => Boolean(p)));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [coverIds]);
+
+  return (
+    <article className={styles.listCard}>
+      <div className={styles.listCovers} aria-hidden="true">
+        {covers.map((p) => (
+          <PaintingImage key={p.id} painting={p} decorative className={styles.listCover} />
+        ))}
+      </div>
+      <h3 className={styles.listTitle}>{list.name}</h3>
+      <p className={styles.listMeta}>
+        by {list.owner.handle} · {list.paintingIds.length} {list.paintingIds.length === 1 ? "painting" : "paintings"}
+      </p>
+    </article>
+  );
+}
+
 export function ListsSection({ lists }: { lists: PaintingList[] }) {
   if (lists.length === 0) return null;
   return (
     <Section id="lists-heading" title="Lists that include it" className={styles.wide}>
       <div className={styles.listCards}>
-        {lists.map((list) => {
-          const covers = list.paintingIds
-            .map(getPaintingById)
-            .filter((p): p is Painting => Boolean(p))
-            .slice(0, 3);
-          return (
-            <article key={list.id} className={styles.listCard}>
-              <div className={styles.listCovers} aria-hidden="true">
-                {covers.map((p) => (
-                  <PaintingImage key={p.id} painting={p} decorative className={styles.listCover} />
-                ))}
-              </div>
-              <h3 className={styles.listTitle}>{list.name}</h3>
-              <p className={styles.listMeta}>
-                by {list.owner.handle} · {list.paintingIds.length}{" "}
-                {list.paintingIds.length === 1 ? "painting" : "paintings"}
-              </p>
-            </article>
-          );
-        })}
+        {lists.map((list) => (
+          <ListCard key={list.id} list={list} />
+        ))}
       </div>
     </Section>
   );

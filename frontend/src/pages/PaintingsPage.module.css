@@ -1,0 +1,64 @@
+.page {
+  min-height: 100vh;
+}
+
+.nav {
+  padding-block: 20px;
+}
+
+.title {
+  margin: 24px 0 16px;
+  font-family: var(--font-serif);
+  font-size: 36px;
+  letter-spacing: -0.02em;
+}
+
+.search {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+  max-width: 520px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--muted);
+  border-radius: 2px;
+}
+
+.button {
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--text);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 28px 20px;
+}
+
+.note {
+  color: var(--muted);
+}
+
+.credits {
+  margin: 48px 0 32px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.link {
+  color: inherit;
+  text-decoration: underline;
+}

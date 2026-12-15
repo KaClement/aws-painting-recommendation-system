@@ -1,0 +1,70 @@
+"""Intent: the catalogue API of the task's brief: filters on /api/paintings,
+joins on artists and museums, the recommendation stub, stats and health."""
+
+
+def ids(response):
+    assert response.status_code == 200
+    return [p["painting_id"] for p in response.json()]
+
+
+def test_style_filter_returns_only_that_style(client):
+    assert ids(client.get("/api/paintings", params={"style": "romanticism"})) == ["Q152867"]
+
+
+def test_filters_combine_with_and(client):
+    r = client.get("/api/paintings", params={"museum_id": "Q160112", "artist_id": "Q5432"})
+    assert ids(r) == ["Q152867", "Q1091086"]  # ordered by name; Las Meninas is another artist
+
+
+def test_subject_and_q_filters(client):
+    assert ids(client.get("/api/paintings", params={"subject": "portrait"})) == ["Q152867", "Q1173"]
+    # q matches the artist's name as well as the painting's
+    assert ids(client.get("/api/paintings", params={"q": "velázquez"})) == ["Q1173"]
+    assert ids(client.get("/api/paintings", params={"q": "sabbath"})) == ["Q2736334"]
+
+
+def test_unknown_style_is_an_empty_list_not_an_error(client):
+    assert ids(client.get("/api/paintings", params={"style": "Cubism"})) == []
+
+
+def test_percent_in_filter_is_literal(client):
+    assert ids(client.get("/api/paintings", params={"q": "%"})) == []
+
+
+def test_artist_paintings_are_joined_on_artist_id(client):
+    r = client.get("/api/artists/Q297/paintings")
+    assert ids(r) == ["Q1173"]
+    assert ids(client.get("/api/artists/Q5432/paintings")) == ["Q152867", "Q1091086", "Q2736334"]
+    assert client.get("/api/artists/Q0/paintings").status_code == 404
+
+
+def test_painting_detail_embeds_artist_and_museum(client):
+    body = client.get("/api/paintings/Q152867").json()
+    assert body["artist"]["full_name"] == "Francisco Goya"
+    assert body["artist"]["birth"] == 1746
+    assert body["museum"]["name"] == "Museo del Prado"
+    assert client.get("/api/paintings/Q0").status_code == 404
+
+
+def test_image_url_only_when_the_file_is_on_disk(client, tmp_path):
+    assert client.get("/api/paintings/Q152867").json()["image_url"] is None
+    (tmp_path / "Q152867.jpg").write_bytes(b"\xff\xd8")
+    assert client.get("/api/paintings/Q152867").json()["image_url"] == "/images/Q152867.jpg"
+
+
+def test_similar_is_empty_until_the_recommender_is_written(client):
+    assert client.get("/api/paintings/Q152867/similar").json() == []
+    assert client.get("/api/paintings/Q0/similar").status_code == 404
+
+
+def test_artists_and_museums_carry_their_painting_counts(client):
+    artists = {a["artist_id"]: a["painting_count"] for a in client.get("/api/artists").json()}
+    assert artists == {"Q5432": 3, "Q297": 1}
+    museums = {m["museum_id"]: m["painting_count"] for m in client.get("/api/museums").json()}
+    assert museums == {"Q160112": 3, "Q386570": 1}
+    assert ids(client.get("/api/museums/Q386570/paintings")) == ["Q2736334"]
+
+
+def test_stats_and_health(client):
+    assert client.get("/api/stats").json() == {"paintings": 4, "artists": 2, "museums": 2}
+    assert client.get("/api/health").json() == {"status": "ok"}

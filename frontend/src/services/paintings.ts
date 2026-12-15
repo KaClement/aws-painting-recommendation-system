@@ -1,31 +1,121 @@
-// Data access for pages. Everything is mocked for now; each function is async
-// so swapping the body for a fetch() to the FastAPI backend changes no caller.
+// Data access for pages. The catalogue comes from the backend (/api); ratings,
+// reviews and lists are still mocked, each function async so swapping a body
+// for a fetch() changes no caller.
 import type { CatalogueStats, Painting, PaintingList, RatingSummary, Review } from "../types";
+import { apiGet } from "./api";
 import {
-  catalogueStats,
   myLists,
-  paintings,
   popularReviewsByPainting,
   publicLists,
   reviewsByPainting,
 } from "./mockData";
 
-export const FEATURED_PAINTING_ID = "2608";
+/** The Third of May 1808: where the landing page's "explore" links go. */
+export const FEATURED_PAINTING_ID = "Q1091086";
+
+// Shapes of the API's responses after camelize(); see backend/views/schemas.py.
+interface ApiArtist {
+  artistId: string;
+  fullName: string | null;
+  nationality: string | null;
+  birth: number | null;
+  death: number | null;
+}
+interface ApiMuseum {
+  museumId: string;
+  name: string | null;
+  city: string | null;
+  address: string | null;
+}
+interface ApiPainting {
+  paintingId: string;
+  name: string | null;
+  artistId: string | null;
+  style: string | null;
+  subject: string | null;
+  link: string | null;
+  imageUrl: string | null;
+  artist: ApiArtist | null;
+  museum: ApiMuseum | null;
+}
+
+const TINT = "#2b2f36";
+
+/** Commons' Special:FilePath URL -> the file's page, where its author and licence are. */
+function commonsFilePage(link: string | null): string | undefined {
+  const m = link?.match(/Special:FilePath\/(.+)$/);
+  return m ? `https://commons.wikimedia.org/wiki/File:${m[1]}` : undefined;
+}
+
+function toPainting(p: ApiPainting): Painting {
+  return {
+    id: p.paintingId,
+    name: p.name ?? "Untitled",
+    artist: {
+      id: p.artist?.artistId ?? p.artistId ?? "",
+      fullName: p.artist?.fullName ?? "Unknown artist",
+      nationality: p.artist?.nationality ?? undefined,
+      birth: p.artist?.birth ?? undefined,
+      death: p.artist?.death ?? undefined,
+    },
+    style: p.style ?? "",
+    subject: p.subject ?? undefined,
+    museum: p.museum
+      ? { id: p.museum.museumId, name: p.museum.name ?? "Museum", city: p.museum.city ?? undefined, address: p.museum.address ?? undefined }
+      : undefined,
+    imageUrl: p.imageUrl ?? undefined,
+    commonsUrl: commonsFilePage(p.link),
+    tint: TINT,
+  };
+}
+
+export interface PaintingFilters {
+  q?: string;
+  style?: string;
+  subject?: string;
+  artistId?: string;
+  museumId?: string;
+  limit?: number;
+}
+
+export async function listPaintings(f: PaintingFilters = {}): Promise<Painting[]> {
+  const rows = await apiGet<ApiPainting[]>("/paintings", {
+    q: f.q,
+    style: f.style,
+    subject: f.subject,
+    artist_id: f.artistId,
+    museum_id: f.museumId,
+    limit: f.limit,
+  });
+  return (rows ?? []).map(toPainting);
+}
 
 export async function getPainting(id: string): Promise<Painting | undefined> {
-  return paintings.find((p) => p.id === id);
+  const row = await apiGet<ApiPainting>(`/paintings/${encodeURIComponent(id)}`);
+  return row && toPainting(row);
+}
+
+export async function getLandingCollage(): Promise<Painting[]> {
+  return listPaintings({ limit: 6 });
+}
+
+export async function getCatalogueStats(): Promise<CatalogueStats> {
+  const stats = await apiGet<CatalogueStats>("/stats");
+  return stats ?? { paintings: 0, artists: 0, museums: 0 };
+}
+
+export async function getSimilarPaintings(paintingId: string, limit = 6): Promise<Painting[]> {
+  const rows = await apiGet<ApiPainting[]>(`/paintings/${encodeURIComponent(paintingId)}/similar`, { limit });
+  return (rows ?? []).map(toPainting);
+}
+
+export async function getMoreByArtist(paintingId: string, artistId: string, limit = 6): Promise<Painting[]> {
+  const rows = await listPaintings({ artistId, limit: limit + 1 });
+  return rows.filter((p) => p.id !== paintingId).slice(0, limit);
 }
 
 export async function getFriendReviews(paintingId: string): Promise<Review[]> {
   return reviewsByPainting[paintingId] ?? [];
-}
-
-export async function getLandingCollage(): Promise<Painting[]> {
-  return paintings.slice(0, 6);
-}
-
-export async function getCatalogueStats(): Promise<CatalogueStats> {
-  return catalogueStats;
 }
 
 export async function getPopularReviews(paintingId: string): Promise<Review[]> {
@@ -48,24 +138,6 @@ export async function getRatingSummary(paintingId: string): Promise<RatingSummar
   };
 }
 
-/** Mock: same style first, then same subject. The recommender will replace this. */
-export async function getSimilarPaintings(paintingId: string, limit = 6): Promise<Painting[]> {
-  const self = paintings.find((p) => p.id === paintingId);
-  if (!self) return [];
-  const score = (p: Painting) =>
-    (p.style === self.style ? 2 : 0) + (self.subject && p.subject === self.subject ? 1 : 0);
-  return paintings
-    .filter((p) => p.id !== paintingId && p.artist.id !== self.artist.id && score(p) > 0)
-    .sort((a, b) => score(b) - score(a))
-    .slice(0, limit);
-}
-
-export async function getMoreByArtist(paintingId: string, limit = 6): Promise<Painting[]> {
-  const self = paintings.find((p) => p.id === paintingId);
-  if (!self) return [];
-  return paintings.filter((p) => p.id !== paintingId && p.artist.id === self.artist.id).slice(0, limit);
-}
-
 /** Public lists by other members that include this painting. */
 export async function getListsWithPainting(paintingId: string): Promise<PaintingList[]> {
   return publicLists.filter((l) => l.paintingIds.includes(paintingId));
@@ -74,8 +146,4 @@ export async function getListsWithPainting(paintingId: string): Promise<Painting
 /** The viewer's own lists. Copies, so the page can change them locally. */
 export async function getMyLists(): Promise<PaintingList[]> {
   return myLists.map((l) => ({ ...l, paintingIds: [...l.paintingIds] }));
-}
-
-export function getPaintingById(id: string): Painting | undefined {
-  return paintings.find((p) => p.id === id);
 }

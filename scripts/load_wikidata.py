@@ -1,30 +1,36 @@
-"""Replace the database content with the most famous Goya paintings from Wikidata.
+"""Load the most famous Goya paintings from Wikidata into the database and
+download their images.
 
 Usage (from the repo root):
     python -m scripts.load_wikidata            # 10 paintings
     python -m scripts.load_wikidata --limit 25
 
-WARNING: drops and recreates the paintings / artists / museums tables.
+Safe to re-run: rows are upserted by QID, nothing is dropped, so users and
+interactions survive. An image already on disk is not downloaded again.
 
-Images (option A): we do not download anything. `paintings.link` stores the
-Wikimedia Commons Special:FilePath URL, which redirects to the file; append
-`?width=800` to get a thumbnail. Copying to S3 (option B) can come later.
+Images: Commons' Special:FilePath redirects to the file; `?width=1280` returns a
+1280 px copy (asking for more returns the multi-megabyte original). Saved as
+data/images/<QID>.jpg, which .gitignore keeps out of git. `paintings.link` keeps
+the Commons URL, which the frontend uses for the image credit.
 
 "Famous" = number of Wikipedia sitelinks (language editions with an article).
 """
 
 import argparse
-from urllib.parse import unquote
+import time
+from pathlib import Path
 
 import requests
 
 from backend.config.db import SessionLocal, engine
+from backend.config.settings import IMAGES_DIR
 from backend.models.models import Artist, Base, Museum, Painting
 
 SPARQL_URL = "https://query.wikidata.org/sparql"
 # Wikimedia asks automated clients for a descriptive User-Agent
 HEADERS = {"User-Agent": "painting-recsys/0.1 (learning project)"}
 GOYA = "Q5432"
+IMAGE_WIDTH = 1280
 
 PAINTINGS_QUERY = """
 SELECT ?painting ?paintingLabel ?image ?collection ?height ?width ?sitelinks
@@ -124,6 +130,25 @@ def fetch_paintings(limit: int) -> list[dict[str, str]]:
     return out[:limit]
 
 
+def download_image(link: str, dest: Path, attempts: int = 4) -> bool:
+    """Fetch the 1280 px copy to `dest`. Returns False when Commons doesn't give a JPEG."""
+    for attempt in range(attempts):
+        r = requests.get(link, params={"width": IMAGE_WIDTH}, headers=HEADERS, timeout=60)
+        if r.status_code in (429, 503):  # Commons rate limit: back off, then retry
+            time.sleep(2 ** (attempt + 1))
+            continue
+        r.raise_for_status()
+        if r.headers.get("content-type", "").split(";")[0] != "image/jpeg":
+            return False
+        # write then rename, so an interrupted run never leaves a truncated file
+        tmp = dest.with_suffix(".part")
+        tmp.write_bytes(r.content)
+        tmp.replace(dest)
+        return True
+    r.raise_for_status()
+    return False
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=10)
@@ -132,15 +157,15 @@ def main() -> None:
     print("Querying Wikidata...")
     paintings = fetch_paintings(args.limit)
     [artist] = sparql(ARTIST_QUERY % {"artist": GOYA})
-    museum_ids = sorted({p["collection"].rsplit("/", 1)[-1] for p in paintings if "collection" in p})
-    museums = sparql(MUSEUMS_QUERY % {"museums": " ".join(f"wd:{q}" for q in museum_ids)})
+    museum_ids = sorted({qid(p["collection"]) for p in paintings if "collection" in p})
+    museums = sparql(MUSEUMS_QUERY % {"museums": " ".join(f"wd:{q}" for q in museum_ids)}) if museum_ids else []
 
-    print(f"Recreating tables in {engine.url.render_as_string(hide_password=True)}")
-    Base.metadata.drop_all(engine)
+    print(f"Upserting into {engine.url.render_as_string(hide_password=True)}")
     Base.metadata.create_all(engine)
+    IMAGES_DIR.mkdir(parents=True, exist_ok=True)
 
     with SessionLocal.begin() as session:
-        goya = Artist(
+        session.merge(Artist(
             artist_id=GOYA,
             full_name=artist["artistLabel"],
             first_name=artist.get("given"),
@@ -149,34 +174,42 @@ def main() -> None:
             style=artist.get("movements"),
             birth=int(artist["birthYear"]) if "birthYear" in artist else None,
             death=int(artist["deathYear"]) if "deathYear" in artist else None,
-        )
-        museum_by_qid = {
-            qid(m["museum"]): Museum(
+        ))
+        museum_qids = set()
+        for m in museums:
+            museum_qids.add(qid(m["museum"]))
+            session.merge(Museum(
                 museum_id=qid(m["museum"]),
                 name=m["museumLabel"],
                 address=m.get("addr"),
                 city=m.get("city"),
-            )
-            for m in museums
-        }
-        session.add_all([goya, *museum_by_qid.values()])
+            ))
         session.flush()  # parents first, so the paintings' foreign keys resolve
 
         for p in paintings:
+            painting_id = qid(p["painting"])
             museum_qid = qid(p.get("collection"))
-            session.add(Painting(
-                painting_id=qid(p["painting"]),
+            link = commons_url(p.get("image"))
+            session.merge(Painting(
+                painting_id=painting_id,
                 name=p["paintingLabel"],
                 artist_id=GOYA,
                 style=p.get("movements"),
                 size=size_label(p.get("height"), p.get("width")),
-                museum_id=museum_qid if museum_qid in museum_by_qid else None,
-                link=commons_url(p.get("image")),
+                museum_id=museum_qid if museum_qid in museum_qids else None,
+                link=link,
                 subject=p.get("genres"),
             ))
-            print(f"  {p['paintingLabel']:<40} {unquote(qid(p.get('image')) or '-')}")
+            dest = IMAGES_DIR / f"{painting_id}.jpg"
+            if not link:
+                status = "no image on Wikidata"
+            elif dest.exists():
+                status = "image kept"
+            else:
+                status = "image downloaded" if download_image(link, dest) else "image skipped (not a JPEG)"
+            print(f"  {painting_id:<10} {p['paintingLabel']:<40} {status}")
 
-    print(f"Done: 1 artist, {len(museum_by_qid)} museums, {len(paintings)} paintings.")
+    print(f"Done: 1 artist, {len(museum_qids)} museums, {len(paintings)} paintings.")
 
 
 if __name__ == "__main__":

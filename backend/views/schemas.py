@@ -37,10 +37,53 @@ class PaintingCreate(PaintingBase):
     painting_id: str = Field(examples=["Q1091086"])
 
 
+class ArtistOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    artist_id: str
+    full_name: str | None = None
+    first_name: str | None = None
+    last_name: str | None = None
+    nationality: str | None = None
+    style: str | None = None
+    birth: int | None = None
+    death: int | None = None
+
+
+class ArtistWithCount(ArtistOut):
+    painting_count: int = 0
+
+
+class MuseumOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    museum_id: str
+    name: str | None = None
+    address: str | None = None
+    city: str | None = None
+
+
+class MuseumWithCount(MuseumOut):
+    painting_count: int = 0
+
+
 class PaintingOut(PaintingBase):
-    """Output (server -> client). Built from ORM objects."""
+    """Output (server -> client). Built from ORM objects.
+    `link` is the Wikimedia Commons file URL (the image credit points there);
+    `image_url` is the local copy under /images, None when not downloaded."""
     model_config = ConfigDict(from_attributes=True)
     painting_id: str
+    artist: ArtistOut | None = None
+    museum: MuseumOut | None = None
+    image_url: str | None = None
+
+
+class StatsOut(BaseModel):
+    paintings: int
+    artists: int
+    museums: int
+
+
+class HealthOut(BaseModel):
+    status: str
 
 
 

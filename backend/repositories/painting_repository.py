@@ -1,55 +1,58 @@
-from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy import func, or_, select
+from sqlalchemy.orm import Session, joinedload
 
+from backend.models.models import Artist, Museum, Painting
 
-from backend.models.models import Painting, Artist, Museum
 
 class PaintingRepository:
     def __init__(self, session: Session) -> None:
-        self.session= session
-    
-    """ CREATE, UPDATE, DELETE """
-    def add():
-        pass
-    def update():
-        pass
-    def delete():
-        pass
+        self.session = session
 
-    """ FIND BY ... """
-
-    def find_by_name(self, name: str)->list[Painting]:
+    def search(
+        self,
+        q: str | None = None,
+        style: str | None = None,
+        subject: str | None = None,
+        artist_id: str | None = None,
+        museum_id: str | None = None,
+        limit: int = 50,
+        offset: int = 0,
+    ) -> list[Painting]:
+        """All filters are optional and combine with AND.
+        style and subject are stored as comma-separated Wikidata labels, so they
+        match case-insensitively as substrings; q matches painting or artist name."""
         stmt = (
             select(Painting)
-            .where(Painting.name == name)
-            .order_by(Painting.name)
-
-
+            .outerjoin(Painting.artist)
+            .options(joinedload(Painting.artist), joinedload(Painting.museum))
         )
-        return list(self.session.scalars(stmt))
+        if q:
+            stmt = stmt.where(
+                or_(Painting.name.icontains(q, autoescape=True), Artist.full_name.icontains(q, autoescape=True))
+            )
+        if style:
+            stmt = stmt.where(Painting.style.icontains(style, autoescape=True))
+        if subject:
+            stmt = stmt.where(Painting.subject.icontains(subject, autoescape=True))
+        if artist_id:
+            stmt = stmt.where(Painting.artist_id == artist_id)
+        if museum_id:
+            stmt = stmt.where(Painting.museum_id == museum_id)
+        stmt = stmt.order_by(Painting.name, Painting.painting_id).limit(limit).offset(offset)
+        return list(self.session.scalars(stmt).unique())
 
-
-    def find_by_style(self, style: str)-> list[Painting]:
+    def get(self, painting_id: str) -> Painting | None:
         stmt = (
             select(Painting)
-            .where(Painting.style == style)
-            .order_by(Painting.name)
+            .where(Painting.painting_id == painting_id)
+            .options(joinedload(Painting.artist), joinedload(Painting.museum))
         )
-        return list(self.session.scalars(stmt))
+        return self.session.scalars(stmt).unique().one_or_none()
 
-
-    def find_by_artist(self, fullName:str, limit: int=20)-> list[Painting]:
-        stmt = (
-            select(Painting)
-            .where(Artist.full_name == fullName)
-            .order_by(Painting.name)
-            .limit(limit)
-        )
-        return list(self.session.scalars(stmt))
-
-
-    def find_by_museum()-> list[Painting]:
-        pass
-
-    def find_by_subject()->list[Painting]:
-        pass
+    def counts(self) -> dict[str, int]:
+        count = lambda col: self.session.scalar(select(func.count()).select_from(col)) or 0
+        return {
+            "paintings": count(Painting),
+            "artists": count(Artist),
+            "museums": count(Museum),
+        }

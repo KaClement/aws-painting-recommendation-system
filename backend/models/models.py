@@ -36,6 +36,9 @@ class Painting(Base):
     link: Mapped[str | None] = mapped_column(String())
     subject: Mapped[str | None] = mapped_column(String())
 
+    artist: Mapped["Artist | None"] = relationship()
+    museum: Mapped["Museum | None"] = relationship()
+
 
 class Artist(Base):
     __tablename__ = "artists"

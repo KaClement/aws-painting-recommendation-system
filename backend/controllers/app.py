@@ -1,43 +1,171 @@
+from contextlib import asynccontextmanager
 from typing import Annotated
 
-from fastapi import Depends, FastAPI
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query
+from fastapi.staticfiles import StaticFiles
+from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from backend.config.db import get_session
+from backend.config.db import engine, get_session
+from backend.config.settings import IMAGES_DIR
+from backend.models.models import Base, Painting
+from backend.repositories.catalogue_repository import CatalogueRepository
 from backend.repositories.painting_repository import PaintingRepository
-from backend.views.schemas import PaintingOut
 from backend.repositories.user_repository import UserRepository
+from backend.services.recommendation_service import RecommendationService
+from backend.views.schemas import (
+    ArtistOut,
+    ArtistWithCount,
+    HealthOut,
+    MuseumOut,
+    MuseumWithCount,
+    PaintingOut,
+    StatsOut,
+)
 
-app = FastAPI()
 
-def get_painting_repository(session: Annotated[Session, Depends(get_session)],) -> PaintingRepository:
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    # No Alembic: tables are created at startup; the loader upserts into them.
+    Base.metadata.create_all(engine)
+    yield
+
+
+app = FastAPI(lifespan=lifespan)
+api = APIRouter(prefix="/api")
+
+SessionDep = Annotated[Session, Depends(get_session)]
+
+
+def get_painting_repository(session: SessionDep) -> PaintingRepository:
     return PaintingRepository(session)
 
-def get_user_repository(session: Annotated[Session, Depends(get_session)],) -> UserRepository:
-    return UserRepostiroy(session)
+
+def get_user_repository(session: SessionDep) -> UserRepository:
+    return UserRepository(session)
 
 
+def get_catalogue_repository(session: SessionDep) -> CatalogueRepository:
+    return CatalogueRepository(session)
 
 
-
-@app.get("/paintings/{name}", response_model=list[PaintingOut])
-def get_painting_by_name(name:str, repo: Annotated[PaintingRepository, Depends(get_painting_repository)], limit: int =10):
-    return repo.find_by_name(name)
+def get_recommendation_service(session: SessionDep) -> RecommendationService:
+    return RecommendationService(session)
 
 
-@app.get("/paintings/{style}", response_model=list[PaintingOut])
-def get_paintings_by_style(
-    style: str,
-    repo: Annotated[PaintingRepository, Depends(get_painting_repository)],
-    limit: int = 10,
+PaintingRepo = Annotated[PaintingRepository, Depends(get_painting_repository)]
+CatalogueRepo = Annotated[CatalogueRepository, Depends(get_catalogue_repository)]
+Limit = Annotated[int, Query(ge=1, le=100)]
+Offset = Annotated[int, Query(ge=0)]
+
+
+def painting_out(painting: Painting) -> PaintingOut:
+    out = PaintingOut.model_validate(painting)
+    # image_url only when the file is there, so the UI never points at a 404
+    if (IMAGES_DIR / f"{painting.painting_id}.jpg").is_file():
+        out.image_url = f"/images/{painting.painting_id}.jpg"
+    return out
+
+
+@api.get("/paintings", response_model=list[PaintingOut])
+def list_paintings(
+    repo: PaintingRepo,
+    q: str | None = None,
+    style: str | None = None,
+    subject: str | None = None,
+    artist_id: str | None = None,
+    museum_id: str | None = None,
+    limit: Limit = 50,
+    offset: Offset = 0,
 ):
-    return repo.find_by_style(style, limit)
+    rows = repo.search(q, style, subject, artist_id, museum_id, limit, offset)
+    return [painting_out(p) for p in rows]
 
 
-@app.get("/artists", response_model=list[PaintingOut])
-def get_paintings_by_artist_name(
-    full_name : str,
-    repo: Annotated[PaintingRepository, Depends(get_painting_repository)],
-    limit: int = 10,
+@api.get("/paintings/{painting_id}", response_model=PaintingOut)
+def get_painting(painting_id: str, repo: PaintingRepo):
+    painting = repo.get(painting_id)
+    if painting is None:
+        raise HTTPException(404, "Painting not found")
+    return painting_out(painting)
+
+
+@api.get("/paintings/{painting_id}/similar", response_model=list[PaintingOut])
+def similar_paintings(
+    painting_id: str,
+    repo: PaintingRepo,
+    recommender: Annotated[RecommendationService, Depends(get_recommendation_service)],
+    limit: Annotated[int, Query(ge=1, le=50)] = 6,
 ):
-    return repo.find_by_artist(full_name,limit)
+    if repo.get(painting_id) is None:
+        raise HTTPException(404, "Painting not found")
+    return [painting_out(p) for p in recommender.similar_paintings(painting_id, limit)]
+
+
+@api.get("/artists", response_model=list[ArtistWithCount])
+def list_artists(repo: CatalogueRepo, limit: Limit = 50, offset: Offset = 0):
+    return [
+        ArtistWithCount(**ArtistOut.model_validate(a).model_dump(), painting_count=n)
+        for a, n in repo.list_artists(limit, offset)
+    ]
+
+
+@api.get("/artists/{artist_id}", response_model=ArtistWithCount)
+def get_artist(artist_id: str, repo: CatalogueRepo):
+    found = repo.get_artist(artist_id)
+    if found is None:
+        raise HTTPException(404, "Artist not found")
+    artist, n = found
+    return ArtistWithCount(**ArtistOut.model_validate(artist).model_dump(), painting_count=n)
+
+
+@api.get("/artists/{artist_id}/paintings", response_model=list[PaintingOut])
+def artist_paintings(
+    artist_id: str, repo: PaintingRepo, catalogue: CatalogueRepo, limit: Limit = 50, offset: Offset = 0
+):
+    if catalogue.get_artist(artist_id) is None:
+        raise HTTPException(404, "Artist not found")
+    return [painting_out(p) for p in repo.search(artist_id=artist_id, limit=limit, offset=offset)]
+
+
+@api.get("/museums", response_model=list[MuseumWithCount])
+def list_museums(repo: CatalogueRepo, limit: Limit = 50, offset: Offset = 0):
+    return [
+        MuseumWithCount(**MuseumOut.model_validate(m).model_dump(), painting_count=n)
+        for m, n in repo.list_museums(limit, offset)
+    ]
+
+
+@api.get("/museums/{museum_id}", response_model=MuseumWithCount)
+def get_museum(museum_id: str, repo: CatalogueRepo):
+    found = repo.get_museum(museum_id)
+    if found is None:
+        raise HTTPException(404, "Museum not found")
+    museum, n = found
+    return MuseumWithCount(**MuseumOut.model_validate(museum).model_dump(), painting_count=n)
+
+
+@api.get("/museums/{museum_id}/paintings", response_model=list[PaintingOut])
+def museum_paintings(
+    museum_id: str, repo: PaintingRepo, catalogue: CatalogueRepo, limit: Limit = 50, offset: Offset = 0
+):
+    if catalogue.get_museum(museum_id) is None:
+        raise HTTPException(404, "Museum not found")
+    return [painting_out(p) for p in repo.search(museum_id=museum_id, limit=limit, offset=offset)]
+
+
+@api.get("/stats", response_model=StatsOut)
+def stats(repo: PaintingRepo):
+    return repo.counts()
+
+
+@api.get("/health", response_model=HealthOut)
+def health(session: SessionDep):
+    session.execute(text("SELECT 1"))
+    return HealthOut(status="ok")
+
+
+app.include_router(api)
+
+IMAGES_DIR.mkdir(parents=True, exist_ok=True)
+app.mount("/images", StaticFiles(directory=IMAGES_DIR), name="images")
