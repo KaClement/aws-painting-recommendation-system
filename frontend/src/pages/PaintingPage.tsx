@@ -19,6 +19,7 @@ import {
   type Reactions,
 } from "../services/member";
 import { getMoreByArtist, getPainting, getSimilarPaintings } from "../services/paintings";
+import { promptSignIn, useAuth } from "../services/auth";
 import type { Painting, PaintingList, RatingSummary, Review } from "../types";
 import NotFoundPage from "./NotFoundPage";
 import ActionBar from "./painting/ActionBar";
@@ -65,6 +66,8 @@ export default function PaintingPage() {
   const [myReview, setMyReview] = useState<Review | null>(null);
   const [otherReviews, setOtherReviews] = useState<Review[]>([]);
   const [notice, setNotice] = useState("");
+  const { status: authStatus, member } = useAuth();
+  const memberId = member?.id ?? null;
   const imageRef = useRef<HTMLDivElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
@@ -88,15 +91,19 @@ export default function PaintingPage() {
   }, [id]);
 
   useEffect(() => {
+    if (!memberId) return;
     getMyLists().then(setMyLists).catch(() => setNotice("Your lists couldn’t be loaded"));
-  }, []);
+  }, [memberId]);
 
   // The member's own data. A failure leaves the page readable, just without it.
   useEffect(() => {
+    if (authStatus === "loading") return;
     let cancelled = false;
-    getMyReactions(id)
-      .then((r) => !cancelled && setReactions(r))
-      .catch(() => {});
+    if (memberId) {
+      getMyReactions(id)
+        .then((r) => !cancelled && setReactions(r))
+        .catch(() => {});
+    }
     getReviews(id)
       .then((r) => {
         if (cancelled) return;
@@ -107,7 +114,7 @@ export default function PaintingPage() {
     return () => {
       cancelled = true;
     };
-  }, [id]);
+  }, [id, authStatus, memberId]);
 
   useEffect(() => {
     if (state.status === "ready") {
@@ -145,6 +152,7 @@ export default function PaintingPage() {
 
   const updateReactions = useCallback(
     (patch: Partial<Reactions>) => {
+      if (!memberId) return promptSignIn();
       setReactions((r) => ({ ...r, ...patch }));
       saveMyReactions(id, patch)
         .then((saved) => {
@@ -156,7 +164,7 @@ export default function PaintingPage() {
           getMyReactions(id).then(setReactions).catch(() => {});
         });
     },
-    [id, refreshShared],
+    [id, refreshShared, memberId],
   );
 
   if (state.status === "missing") return <NotFoundPage />;
@@ -178,6 +186,7 @@ export default function PaintingPage() {
   }
 
   function toggleList(listId: string) {
+    if (!memberId) return promptSignIn();
     const list = myLists.find((l) => l.id === listId);
     if (!list) return;
     const save = list.paintingIds.includes(painting.id) ? removeFromList : addToList;
@@ -187,6 +196,7 @@ export default function PaintingPage() {
   }
 
   function createList(name: string) {
+    if (!memberId) return promptSignIn();
     createMyList(name)
       .then((created) => addToList(created.id, painting.id))
       .then((saved) => {
@@ -206,6 +216,10 @@ export default function PaintingPage() {
   }
 
   function postReview(text: string) {
+    if (!memberId) {
+      promptSignIn();
+      return false;
+    }
     // The server marks the painting seen, which is why the state is read back.
     saveReview(id, text)
       .then(reloadReviews)
@@ -213,6 +227,7 @@ export default function PaintingPage() {
   }
 
   function removeReview(reviewId: string) {
+    if (!memberId) return promptSignIn();
     deleteReview(reviewId)
       .then(reloadReviews)
       .catch(() => setNotice("Couldn’t delete the review"));

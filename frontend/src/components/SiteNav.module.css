@@ -180,3 +180,30 @@
     transition: none;
   }
 }
+
+.picture {
+  flex: 0 0 30px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.signOut {
+  min-height: 40px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.signOut:hover {
+  color: var(--accent);
+}
+
+.unavailable {
+  margin: 0;
+  max-width: 24ch;
+  color: var(--text-soft);
+  font-size: 14px;
+}

@@ -1,12 +1,12 @@
 """Member features: the member's own state per painting, reviews, ratings and lists.
-Every route that acts as a member takes CurrentMember, which sign-in replaces later."""
+Every route that acts as a member takes CurrentMember and answers 401 when signed out."""
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Response
 from sqlalchemy.orm import Session
 
 from backend.config.db import get_session
-from backend.config.members import CurrentMember
+from backend.config.members import CurrentMember, OptionalMember
 from backend.models.models import PaintingList, UserPaintingState
 from backend.repositories.member_repository import Conflict, Forbidden, MemberRepository, NotFound
 from backend.repositories.painting_repository import PaintingRepository
@@ -71,7 +71,7 @@ def update_my_state(painting_id: PaintingId, body: MemberPaintingStateUpdate, me
 
 
 @router.get("/paintings/{painting_id}/reviews", response_model=list[ReviewOut])
-def list_reviews(painting_id: PaintingId, me: CurrentMember, repo: MemberRepo):
+def list_reviews(painting_id: PaintingId, me: OptionalMember, repo: MemberRepo):
     return repo.list_reviews(me, painting_id)
 
 

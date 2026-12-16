@@ -222,3 +222,4 @@ class ListOut(BaseModel):
     name: str
     owner: str | None
     painting_ids: list[str]
+

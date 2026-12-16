@@ -378,3 +378,9 @@
     transition: none;
   }
 }
+
+.signInFailed {
+  margin: 0 0 16px;
+  color: var(--text-soft);
+  font-size: 15px;
+}

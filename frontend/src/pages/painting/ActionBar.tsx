@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Icon from "../../components/Icon";
 import Popover from "../../components/Popover";
 import StarRating from "../../components/StarRating";
+import { promptSignIn, useAuth } from "../../services/auth";
 import { artistPath, stylePath, subjectPath } from "../../links";
 import type { Painting, PaintingList } from "../../types";
 import type { Reactions } from "../../services/member";
@@ -31,12 +32,14 @@ export default function ActionBar({
   barRef,
 }: ActionBarProps) {
   const { artist } = painting;
+  const { member } = useAuth();
   const [seenOpen, setSeenOpen] = useState(false);
   const [listsOpen, setListsOpen] = useState(false);
   const [newList, setNewList] = useState("");
   const inLists = myLists.filter((l) => l.paintingIds.includes(painting.id)).length;
 
   function toggleSeen() {
+    if (!member) return promptSignIn();
     if (reactions.seen) {
       change({ seen: false, seenHow: null, seenOn: "" });
       setSeenOpen(false);
@@ -141,7 +144,7 @@ export default function ActionBar({
               className={styles.toggle}
               aria-pressed={inLists > 0}
               aria-expanded={listsOpen}
-              onClick={() => setListsOpen((o) => !o)}
+              onClick={() => (member ? setListsOpen((o) => !o) : promptSignIn())}
             >
               <Icon name="list" size={18} />
               {inLists > 0 ? `In ${inLists} ${inLists === 1 ? "list" : "lists"}` : "Add to list"}

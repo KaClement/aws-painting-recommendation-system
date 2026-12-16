@@ -1,21 +1,68 @@
-import type { Friend, OAuthProvider } from "../types";
+import { useSyncExternalStore } from "react";
+import type { Member, OAuthProvider } from "../types";
 
-// Not wired to the backend yet. Later this should redirect the browser to the
-// FastAPI OAuth login route for the chosen provider.
-export function signIn(provider: OAuthProvider): void {
-  console.info(`[auth] sign-in with ${provider} is not connected yet`);
+interface AuthState {
+  /** "loading" until the first answer from /api/me and /api/auth/providers. */
+  status: "loading" | "ready";
+  member: Member | null;
+  /** Only the providers the backend has credentials for. */
+  providers: OAuthProvider[];
+  /** The sign-in popover in the header is open. */
+  promptOpen: boolean;
 }
 
-/**
- * The signed-in member, or null. Mocked until the backend has a session
- * endpoint. To preview the signed-in header, run in the browser console:
- *   localStorage.setItem("videre.mockUser", "maya.k")
- */
-export function getCurrentUser(): Friend | null {
-  try {
-    const handle = localStorage.getItem("videre.mockUser");
-    return handle ? { handle, avatarColor: "#6b5b8a" } : null;
-  } catch {
-    return null;
-  }
+let state: AuthState = { status: "loading", member: null, providers: [], promptOpen: false };
+const listeners = new Set<() => void>();
+
+function set(patch: Partial<AuthState>) {
+  state = { ...state, ...patch };
+  listeners.forEach((l) => l());
+}
+
+async function load() {
+  const [me, providers] = await Promise.all([
+    fetch("/api/me").then(async (r) => (r.ok ? ((await r.json()) as ApiMember) : null)),
+    fetch("/api/auth/providers").then(async (r) => (r.ok ? ((await r.json()) as OAuthProvider[]) : [])),
+  ]);
+  set({
+    status: "ready",
+    member: me && { id: me.user_id, name: me.display_name ?? "Member", avatarUrl: me.avatar_url },
+    providers,
+  });
+}
+
+interface ApiMember {
+  user_id: string;
+  display_name: string | null;
+  avatar_url: string | null;
+}
+
+load().catch(() => set({ status: "ready" }));
+
+/** The signed-in member and the providers to offer; re-renders when either changes. */
+export function useAuth(): AuthState {
+  return useSyncExternalStore(
+    (listener) => {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+    () => state,
+  );
+}
+
+/** Sends the browser to the provider's consent page, then back to `next` signed in. */
+export function signIn(provider: OAuthProvider, next = window.location.pathname + window.location.search): void {
+  window.location.assign(`/api/auth/${provider}/login?next=${encodeURIComponent(next)}`);
+}
+
+export async function signOut(): Promise<void> {
+  await fetch("/api/auth/logout", { method: "POST" });
+  set({ member: null, promptOpen: false });
+  // Page data that belongs to the member (ratings, lists) must not stay on screen.
+  window.location.reload();
+}
+
+/** Opens the header's sign-in popover. Member actions call this when nobody is signed in. */
+export function promptSignIn(open = true): void {
+  set({ promptOpen: open });
 }

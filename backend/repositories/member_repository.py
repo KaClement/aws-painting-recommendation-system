@@ -130,7 +130,7 @@ class MemberRepository:
         self._event(user, review.painting_id, InteractionType.UNREVIEW)
         self.session.delete(review)
 
-    def list_reviews(self, user: User, painting_id: str) -> list[dict]:
+    def list_reviews(self, user: User | None, painting_id: str) -> list[dict]:
         stmt = (
             select(Review, User.display_name, UserPaintingState.rating, UserPaintingState.seen_how)
             .join(User, User.user_id == Review.user_id)
@@ -145,7 +145,7 @@ class MemberRepository:
         return [
             {
                 "id": r.id, "painting_id": r.painting_id, "author": author, "text": r.text,
-                "rating": rating, "seen_how": seen_how, "mine": r.user_id == user.user_id,
+                "rating": rating, "seen_how": seen_how, "mine": user is not None and r.user_id == user.user_id,
                 "created_at": r.created_at,
             }
             for r, author, rating, seen_how in self.session.execute(stmt)

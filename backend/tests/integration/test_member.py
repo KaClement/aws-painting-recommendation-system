@@ -1,4 +1,4 @@
-"""Intent: the stand-in member's ratings, seen, watchlist, likes, reviews and lists persist
+"""Intent: a signed-in member's ratings, seen, watchlist, likes, reviews and lists persist
 and each change appends the matching event to user_painting_interactions (the task's
 done-when: Seen, 4.5 stars, a new list and a review all survive and leave events)."""
 import pytest
@@ -97,7 +97,7 @@ def test_review_is_listed_marks_seen_and_can_be_deleted(client, engine):
     posted = client.post(f"/api/paintings/{P}/reviews", json={"text": "  Glows.  "})
     assert posted.status_code == 201
     review = posted.json()
-    assert (review["author"], review["text"], review["rating"], review["mine"]) == ("you", "Glows.", 4.5, True)
+    assert (review["author"], review["text"], review["rating"], review["mine"]) == ("Maya K", "Glows.", 4.5, True)
     assert client.get(f"/api/paintings/{P}/reviews").json()[0]["id"] == review["id"]
     assert client.get(f"/api/me/paintings/{P}").json()["seen"] is True
     assert client.delete(f"/api/reviews/{review['id']}").status_code == 204
@@ -141,7 +141,7 @@ def test_lists_create_add_remove_and_show_on_the_painting(client, engine):
     created = client.post("/api/me/lists", json={"name": " Madrid "})
     assert created.status_code == 201
     lst = created.json()
-    assert (lst["name"], lst["owner"], lst["painting_ids"]) == ("Madrid", "you", [])
+    assert (lst["name"], lst["owner"], lst["painting_ids"]) == ("Madrid", "Maya K", [])
     assert client.post("/api/me/lists", json={"name": "Madrid"}).status_code == 409
 
     url = f"/api/me/lists/{lst['id']}/paintings/{P}"

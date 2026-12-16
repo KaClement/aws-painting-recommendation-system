@@ -42,6 +42,12 @@ export interface Friend {
   avatarColor: string;
 }
 
+export interface Member {
+  id: string;
+  name: string;
+  avatarUrl: string | null;
+}
+
 export interface Review {
   id: string;
   /** Who wrote it: a friend, another member, or the viewer. */

@@ -8,6 +8,13 @@ x-backend: &backend
     dockerfile: infra/docker/backend.Dockerfile
   environment:
     DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-videre}:${POSTGRES_PASSWORD:-videre}@db:5432/${POSTGRES_DB:-videre}
+    # Sign-in: see .env.example. A provider with no id and secret gets no button.
+    GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+    GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+    GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+    GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+    PUBLIC_URL: ${PUBLIC_URL:-http://localhost:5173}
+    SESSION_SECRET: ${SESSION_SECRET:-}
   volumes:
     - ./backend:/app/backend
     - ./scripts:/app/scripts
