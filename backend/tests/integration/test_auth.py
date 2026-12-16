@@ -1,8 +1,11 @@
 """Intent: members sign in with Google or GitHub. Signed out, member routes answer 401 and the
 reviews list stays readable; signed in, the same member comes back after sign out and in,
 with their ratings."""
+import json
 import uuid
+from base64 import b64encode
 
+from itsdangerous import TimestampSigner
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -11,7 +14,7 @@ from fastapi.testclient import TestClient
 from backend.config.members import _FORMER_STAND_IN_ID
 from backend.controllers import app as app_module
 from backend.models.models import OAuthAccount, User, UserPaintingState
-from conftest import sign_in
+from conftest import GOOGLE_TOKEN, sign_in
 
 P = "Q152867"
 
@@ -120,13 +123,20 @@ def test_other_provider_with_the_same_email_is_a_separate_member(anon_client, pr
         assert s.scalars(select(OAuthAccount.provider_email)).all() == ["maya@example.org"] * 2
 
 
-def test_a_tampered_cookie_is_not_a_session(client):
-    value = client.cookies["videre_session"]
-    payload, stamp, signature = value.rsplit(".", 2)
-    flipped = ("A" if signature[2] != "A" else "B") + signature[3:]
-    client.cookies.clear()
-    client.cookies.set("videre_session", f"{payload}.{stamp}.{signature[:2]}{flipped}")
-    assert client.get("/api/me").status_code == 401
+def test_a_cookie_signed_with_another_key_is_not_a_session(client):
+    member_id = client.get("/api/me").json()["user_id"]
+    for key in ("", "guess"):
+        payload = b64encode(json.dumps({"user_id": member_id}).encode())
+        forged = TimestampSigner(key).sign(payload).decode()
+        client.cookies.clear()
+        client.cookies.set("videre_session", forged)
+        assert client.get("/api/me").status_code == 401
+
+
+def test_google_without_a_verified_email_is_refused(anon_client, providers):
+    providers["google"].token = {"userinfo": {**GOOGLE_TOKEN["userinfo"], "email_verified": False}}
+    assert sign_in(anon_client).headers["location"] == "/?signin=failed"
+    assert anon_client.get("/api/me").status_code == 401
 
 
 def test_startup_deletes_the_stand_in_with_its_data(client, engine):
