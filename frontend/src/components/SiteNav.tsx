@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { siteSections } from "../links";
 import { promptSignIn, signIn, signOut, useAuth } from "../services/auth";
@@ -11,8 +11,17 @@ import styles from "./SiteNav.module.css";
 /** Site header: logo, main sections, and the account (Sign in or the member). */
 export default function SiteNav({ className = "" }: { className?: string }) {
   const { status, member, providers, promptOpen: signInOpen } = useAuth();
+  const signInRef = useRef<HTMLDivElement>(null);
   const setSignInOpen = (open: boolean) => promptSignIn(open);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  // A member action can open this from anywhere on the page, where the header may be
+  // off screen: bring it back and put focus on the first choice.
+  useEffect(() => {
+    if (!signInOpen) return;
+    signInRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+    signInRef.current?.querySelector<HTMLElement>("[role=dialog] button")?.focus({ preventScroll: true });
+  }, [signInOpen]);
 
   const sectionLinks = siteSections.map((s) => (
     <NavLink
@@ -61,7 +70,7 @@ export default function SiteNav({ className = "" }: { className?: string }) {
           </button>
         </div>
       ) : status === "ready" ? (
-        <div className={styles.anchor}>
+        <div ref={signInRef} className={styles.anchor}>
           <button
             type="button"
             className={styles.signIn}

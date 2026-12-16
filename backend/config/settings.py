@@ -2,12 +2,7 @@ import os
 import secrets
 from pathlib import Path
 
-from dotenv import load_dotenv
-
 REPO_ROOT = Path(__file__).resolve().parents[2]
-
-# The app imports this before anything reads the environment, so it loads .env itself.
-load_dotenv(REPO_ROOT / ".env")
 
 # Shared by the API (serves it at /images) and scripts/load_wikidata.py (fills it).
 # Under data/, which .gitignore keeps out of git.
@@ -35,12 +30,19 @@ def session_secret() -> str:
     path = REPO_ROOT / "data" / "session.key"
     path.parent.mkdir(parents=True, exist_ok=True)
     if not path.exists():
-        # O_EXCL: two workers starting together must end up with the same key.
+        # The key is written whole to a private temp file, then hard-linked into place:
+        # link() fails if another worker got there first, and a reader never sees a
+        # half-written or empty key, so every worker ends up with the same one.
+        tmp = path.with_name(f"session.key.{os.getpid()}.tmp")
+        tmp.write_text(secrets.token_urlsafe(48))
+        tmp.chmod(0o600)
         try:
-            fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            os.link(tmp, path)
         except FileExistsError:
             pass
-        else:
-            with os.fdopen(fd, "w") as f:
-                f.write(secrets.token_urlsafe(48))
-    return path.read_text().strip()
+        finally:
+            tmp.unlink()
+    key = path.read_text().strip()
+    if not key:
+        raise RuntimeError(f"{path} is empty: delete it so a new key is generated, or set SESSION_SECRET")
+    return key

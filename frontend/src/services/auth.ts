@@ -26,13 +26,13 @@ async function load() {
   ]);
   set({
     status: "ready",
-    member: me && { id: me.id, name: me.display_name ?? "Member", avatarUrl: me.avatar_url },
+    member: me && { id: me.user_id, name: me.display_name ?? "Member", avatarUrl: me.avatar_url },
     providers,
   });
 }
 
 interface ApiMember {
-  id: string;
+  user_id: string;
   display_name: string | null;
   avatar_url: string | null;
 }

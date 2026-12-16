@@ -223,8 +223,3 @@ class ListOut(BaseModel):
     owner: str | None
     painting_ids: list[str]
 
-
-class MeOut(BaseModel):
-    id: str
-    display_name: str | None
-    avatar_url: str | None

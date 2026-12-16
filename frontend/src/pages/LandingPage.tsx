@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import Icon, { type IconName } from "../components/Icon";
 import PaintingImage from "../components/PaintingImage";
 import { signIn, useAuth } from "../services/auth";
@@ -43,6 +43,8 @@ export default function LandingPage() {
   const [collage, setCollage] = useState<Painting[]>([]);
   const [stats, setStats] = useState<CatalogueStats | null>(null);
   const { member, providers } = useAuth();
+  const [params] = useSearchParams();
+  const signInFailed = params.get("signin") === "failed";
 
   useEffect(() => {
     // The page is usable without them: on failure the collage and numbers stay empty.
@@ -84,6 +86,11 @@ export default function LandingPage() {
                 Log what you’ve seen, in person or online. Rate it, review it, make lists, and find
                 out where to see the next one.
               </p>
+              {signInFailed && (
+                <p role="alert" className={styles.signInFailed}>
+                  Sign-in didn’t work. Try again, or use the other provider.
+                </p>
+              )}
               <div id="auth-buttons" className={styles.authButtons}>
                 {!member &&
                   providers.map((p, i) => (

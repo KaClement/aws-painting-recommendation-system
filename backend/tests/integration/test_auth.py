@@ -1,12 +1,15 @@
-"""Intent: Google and GitHub sign-in replace the stand-in member (the captain's ask: "let's
-finish OAuth"). Signed out, member routes answer 401 and the reviews list stays readable;
-signed in, the same member comes back after sign out and in, with their data."""
+"""Intent: members sign in with Google or GitHub. Signed out, member routes answer 401 and the
+reviews list stays readable; signed in, the same member comes back after sign out and in,
+with their ratings."""
 import uuid
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from backend.config.members import _FORMER_STAND_IN_ID, remove_stand_in_member
+from fastapi.testclient import TestClient
+
+from backend.config.members import _FORMER_STAND_IN_ID
+from backend.controllers import app as app_module
 from backend.models.models import OAuthAccount, User, UserPaintingState
 from conftest import sign_in
 
@@ -58,7 +61,7 @@ def test_google_sign_in_creates_the_member_and_a_hardened_cookie(anon_client, pr
     me = anon_client.get("/api/me").json()
     assert (me["display_name"], me["avatar_url"]) == ("Maya K", "https://lh3.googleusercontent.com/a/maya")
     with Session(engine) as s:
-        user = s.get(User, uuid.UUID(me["id"]))
+        user = s.get(User, uuid.UUID(me["user_id"]))
         assert user.email == "maya@example.org" and user.last_login_at is not None
         assert s.scalars(select(OAuthAccount.provider_user_id)).all() == ["112233445566778899001"]
 
@@ -73,13 +76,20 @@ def test_github_sign_in_uses_the_primary_verified_email(anon_client, providers, 
 def test_github_without_a_verified_primary_email_is_refused(anon_client, providers):
     providers["github"].emails = [{"email": "maya@example.org", "primary": True, "verified": False}]
     r = sign_in(anon_client, "github")
-    assert r.headers["location"] == "/?sign_in=failed"
+    assert r.headers["location"] == "/?signin=failed"
+    assert anon_client.get("/api/me").status_code == 401
+
+
+def test_a_github_api_error_signs_nobody_in(anon_client, providers):
+    providers["github"].api_status = 403
+    r = sign_in(anon_client, "github")
+    assert r.status_code == 307 and r.headers["location"] == "/?signin=failed"
     assert anon_client.get("/api/me").status_code == 401
 
 
 def test_denied_consent_signs_nobody_in(anon_client, providers):
     providers["google"].token = None
-    assert sign_in(anon_client).headers["location"] == "/?sign_in=failed"
+    assert sign_in(anon_client).headers["location"] == "/?signin=failed"
     assert anon_client.get("/api/me").status_code == 401
 
 
@@ -110,9 +120,13 @@ def test_other_provider_with_the_same_email_is_a_separate_member(anon_client, pr
         assert s.scalars(select(OAuthAccount.provider_email)).all() == ["maya@example.org"] * 2
 
 
-def test_a_forged_cookie_is_not_a_session(anon_client, providers):
-    anon_client.cookies.set("videre_session", "eyJ1c2VyX2lkIjogIjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwZmUxMSJ9.AAAAAA.forged")
-    assert anon_client.get("/api/me").status_code == 401
+def test_a_tampered_cookie_is_not_a_session(client):
+    value = client.cookies["videre_session"]
+    payload, stamp, signature = value.rsplit(".", 2)
+    flipped = ("A" if signature[2] != "A" else "B") + signature[3:]
+    client.cookies.clear()
+    client.cookies.set("videre_session", f"{payload}.{stamp}.{signature[:2]}{flipped}")
+    assert client.get("/api/me").status_code == 401
 
 
 def test_startup_deletes_the_stand_in_with_its_data(client, engine):
@@ -122,8 +136,8 @@ def test_startup_deletes_the_stand_in_with_its_data(client, engine):
         s.add(UserPaintingState(user_id=_FORMER_STAND_IN_ID, painting_id=P, rating=3, reaction=0, seen=False,
                                 watchlist=False, view_count=0, total_dwell_ms=0))
         s.commit()
-    with Session(engine) as s, s.begin():
-        remove_stand_in_member(s)
+    with TestClient(app_module.app):  # entering the client runs the app's startup
+        pass
     with Session(engine) as s:
         assert s.get(User, _FORMER_STAND_IN_ID) is None
         assert s.scalars(select(UserPaintingState).where(UserPaintingState.user_id == _FORMER_STAND_IN_ID)).all() == []

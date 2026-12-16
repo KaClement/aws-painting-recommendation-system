@@ -216,7 +216,10 @@ export default function PaintingPage() {
   }
 
   function postReview(text: string) {
-    if (!memberId) return promptSignIn();
+    if (!memberId) {
+      promptSignIn();
+      return false;
+    }
     // The server marks the painting seen, which is why the state is read back.
     saveReview(id, text)
       .then(reloadReviews)

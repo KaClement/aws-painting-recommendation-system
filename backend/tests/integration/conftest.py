@@ -9,6 +9,7 @@ The tables are dropped and recreated for every test, so the database name must c
 import os
 
 import pytest
+from httpx import Request, Response
 from fastapi.responses import RedirectResponse
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
@@ -68,6 +69,7 @@ class FakeProvider:
         self.token = token
         self.user = user
         self.emails = emails
+        self.api_status = 200
 
     async def authorize_redirect(self, request, redirect_uri):
         self.redirect_uri = redirect_uri
@@ -79,8 +81,9 @@ class FakeProvider:
         return self.token
 
     async def get(self, path, token=None):
-        body = self.user if path == "user" else self.emails
-        return type("R", (), {"json": lambda self: body})()
+        if self.api_status != 200:
+            return Response(self.api_status, json={"message": "API rate limit exceeded"}, request=Request("GET", path))
+        return Response(200, json=self.user if path == "user" else self.emails, request=Request("GET", path))
 
 
 # Profiles as the providers return them for one person.

@@ -94,7 +94,8 @@ interface ReviewsSectionProps {
   popular: Review[];
   myReview: Review | null;
   myRating: number;
-  onPost: (text: string) => void;
+  /** Returns false when the review was not sent (nobody is signed in): the draft stays. */
+  onPost: (text: string) => boolean | void;
   onDelete: (reviewId: string) => void;
   className?: string;
 }
@@ -115,7 +116,7 @@ export function ReviewsSection({
     event.preventDefault();
     const text = draft.trim();
     if (!text) return;
-    onPost(text);
+    if (onPost(text) === false) return;
     setDraft("");
     setEditing(false);
   }
