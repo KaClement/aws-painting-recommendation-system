@@ -9,7 +9,7 @@ import {
 } from "../services/paintings";
 import type { CatalogueStats, Painting } from "../types";
 import { APP_NAME } from "../config";
-import Logo from "../components/Logo";
+import SiteNav from "../components/SiteNav";
 import styles from "./LandingPage.module.css";
 
 const features: { icon: IconName; title: string; text: string }[] = [
@@ -57,23 +57,8 @@ export default function LandingPage() {
       {/* Header, hero and features always fill the first screen, so the
           numbers below are never visible before scrolling. */}
       <div className={styles.firstScreen}>
-        <header>
-          <nav className={`container ${styles.nav}`} aria-label="Main">
-            <Logo />
-            <span className={styles.spacer} />
-            <Link to="/paintings" className={styles.navLink}>
-              Explore<span className={styles.navLinkLong}>&nbsp;paintings</span>
-            </Link>
-            {!member && providers.length > 0 && (
-              <button
-                type="button"
-                className={styles.signInSmall}
-                onClick={() => document.getElementById("auth-buttons")?.querySelector("button")?.focus()}
-              >
-                Sign in
-              </button>
-            )}
-          </nav>
+        <header className="container">
+          <SiteNav className={styles.nav} />
         </header>
 
         <main className={`container ${styles.top}`}>
@@ -91,7 +76,7 @@ export default function LandingPage() {
                   Sign-in didn’t work. Try again, or use the other provider.
                 </p>
               )}
-              <div id="auth-buttons" className={styles.authButtons}>
+              <div className={styles.authButtons}>
                 {!member &&
                   providers.map((p, i) => (
                     <button
