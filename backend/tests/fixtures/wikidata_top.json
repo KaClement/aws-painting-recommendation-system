@@ -1,0 +1,1736 @@
+{
+ "bands": {
+  "60": {
+   "head": {
+    "vars": [
+     "painting",
+     "sitelinks"
+    ]
+   },
+   "results": {
+    "bindings": [
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q29530"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "67"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q185372"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "72"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q175036"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "71"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q45585"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "77"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q12418"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "147"
+      }
+     }
+    ]
+   }
+  },
+  "45": {
+   "head": {
+    "vars": [
+     "painting",
+     "sitelinks"
+    ]
+   },
+   "results": {
+    "bindings": [
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q152509"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "45"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q152867"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "45"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q661378"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "45"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q464782"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "45"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1091086"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "45"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q478271"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "46"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q212616"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "47"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q25729"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "48"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q311243"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "48"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q321303"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "49"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1892745"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "50"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q474338"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "50"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q698487"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "51"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q334138"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "51"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q328523"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "52"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1752990"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "52"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q154469"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "54"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q208758"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "57"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q151047"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "57"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q219831"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "59"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "paintings": {
+  "head": {
+   "vars": [
+    "painting",
+    "paintingLabel",
+    "image",
+    "collection",
+    "height",
+    "width",
+    "sitelinks",
+    "creator",
+    "year",
+    "genres",
+    "movements"
+   ]
+  },
+  "results": {
+   "bindings": [
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q12418"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Mona Lisa"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Mona%20Lisa%2C%20by%20Leonardo%20da%20Vinci%2C%20from%20C2RMF%20retouched.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q3044768"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "79.4"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "53.4"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "147"
+     },
+     "creator": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q762"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1503"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "portrait"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Italian Renaissance"
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q45585"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "The Starry Night"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Van%20Gogh%20-%20Starry%20Night%20-%20Google%20Art%20Project.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q188740"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "73.7"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "92.1"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "77"
+     },
+     "creator": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q5582"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1889"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "landscape painting"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Post-impressionism"
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q185372"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Girl with a Pearl Earring"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/1665%20Girl%20with%20a%20Pearl%20Earring.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q221092"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "44.5"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "39"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "72"
+     },
+     "creator": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q41264"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1665"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "tronie"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Dutch Golden Age painting"
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q175036"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Guernica"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Mural%20del%20%22Guernica%22%20de%20Picasso.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q460889"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "349"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "776"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "71"
+     },
+     "creator": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q5593"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1937"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "history painting"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "cubism"
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q29530"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Liberty Leading the People"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/La%20Libert%C3%A9%20guidant%20le%20peuple%20-%20Eug%C3%A8ne%20Delacroix%20-%20Mus%C3%A9e%20du%20Louvre%20Peintures%20RF%20129%20-%20apr%C3%A8s%20restauration%202024.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q3044768"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "260"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "325"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "67"
+     },
+     "creator": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q33477"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1830"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "history painting"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Romanticism"
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q219831"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "The Night Watch"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/La%20ronda%20de%20noche%2C%20por%20Rembrandt%20van%20Rijn.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1820897"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "363"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "437"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "59"
+     },
+     "creator": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q5598"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1642"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "schutterstuk"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Dutch Golden Age painting"
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q219831"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "The Night Watch"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/La%20ronda%20de%20noche%2C%20por%20Rembrandt%20van%20Rijn.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q190804"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "363"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "437"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "59"
+     },
+     "creator": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q5598"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1642"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "schutterstuk"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Dutch Golden Age painting"
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q208758"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Las Meninas"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Las%20Meninas%2C%20by%20Diego%20Vel%C3%A1zquez%2C%20from%20Prado%20in%20Google%20Earth.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q160112"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "318"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "276"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "57"
+     },
+     "creator": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q297"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1656"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "group portrait"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Baroque"
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q151047"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "The Birth of Venus"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Sandro%20Botticelli%20-%20La%20nascita%20di%20Venere%20-%20Google%20Art%20Project%20-%20edited.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q51252"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "172.5"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "278.5"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "57"
+     },
+     "creator": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q5669"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1485"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "mythological painting, nude"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Early Renaissance"
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q154469"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "The Potato Eaters"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/De%20aardappeleters%20-%20s0005V1962%20-%20Van%20Gogh%20Museum.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q224124"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "82"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "114"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "54"
+     },
+     "creator": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q5582"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1885"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "Naturalism"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Post-impressionism"
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q328523"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Impression, Sunrise"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Monet%20-%20Impression%2C%20Sunrise.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1327886"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "48"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "63"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "52"
+     },
+     "creator": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q296"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1872"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "marine art"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Impressionism"
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1752990"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "The Death of Socrates"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/The%20Death%20of%20Socrates%20MET%20DP-13139-001.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q160236"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "129.5"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "196.2"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "52"
+     },
+     "creator": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q83155"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1787"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "history painting"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "academic art, Neoclassical painting"
+     }
+    },
+    {
+     "painting": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q334138"
+     },
+     "paintingLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "L'Origine du monde"
+     },
+     "image": {
+      "type": "uri",
+      "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Origin-of-the-World.jpg"
+     },
+     "collection": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q23402"
+     },
+     "height": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "46"
+     },
+     "width": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+      "type": "literal",
+      "value": "55"
+     },
+     "sitelinks": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "51"
+     },
+     "creator": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q34618"
+     },
+     "year": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1866"
+     },
+     "genres": {
+      "type": "literal",
+      "value": "figure painting, allegory, nude"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "French Realism"
+     }
+    }
+   ]
+  }
+ },
+ "artists": {
+  "head": {
+   "vars": [
+    "artist",
+    "artistLabel",
+    "given",
+    "family",
+    "nationality",
+    "movements",
+    "birthYear",
+    "deathYear"
+   ]
+  },
+  "results": {
+   "bindings": [
+    {
+     "artist": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q83155"
+     },
+     "artistLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Jacques-Louis David"
+     },
+     "given": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Jacques-Louis"
+     },
+     "family": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "David"
+     },
+     "nationality": {
+      "type": "literal",
+      "value": "France"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Neoclassicism"
+     },
+     "birthYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1748"
+     },
+     "deathYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1825"
+     }
+    },
+    {
+     "artist": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q33477"
+     },
+     "artistLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Eugène Delacroix"
+     },
+     "given": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Eugène"
+     },
+     "family": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Delacroix"
+     },
+     "nationality": {
+      "type": "literal",
+      "value": "France"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Romanticism"
+     },
+     "birthYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1798"
+     },
+     "deathYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1863"
+     }
+    },
+    {
+     "artist": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q5593"
+     },
+     "artistLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Pablo Picasso"
+     },
+     "given": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Pablo"
+     },
+     "family": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Picasso"
+     },
+     "nationality": {
+      "type": "literal",
+      "value": "Spain"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "surrealism, Post-impressionism, cubism"
+     },
+     "birthYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1881"
+     },
+     "deathYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1973"
+     }
+    },
+    {
+     "artist": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q296"
+     },
+     "artistLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Claude Monet"
+     },
+     "given": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Oscar-Claude"
+     },
+     "family": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Monet"
+     },
+     "nationality": {
+      "type": "literal",
+      "value": "France"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Impressionism"
+     },
+     "birthYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1840"
+     },
+     "deathYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1926"
+     }
+    },
+    {
+     "artist": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q762"
+     },
+     "artistLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Leonardo da Vinci"
+     },
+     "given": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Leonardo"
+     },
+     "family": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "da Vinci"
+     },
+     "nationality": {
+      "type": "literal",
+      "value": "Republic of Florence"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Renaissance, High Renaissance"
+     },
+     "birthYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1452"
+     },
+     "deathYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1519"
+     }
+    },
+    {
+     "artist": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q297"
+     },
+     "artistLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Diego Velázquez"
+     },
+     "given": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Diego"
+     },
+     "family": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Rodríguez"
+     },
+     "nationality": {
+      "type": "literal",
+      "value": "Spain"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Baroque"
+     },
+     "birthYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1599"
+     },
+     "deathYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1660"
+     }
+    },
+    {
+     "artist": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q5582"
+     },
+     "artistLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Vincent van Gogh"
+     },
+     "given": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Willem"
+     },
+     "family": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "van Gogh"
+     },
+     "nationality": {
+      "type": "literal",
+      "value": "Kingdom of the Netherlands"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Expressionism, Post-impressionism"
+     },
+     "birthYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1853"
+     },
+     "deathYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1890"
+     }
+    },
+    {
+     "artist": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q41264"
+     },
+     "artistLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Johannes Vermeer"
+     },
+     "given": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Johannes"
+     },
+     "family": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Vermeer"
+     },
+     "nationality": {
+      "type": "literal",
+      "value": "Dutch Republic"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Baroque painting, Dutch Golden Age painting"
+     },
+     "birthYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1632"
+     },
+     "deathYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1675"
+     }
+    },
+    {
+     "artist": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q5598"
+     },
+     "artistLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Rembrandt"
+     },
+     "given": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Rembrandt"
+     },
+     "family": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Van Rijn"
+     },
+     "nationality": {
+      "type": "literal",
+      "value": "Dutch Republic"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Dutch Golden Age painting"
+     },
+     "birthYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1606"
+     },
+     "deathYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1669"
+     }
+    },
+    {
+     "artist": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q34618"
+     },
+     "artistLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Gustave Courbet"
+     },
+     "given": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Gustave"
+     },
+     "family": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Courbet"
+     },
+     "nationality": {
+      "type": "literal",
+      "value": "France"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "French Realism"
+     },
+     "birthYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1819"
+     },
+     "deathYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1877"
+     }
+    },
+    {
+     "artist": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q5669"
+     },
+     "artistLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Sandro Botticelli"
+     },
+     "given": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Alessandro"
+     },
+     "family": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Botticelli"
+     },
+     "nationality": {
+      "type": "literal",
+      "value": "Italy"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Florentine School, Early Renaissance"
+     },
+     "birthYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1445"
+     },
+     "deathYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1510"
+     }
+    }
+   ]
+  }
+ },
+ "museums": {
+  "head": {
+   "vars": [
+    "museum",
+    "museumLabel",
+    "addr",
+    "city",
+    "country"
+   ]
+  },
+  "results": {
+   "bindings": [
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q160112"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Museo del Prado"
+     },
+     "addr": {
+      "xml:lang": "es",
+      "type": "literal",
+      "value": "Paseo del Prado, 28014 Madrid"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Madrid"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Spain"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q460889"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Museo Nacional Centro de Arte Reina Sofía"
+     },
+     "addr": {
+      "xml:lang": "es",
+      "type": "literal",
+      "value": "Calle de Santa Isabel, 52, Madrid"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Madrid"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Spain"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q160236"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Metropolitan Museum of Art"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Manhattan"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "United States"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q188740"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Museum of Modern Art"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Manhattan"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "United States"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q190804"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Rijksmuseum"
+     },
+     "addr": {
+      "xml:lang": "nl",
+      "type": "literal",
+      "value": "Museumstraat 1"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Amsterdam"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Netherlands"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q221092"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Mauritshuis"
+     },
+     "addr": {
+      "xml:lang": "nl",
+      "type": "literal",
+      "value": "Plein 29"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "The Hague"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Netherlands"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q224124"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Van Gogh Museum"
+     },
+     "addr": {
+      "xml:lang": "nl",
+      "type": "literal",
+      "value": "Paulus Potterstraat 7"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Amsterdam"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Netherlands"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1820897"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Amsterdam Museum"
+     },
+     "addr": {
+      "xml:lang": "nl",
+      "type": "literal",
+      "value": "Herengracht 603 (hoofdkantoor)"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Amsterdam"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Netherlands"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q51252"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Uffizi Gallery"
+     },
+     "addr": {
+      "xml:lang": "it",
+      "type": "literal",
+      "value": "Piazzale degli Uffizi 6, I-50122 Firenze"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "borough 1"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Italy"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1327886"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Musée Marmottan Monet"
+     },
+     "addr": {
+      "xml:lang": "fr",
+      "type": "literal",
+      "value": "2 rue Louis-Boilly, 75016 Paris, France"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "16th arrondissement of Paris"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "France"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q3044768"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Department of Paintings of the Louvre"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "France"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q23402"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Musée d'Orsay"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "7th arrondissement of Paris"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "France"
+     }
+    }
+   ]
+  }
+ }
+}

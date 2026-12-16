@@ -1,14 +1,17 @@
 """Intent: scripts/load_wikidata.py upserts by QID and never drops tables, so a re-run
-keeps users and interactions; rows are built from real Wikidata answers
-(fixtures/wikidata_goya.json, saved from the live query service)."""
+keeps users and interactions; by default it loads the paintings with the most Wikipedia
+sitelinks across all painters, asking Wikidata in batches, and --artist still loads one
+painter's. Rows are built from real Wikidata answers (fixtures/wikidata_goya.json and
+fixtures/wikidata_top.json, saved from the live query service)."""
 import json
+import re
 import sys
 import uuid
 from pathlib import Path
 
 import pytest
 import requests
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import sessionmaker
 
 from backend.models.models import (
@@ -16,10 +19,15 @@ from backend.models.models import (
 )
 from scripts import load_wikidata as loader
 
-FIXTURE = json.loads((Path(__file__).parents[1] / "fixtures" / "wikidata_goya.json").read_text())
+FIXTURES = Path(__file__).parents[1] / "fixtures"
+GOYA = json.loads((FIXTURES / "wikidata_goya.json").read_text())
+TOP = json.loads((FIXTURES / "wikidata_top.json").read_text())
 
 
 class FakeResponse:
+    status_code = 200
+    headers: dict = {}
+
     def __init__(self, payload):
         self.payload = payload
 
@@ -30,19 +38,34 @@ class FakeResponse:
         return self.payload
 
 
+def answer(query):
+    """The saved live answer to `query`; a VALUES query gets the saved rows for its QIDs."""
+    if "hint:rangeSafe" in query:  # one sitelink band, saved by its lower bound
+        return TOP["bands"][re.search(r"\?sitelinks >= (\d+)", query).group(1)]
+    if "wdt:P170 wd:" in query:  # one painter's paintings
+        return GOYA["paintings"]
+    var, qids = re.search(r"VALUES \?(\w+) \{([^}]*)\}", query).groups()
+    saved = {"painting": [TOP["paintings"]], "artist": [GOYA["artist"], TOP["artists"]],
+             "museum": [GOYA["museums"], TOP["museums"]]}[var]
+    wanted = qids.replace("wd:", "").split()
+    rows, source = [], {}
+    for a in saved:
+        for row in a["results"]["bindings"]:
+            q = row[var]["value"].rsplit("/", 1)[1]
+            # a QID saved in both files (the Prado) answers from the first only
+            if q in wanted and source.setdefault(q, id(a)) == id(a):
+                rows.append(row)
+    return {"head": saved[0]["head"], "results": {"bindings": rows}}
+
+
 @pytest.fixture
 def wikidata(monkeypatch, engine, tmp_path):
-    """Answer the three SPARQL queries from the saved fixture; record the queries sent."""
+    """Answer the loader's SPARQL queries from the saved answers; record the queries sent."""
     queries = []
 
     def get(url, params=None, **kwargs):
-        q = params["query"]
-        queries.append(q)
-        if "wdt:P31 wd:Q3305213" in q:
-            return FakeResponse(FIXTURE["paintings"])
-        if "VALUES ?artist" in q:
-            return FakeResponse(FIXTURE["artist"])
-        return FakeResponse(FIXTURE["museums"])
+        queries.append(params["query"])
+        return FakeResponse(answer(params["query"]))
 
     def download(link, dest):
         dest.write_bytes(b"\xff\xd8 jpeg")
@@ -62,8 +85,32 @@ def run_loader(*args):
     loader.main()
 
 
+def test_default_run_loads_the_most_linked_paintings_of_all_painters(wikidata, engine, monkeypatch):
+    """The ask: the most popular paintings across painters, from Wikidata in batches."""
+    monkeypatch.setattr(loader, "VALUES_BATCH", 5)
+    run_loader("--limit", "12")
+    with sessionmaker(engine)() as s:
+        # The 12 with the most sitelinks among the 25 in the two top bands. The Kiss
+        # (Q698487) ties L'Origine du monde (Q334138) at 51 and loses on the higher QID.
+        assert set(s.scalars(select(Painting.painting_id))) == {
+            "Q12418", "Q45585", "Q185372", "Q175036", "Q29530", "Q219831",
+            "Q208758", "Q151047", "Q154469", "Q328523", "Q1752990", "Q334138",
+        }
+        mona_lisa = s.get(Painting, "Q12418")
+        assert (mona_lisa.name, mona_lisa.year, mona_lisa.artist.full_name, mona_lisa.museum.name) == (
+            "Mona Lisa", 1503, "Leonardo da Vinci", "Department of Paintings of the Louvre"
+        )
+        guernica = s.get(Painting, "Q175036")
+        assert (guernica.artist.full_name, guernica.museum.city) == ("Pablo Picasso", "Madrid")
+        assert s.scalar(select(func.count()).select_from(Artist)) == 11  # van Gogh painted two
+    # 5 + 20 paintings reach 12, so no lower band is read
+    assert len([q for q in wikidata if "hint:rangeSafe" in q]) == 2
+    values = [re.search(r"VALUES \?\w+ \{([^}]*)\}", q).group(1) for q in wikidata if "VALUES" in q]
+    assert max(len(v.split()) for v in values) == 5
+
+
 def test_loads_ten_goya_paintings_with_their_details(wikidata, engine, tmp_path):
-    run_loader()
+    run_loader("--artist", "Q5432")
     with sessionmaker(engine)() as s:
         paintings = s.scalars(select(Painting)).all()
         assert len(paintings) == 10
@@ -77,14 +124,14 @@ def test_loads_ten_goya_paintings_with_their_details(wikidata, engine, tmp_path)
 
 
 def test_rerun_keeps_users_interactions_and_does_not_duplicate(wikidata, engine):
-    run_loader()
+    run_loader("--artist", "Q5432")
     user_id = uuid.uuid4()
     with sessionmaker(engine).begin() as s:
         s.add(User(user_id=user_id, display_name="Ada"))
         s.flush()
         s.add(UserPaintingInteraction(user_id=user_id, painting_id="Q1091086", event_type=InteractionType.LIKE))
 
-    run_loader()
+    run_loader("--artist", "Q5432")
 
     with sessionmaker(engine)() as s:
         assert s.get(User, user_id).display_name == "Ada"
@@ -92,14 +139,14 @@ def test_rerun_keeps_users_interactions_and_does_not_duplicate(wikidata, engine)
         assert len(s.scalars(select(Painting)).all()) == 10
 
 
-def test_artist_option_replaces_the_default_painter(wikidata):
+def test_artist_option_asks_for_that_painter_only(wikidata):
     run_loader("--artist", "Q5593")
     assert all("wd:Q5593" in q for q in wikidata if "VALUES ?artist" in q or "wdt:P170" in q)
     assert not any("wd:Q5432" in q for q in wikidata)
 
 
 def test_wikidata_outage_keeps_an_already_loaded_catalogue(wikidata, monkeypatch, capsys):
-    run_loader()
+    run_loader("--artist", "Q5432")
 
     def down(*a, **k):
         raise requests.ConnectionError("offline")

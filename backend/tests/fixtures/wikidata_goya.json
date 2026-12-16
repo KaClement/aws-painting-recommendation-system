@@ -962,6 +962,7 @@
  "artist": {
   "head": {
    "vars": [
+    "artist",
     "artistLabel",
     "given",
     "family",
@@ -974,6 +975,10 @@
   "results": {
    "bindings": [
     {
+     "artist": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q5432"
+     },
      "artistLabel": {
       "xml:lang": "en",
       "type": "literal",

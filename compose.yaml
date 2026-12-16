@@ -30,7 +30,7 @@ services:
       timeout: 3s
       retries: 30
 
-  # One-shot: upserts 10 Goya paintings from Wikidata and downloads their images.
+  # One-shot: upserts the 100 most famous paintings from Wikidata and downloads their images.
   # Re-run on demand: docker compose run --rm loader
   loader:
     <<: *backend
