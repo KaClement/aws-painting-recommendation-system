@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Icon, { type IconName } from "../components/Icon";
 import PaintingImage from "../components/PaintingImage";
-import { signIn } from "../services/auth";
+import { signIn, useAuth } from "../services/auth";
 import {
   getCatalogueStats,
   getLandingCollage,
@@ -42,6 +42,7 @@ const numberFormat = new Intl.NumberFormat("en-US");
 export default function LandingPage() {
   const [collage, setCollage] = useState<Painting[]>([]);
   const [stats, setStats] = useState<CatalogueStats | null>(null);
+  const { member, providers } = useAuth();
 
   useEffect(() => {
     // The page is usable without them: on failure the collage and numbers stay empty.
@@ -61,9 +62,15 @@ export default function LandingPage() {
             <Link to="/paintings" className={styles.navLink}>
               Explore<span className={styles.navLinkLong}>&nbsp;paintings</span>
             </Link>
-            <button type="button" className={styles.signInSmall} onClick={() => signIn("google")}>
-              Sign in
-            </button>
+            {!member && providers.length > 0 && (
+              <button
+                type="button"
+                className={styles.signInSmall}
+                onClick={() => document.getElementById("auth-buttons")?.querySelector("button")?.focus()}
+              >
+                Sign in
+              </button>
+            )}
           </nav>
         </header>
 
@@ -77,15 +84,20 @@ export default function LandingPage() {
                 Log what you’ve seen, in person or online. Rate it, review it, make lists, and find
                 out where to see the next one.
               </p>
-              <div className={styles.authButtons}>
-                <button type="button" className={styles.primaryAuth} onClick={() => signIn("google")}>
-                  Continue with Google
-                </button>
-                <button type="button" className={styles.secondaryAuth} onClick={() => signIn("github")}>
-                  Continue with GitHub
-                </button>
+              <div id="auth-buttons" className={styles.authButtons}>
+                {!member &&
+                  providers.map((p, i) => (
+                    <button
+                      key={p}
+                      type="button"
+                      className={i === 0 ? styles.primaryAuth : styles.secondaryAuth}
+                      onClick={() => signIn(p, "/paintings")}
+                    >
+                      Continue with {p === "google" ? "Google" : "GitHub"}
+                    </button>
+                  ))}
                 <Link to="/paintings" className={styles.guestLink}>
-                  Continue without an account
+                  {member ? "Explore paintings" : "Continue without an account"}
                 </Link>
               </div>
             </div>

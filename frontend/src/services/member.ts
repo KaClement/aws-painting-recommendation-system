@@ -1,5 +1,5 @@
 // The member's side of the API: state per painting, reviews, ratings and lists.
-// Until sign-in exists the backend acts for one stand-in member called "you".
+// Everything under /me, and writing, needs a signed-in member: the backend answers 401 otherwise.
 import type { Friend, PaintingList, RatingSummary, Review, SeenHow } from "../types";
 import { apiGet, apiSend } from "./api";
 

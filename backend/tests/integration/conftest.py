@@ -9,6 +9,7 @@ The tables are dropped and recreated for every test, so the database name must c
 import os
 
 import pytest
+from fastapi.responses import RedirectResponse
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.engine import make_url
@@ -21,7 +22,7 @@ if not TEST_URL or "test" not in (make_url(TEST_URL).database or ""):
 os.environ["DATABASE_URL"] = TEST_URL
 
 from backend.config.db import get_session
-from backend.controllers import app as app_module
+from backend.controllers import app as app_module, auth as auth_module
 from backend.models.models import Artist, Base, Museum, Painting
 
 # Rows as the loader wrote them from Wikidata (Goya, Q5432).
@@ -59,8 +60,71 @@ def engine():
     engine.dispose()
 
 
+class FakeProvider:
+    """Stands in for the provider's network calls (consent, token exchange, profile reads)
+    and nothing else: the routes, session cookie and database are the real ones."""
+
+    def __init__(self, token=None, user=None, emails=None):
+        self.token = token
+        self.user = user
+        self.emails = emails
+
+    async def authorize_redirect(self, request, redirect_uri):
+        self.redirect_uri = redirect_uri
+        return RedirectResponse("https://provider.test/authorize")
+
+    async def authorize_access_token(self, request):
+        if self.token is None:
+            raise RuntimeError("consent denied")
+        return self.token
+
+    async def get(self, path, token=None):
+        body = self.user if path == "user" else self.emails
+        return type("R", (), {"json": lambda self: body})()
+
+
+# Profiles as the providers return them for one person.
+GOOGLE_TOKEN = {"userinfo": {
+    "sub": "112233445566778899001", "email": "maya@example.org", "email_verified": True,
+    "name": "Maya K", "picture": "https://lh3.googleusercontent.com/a/maya",
+}}
+GITHUB_USER = {"id": 4172211, "login": "mayak", "name": "Maya K", "avatar_url": "https://avatars.githubusercontent.com/u/4172211"}
+GITHUB_EMAILS = [
+    {"email": "maya-old@example.org", "primary": False, "verified": True},
+    {"email": "maya@example.org", "primary": True, "verified": True},
+]
+
+
 @pytest.fixture
-def client(engine, tmp_path, monkeypatch):
+def providers(anon_client):
+    """Provider name -> FakeProvider the sign-in routes will use."""
+    fakes = {
+        "google": FakeProvider(token=GOOGLE_TOKEN),
+        "github": FakeProvider(token={"access_token": "t"}, user=GITHUB_USER, emails=GITHUB_EMAILS),
+    }
+
+    def override(provider: str):
+        return fakes[provider]
+
+    app_module.app.dependency_overrides[auth_module.get_oauth_client] = override
+    yield fakes
+
+
+def sign_in(client, provider="google", next=None):
+    params = {"next": next} if next else {}
+    client.get(f"/api/auth/{provider}/login", params=params, follow_redirects=False)
+    return client.get(f"/api/auth/{provider}/callback", follow_redirects=False)
+
+
+@pytest.fixture
+def client(anon_client, providers):
+    """A TestClient signed in as one member; `anon_client` is the same app signed out."""
+    assert sign_in(anon_client).status_code == 307
+    return anon_client
+
+
+@pytest.fixture
+def anon_client(engine, tmp_path, monkeypatch):
     Session = sessionmaker(engine, expire_on_commit=False)
     with Session.begin() as s:
         parents, paintings = _rows()

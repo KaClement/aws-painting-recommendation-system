@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
-import { memberPath, siteSections } from "../links";
-import { getCurrentUser, signIn } from "../services/auth";
+import { NavLink } from "react-router-dom";
+import { siteSections } from "../links";
+import { promptSignIn, signIn, signOut, useAuth } from "../services/auth";
 import Avatar from "./Avatar";
 import Icon from "./Icon";
 import Logo from "./Logo";
@@ -10,8 +10,8 @@ import styles from "./SiteNav.module.css";
 
 /** Site header: logo, main sections, and the account (Sign in or the member). */
 export default function SiteNav({ className = "" }: { className?: string }) {
-  const user = getCurrentUser();
-  const [signInOpen, setSignInOpen] = useState(false);
+  const { status, member, providers, promptOpen: signInOpen } = useAuth();
+  const setSignInOpen = (open: boolean) => promptSignIn(open);
   const [menuOpen, setMenuOpen] = useState(false);
 
   const sectionLinks = siteSections.map((s) => (
@@ -48,31 +48,43 @@ export default function SiteNav({ className = "" }: { className?: string }) {
         </Popover>
       </div>
 
-      {user ? (
-        <Link to={memberPath(user.handle)} className={styles.member}>
-          <Avatar handle={user.handle} color={user.avatarColor} size={30} />
-          <span className={styles.handle}>{user.handle}</span>
-        </Link>
-      ) : (
+      {member ? (
+        <div className={styles.member}>
+          {member.avatarUrl ? (
+            <img src={member.avatarUrl} alt="" width={30} height={30} className={styles.picture} referrerPolicy="no-referrer" />
+          ) : (
+            <Avatar handle={member.name} color="#6b5b8a" size={30} />
+          )}
+          <span className={styles.handle}>{member.name}</span>
+          <button type="button" className={styles.signOut} onClick={() => void signOut()}>
+            Sign out
+          </button>
+        </div>
+      ) : status === "ready" ? (
         <div className={styles.anchor}>
           <button
             type="button"
             className={styles.signIn}
             aria-expanded={signInOpen}
-            onClick={() => setSignInOpen((o) => !o)}
+            onClick={() => setSignInOpen(!signInOpen)}
           >
             Sign in
           </button>
           <Popover open={signInOpen} onClose={() => setSignInOpen(false)} label="Sign in" align="end">
-            <button type="button" className={styles.provider} onClick={() => signIn("google")}>
-              Continue with Google
-            </button>
-            <button type="button" className={styles.providerAlt} onClick={() => signIn("github")}>
-              Continue with GitHub
-            </button>
+            {providers.length === 0 && <p className={styles.unavailable}>Sign-in isn’t set up on this site yet.</p>}
+            {providers.map((p, i) => (
+              <button
+                key={p}
+                type="button"
+                className={i === 0 ? styles.provider : styles.providerAlt}
+                onClick={() => signIn(p)}
+              >
+                Continue with {p === "google" ? "Google" : "GitHub"}
+              </button>
+            ))}
           </Popover>
         </div>
-      )}
+      ) : null}
     </nav>
   );
 }

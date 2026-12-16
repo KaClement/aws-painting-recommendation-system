@@ -3,14 +3,15 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.sessions import SessionMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from backend.config.db import SessionLocal, engine, get_session
-from backend.config.members import ensure_stand_in_member
+from backend.config.members import remove_stand_in_member
 from backend.config.schema import ensure_schema
-from backend.config.settings import IMAGES_DIR
-from backend.controllers import member
+from backend.config.settings import IMAGES_DIR, PUBLIC_URL, SESSION_DAYS, session_secret
+from backend.controllers import auth, member
 from backend.models.models import Painting
 from backend.repositories.catalogue_repository import CatalogueRepository
 from backend.repositories.painting_repository import PaintingRepository
@@ -32,11 +33,20 @@ async def lifespan(_: FastAPI):
     # No Alembic: tables are created at startup; the loader upserts into them.
     ensure_schema(engine)
     with SessionLocal.begin() as session:
-        ensure_stand_in_member(session)
+        remove_stand_in_member(session)
     yield
 
 
 app = FastAPI(lifespan=lifespan)
+# Signed, not encrypted: the cookie holds the user id (and Authlib's state during sign-in).
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=session_secret(),
+    session_cookie="videre_session",
+    max_age=SESSION_DAYS * 24 * 3600,
+    same_site="lax",
+    https_only=PUBLIC_URL.startswith("https://"),
+)
 api = APIRouter(prefix="/api")
 
 SessionDep = Annotated[Session, Depends(get_session)]
@@ -171,6 +181,7 @@ def health(session: SessionDep):
 
 
 app.include_router(api)
+app.include_router(auth.router)
 app.include_router(member.router)
 
 IMAGES_DIR.mkdir(parents=True, exist_ok=True)

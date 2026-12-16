@@ -1,38 +1,40 @@
-"""The stand-in member while OAuth is paused.
-
-Sign-in replaces get_current_member, and only that function, so every member route
-keeps working once it returns the signed-in user instead.
-"""
+"""Who is making the request: the member named in the signed session cookie."""
 import uuid
 from typing import Annotated
 
-from fastapi import Depends
-from sqlalchemy.exc import IntegrityError
+from fastapi import Depends, HTTPException, Request
+from sqlalchemy import delete
 from sqlalchemy.orm import Session
 
 from backend.config.db import get_session
 from backend.models.models import User
 
-STAND_IN_ID = uuid.UUID("00000000-0000-4000-8000-00000000fe11")
-STAND_IN_NAME = "you"
+SESSION_USER_KEY = "user_id"
+
+# The member every route acted for before sign-in existed. Its id is only kept so
+# startup can delete it, with its ratings, reviews and lists (foreign keys cascade).
+_FORMER_STAND_IN_ID = uuid.UUID("00000000-0000-4000-8000-00000000fe11")
 
 
-def ensure_stand_in_member(session: Session) -> User:
-    user = session.get(User, STAND_IN_ID)
-    if user is not None:
-        return user
-    # Two requests can both miss the row; the primary key makes the second insert fail.
+def remove_stand_in_member(session: Session) -> None:
+    session.execute(delete(User).where(User.user_id == _FORMER_STAND_IN_ID))
+
+
+def get_optional_member(request: Request, session: Annotated[Session, Depends(get_session)]) -> User | None:
+    raw = request.session.get(SESSION_USER_KEY)
+    if not raw:
+        return None
     try:
-        with session.begin_nested():
-            user = User(user_id=STAND_IN_ID, display_name=STAND_IN_NAME)
-            session.add(user)
-        return user
-    except IntegrityError:
-        return session.get(User, STAND_IN_ID)  # type: ignore[return-value]
+        return session.get(User, uuid.UUID(raw))
+    except ValueError:
+        return None
 
 
-def get_current_member(session: Annotated[Session, Depends(get_session)]) -> User:
-    return ensure_stand_in_member(session)
+def get_current_member(member: Annotated[User | None, Depends(get_optional_member)]) -> User:
+    if member is None:
+        raise HTTPException(401, "Sign in to do that")
+    return member
 
 
 CurrentMember = Annotated[User, Depends(get_current_member)]
+OptionalMember = Annotated[User | None, Depends(get_optional_member)]
