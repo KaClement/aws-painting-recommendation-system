@@ -2,68 +2,9 @@
   min-height: 100vh;
 }
 
-/* Nav */
+/* Same spacing as the header on the other pages. */
 .nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 28px;
-  padding-block: 18px;
-}
-
-.spacer {
-  flex: 1;
-}
-
-/* Small-caps text link with the gold underline used on the painting page. */
-.navLink {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: var(--muted);
-  text-decoration: none;
-}
-
-.navLink::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 8px;
-  height: 1.5px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transition: transform 160ms ease;
-}
-
-.navLink:hover {
-  color: var(--accent);
-}
-
-.navLink:hover::after {
-  transform: scaleX(1);
-}
-
-.signInSmall {
-  min-height: 44px;
-  padding: 0 18px;
-  border: 1px solid var(--accent);
-  border-radius: 2px;
-  background: transparent;
-  color: var(--accent);
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-}
-
-.signInSmall:hover {
-  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  padding-block: 20px;
 }
 
 /* Layout: the first screen holds header, hero and features; the rest
@@ -332,25 +273,6 @@
     justify-items: center;
   }
 
-  .nav {
-    flex-wrap: nowrap;
-    gap: 14px;
-  }
-
-  .navLink,
-  .signInSmall {
-    font-size: 16px;
-  }
-
-  .signInSmall {
-    padding: 0 12px;
-  }
-
-  /* "Explore paintings" becomes "Explore" so the nav fits on one line. */
-  .navLinkLong {
-    display: none;
-  }
-
   .top {
     gap: 56px;
     padding-top: 16px;
@@ -370,12 +292,6 @@
 
   .stats {
     gap: 32px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .navLink::after {
-    transition: none;
   }
 }
 
