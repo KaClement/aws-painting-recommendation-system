@@ -214,7 +214,9 @@ def get_activity(
     return [
         ActivityOut(
             id=e.id, kind=e.event_type.value, painting=painting_out(p),
-            rating=e.rating if e.event_type == InteractionType.RATE else (state.rating if state else None),
+            rating=e.rating if e.event_type == InteractionType.RATE else (
+                state.rating if state and e.event_type == InteractionType.REVIEW else None
+            ),
             seen_how=state.seen_how if state and e.event_type == InteractionType.SEEN else None,
             list_name=list_name, created_at=e.created_at,
         )

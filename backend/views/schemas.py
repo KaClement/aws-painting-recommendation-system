@@ -181,8 +181,6 @@ class UserOut(BaseModel):
     created_at: datetime
     last_login_at: datetime | None = None
     oauth_accounts: list[OAuthAccountOut] = []
-    last_login_at: datetime | None = None
-    oauth_accounts: list[OAuthAccountOut] = []
 
 
 # ------------------------------------------------------ member features

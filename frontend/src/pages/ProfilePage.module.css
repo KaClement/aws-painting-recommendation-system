@@ -392,6 +392,10 @@
   font-size: 28px;
 }
 
+.noneChoice {
+  font-size: 14px;
+}
+
 .slotButton[aria-pressed="true"] {
   border: 2px solid var(--accent);
 }

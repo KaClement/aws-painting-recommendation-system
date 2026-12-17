@@ -142,7 +142,6 @@ def anon_client(engine, tmp_path, monkeypatch):
             yield session
             session.commit()
 
-    monkeypatch.setattr(app_module, "IMAGES_DIR", tmp_path)
     monkeypatch.setattr(settings, "IMAGES_DIR", tmp_path)
     app_module.app.dependency_overrides[get_session] = override
     yield TestClient(app_module.app)

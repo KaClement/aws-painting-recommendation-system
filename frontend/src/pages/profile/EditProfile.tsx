@@ -60,7 +60,7 @@ export default function EditProfile({ profile: p, onClose, onSaved }: Props) {
   }, [p.handle]);
 
   const chosen = favourites.filter(Boolean);
-  const nameOf = (id: string) => seen?.find((s) => s.painting.id === id)?.painting.name ?? p.favourites.find((f) => f.id === id)?.name ?? id;
+  const paintingOf = (id: string) => seen?.find((s) => s.painting.id === id)?.painting ?? p.favourites.find((f) => f.id === id);
 
   function pick(slot: number, id: string) {
     const next = favourites.map((f, i) => (i === slot ? id : f));
@@ -163,7 +163,7 @@ export default function EditProfile({ profile: p, onClose, onSaved }: Props) {
         <span className={styles.hint}>Pick a slot, then a painting you have seen.</span>
         <ul className={styles.slots}>
           {favourites.map((id, i) => {
-            const painting = seen?.find((x) => x.painting.id === id)?.painting ?? p.favourites.find((f) => f.id === id);
+            const painting = paintingOf(id);
             return (
               <li key={i} className={styles.slot}>
                 <button
@@ -211,18 +211,38 @@ export default function EditProfile({ profile: p, onClose, onSaved }: Props) {
           ))}
       </fieldset>
 
-      <label className={styles.field}>
-        <span className={styles.label}>Banner</span>
-        <select value={banner} onChange={(e) => setBanner(e.target.value)} disabled={chosen.length === 0}>
-          <option value="">None</option>
-          {chosen.map((id) => (
-            <option key={id} value={id}>
-              {nameOf(id)}
-            </option>
-          ))}
-        </select>
+      <fieldset className={styles.field}>
+        <legend className={styles.label}>Banner</legend>
         <span className={styles.hint}>One of your favourites, shown behind your name.</span>
-      </label>
+        <ul className={styles.slots}>
+          <li>
+            <button
+              type="button"
+              className={`${styles.slotButton} ${styles.noneChoice}`}
+              aria-pressed={banner === ""}
+              onClick={() => setBanner("")}
+            >
+              None
+            </button>
+          </li>
+          {chosen.map((id) => {
+            const painting = paintingOf(id);
+            return (
+              <li key={id}>
+                <button
+                  type="button"
+                  className={styles.slotButton}
+                  aria-pressed={banner === id}
+                  aria-label={`Banner: ${painting?.name ?? id}`}
+                  onClick={() => setBanner(id)}
+                >
+                  {painting && <PaintingImage painting={painting} fit="cover" className={styles.slotImage} decorative />}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </fieldset>
 
       {error && (
         <p role="alert" className={styles.error}>
