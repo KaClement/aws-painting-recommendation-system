@@ -305,6 +305,7 @@ def test_activity_lines_carry_how_it_was_seen_and_the_review_rating(client):
     by_kind = {a["kind"]: a for a in client.get("/api/members/maya-k/activity").json()}
     assert by_kind["seen"]["seen_how"] == "online"
     assert (by_kind["review"]["rating"], by_kind["rate"]["rating"]) == (4.5, 4.5)
+    assert by_kind["seen"]["rating"] is None  # only rate and review events carry one
 
 
 def test_activity_collapses_repeats_on_the_same_day_but_not_across_days(client, engine):
