@@ -84,7 +84,7 @@ export default function ProfilePage() {
       </div>
     );
   }
-  if (!profile.data) return <NotFoundPage />;
+  if (!profile.data) return <NotFoundPage heading="This member isn’t here." />;
   const p = profile.data;
 
   return (
