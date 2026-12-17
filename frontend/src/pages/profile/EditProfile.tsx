@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Avatar from "../../components/Avatar";
+import PaintingImage from "../../components/PaintingImage";
 import { ApiError } from "../../services/api";
 import { updateMember } from "../../services/auth";
 import { friendOf } from "../../services/member";
@@ -29,8 +30,8 @@ interface Props {
 
 function errorText(error: unknown): string {
   if (error instanceof ApiError) {
-    if (error.status === 409) return "That handle is taken. Pick another.";
-    if (error.status === 422) return "A value was refused. Check the handle (3 to 30 lowercase letters, digits, - or _) and the website (http or https).";
+    if (error.detail) return error.detail;
+    if (error.status === 422) return "A value was refused. The handle is 3 to 30 lowercase letters, digits, - or _.";
     if (error.status === 413) return "That picture is over 2 MB.";
     if (error.status === 415) return "Pick a PNG, JPEG or WebP picture.";
   }
@@ -43,8 +44,7 @@ export default function EditProfile({ profile: p, onClose, onSaved }: Props) {
   const [name, setName] = useState(p.name);
   const [handle, setHandle] = useState(p.handle);
   const [bio, setBio] = useState(p.bio);
-  const [location, setLocation] = useState(p.location);
-  const [website, setWebsite] = useState(p.website);
+  const [slot, setSlot] = useState<number | null>(null);
   const [favourites, setFavourites] = useState<string[]>(() => Array.from({ length: SLOTS }, (_, i) => p.favourites[i]?.id ?? ""));
   const [banner, setBanner] = useState(p.bannerPaintingId ?? "");
   const [picture, setPicture] = useState<{ url: string | null }>({ url: p.avatarUrl });
@@ -84,7 +84,7 @@ export default function EditProfile({ profile: p, onClose, onSaved }: Props) {
     setBusy(true);
     setError("");
     try {
-      await saveProfile({ displayName: name, handle, bio, location, website });
+      await saveProfile({ displayName: name, handle, bio });
       await saveFavourites(chosen);
       const me = await saveBanner(banner || null);
       updateMember(me);
@@ -158,38 +158,57 @@ export default function EditProfile({ profile: p, onClose, onSaved }: Props) {
         </span>
       </label>
 
-      <label className={styles.field}>
-        <span className={styles.label}>Location</span>
-        <input value={location} onChange={(e) => setLocation(e.target.value)} maxLength={100} />
-      </label>
-
-      <label className={styles.field}>
-        <span className={styles.label}>Website</span>
-        <input value={website} onChange={(e) => setWebsite(e.target.value)} maxLength={200} placeholder="https://" inputMode="url" />
-      </label>
-
       <fieldset className={styles.field}>
         <legend className={styles.label}>Favourite paintings</legend>
-        <span className={styles.hint}>Up to four, from paintings you have seen.</span>
-        {seen === null ? (
-          <span className={styles.hint}>Loading the paintings you have seen…</span>
-        ) : (
-          <div className={styles.slots}>
-            {favourites.map((id, slot) => (
-              <select key={slot} aria-label={`Favourite ${slot + 1}`} value={id} onChange={(e) => pick(slot, e.target.value)}>
-                <option value="">Empty</option>
-                {seen.map((s) => {
-                  const taken = favourites.includes(s.painting.id) && s.painting.id !== id;
-                  return (
-                    <option key={s.painting.id} value={s.painting.id} disabled={taken}>
-                      {s.painting.name}
-                    </option>
-                  );
-                })}
-              </select>
-            ))}
-          </div>
-        )}
+        <span className={styles.hint}>Pick a slot, then a painting you have seen.</span>
+        <ul className={styles.slots}>
+          {favourites.map((id, i) => {
+            const painting = seen?.find((x) => x.painting.id === id)?.painting ?? p.favourites.find((f) => f.id === id);
+            return (
+              <li key={i} className={styles.slot}>
+                <button
+                  type="button"
+                  className={styles.slotButton}
+                  aria-pressed={slot === i}
+                  aria-label={painting ? `Favourite ${i + 1}: ${painting.name}. Change it` : `Favourite ${i + 1}: empty. Pick a painting`}
+                  onClick={() => setSlot(slot === i ? null : i)}
+                >
+                  {painting ? <PaintingImage painting={painting} fit="cover" className={styles.slotImage} decorative /> : <span aria-hidden="true">+</span>}
+                </button>
+                {painting && (
+                  <button type="button" className={styles.slotClear} aria-label={`Remove ${painting.name} from favourites`} onClick={() => pick(i, "")}>
+                    ×
+                  </button>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        {slot !== null &&
+          (seen === null ? (
+            <span className={styles.hint}>Loading the paintings you have seen…</span>
+          ) : seen.length === 0 ? (
+            <span className={styles.hint}>Mark a painting as seen first: favourites come from those.</span>
+          ) : (
+            <ul className={styles.grid} aria-label={`Paintings you have seen, for favourite ${slot + 1}`}>
+              {seen.map((s) => (
+                <li key={s.painting.id}>
+                  <button
+                    type="button"
+                    className={styles.gridButton}
+                    disabled={favourites.includes(s.painting.id)}
+                    onClick={() => {
+                      pick(slot, s.painting.id);
+                      setSlot(null);
+                    }}
+                  >
+                    <PaintingImage painting={s.painting} fit="cover" className={styles.slotImage} decorative />
+                    <span>{s.painting.name}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ))}
       </fieldset>
 
       <label className={styles.field}>

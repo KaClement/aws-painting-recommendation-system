@@ -9,8 +9,6 @@ interface ApiProfile {
   displayName: string | null;
   avatarUrl: string | null;
   bio: string | null;
-  location: string | null;
-  website: string | null;
   createdAt: string;
   isOwner: boolean;
   favourites: ApiPainting[];
@@ -48,6 +46,7 @@ interface ApiActivity {
   kind: ActivityKind;
   painting: ApiPainting;
   rating: number | null;
+  seenHow: SeenHow | null;
   listName: string | null;
   createdAt: string;
 }
@@ -76,8 +75,6 @@ export interface Profile {
   name: string;
   avatarUrl: string | null;
   bio: string;
-  location: string;
-  website: string;
   memberSince: Date;
   isOwner: boolean;
   favourites: Painting[];
@@ -123,6 +120,7 @@ export interface Activity {
   kind: ActivityKind;
   painting: Painting;
   rating: number;
+  seenHow: SeenHow | null;
   listName: string | null;
   createdAt: Date;
 }
@@ -138,8 +136,6 @@ export async function getProfile(handle: string): Promise<Profile | undefined> {
     name: p.displayName ?? p.handle,
     avatarUrl: p.avatarUrl,
     bio: p.bio ?? "",
-    location: p.location ?? "",
-    website: p.website ?? "",
     memberSince: new Date(p.createdAt),
     isOwner: p.isOwner,
     favourites: p.favourites.map(toPainting),
@@ -192,6 +188,7 @@ export async function getActivity(handle: string): Promise<Activity[]> {
     kind: a.kind,
     painting: toPainting(a.painting),
     rating: a.rating ?? 0,
+    seenHow: a.seenHow,
     listName: a.listName,
     createdAt: new Date(a.createdAt),
   }));
@@ -202,8 +199,6 @@ export interface ProfileEdit {
   displayName: string;
   handle: string;
   bio: string;
-  location: string;
-  website: string;
 }
 
 /** Saves the form's fields. Rejects with an ApiError: 409 for a taken handle, 422 for a refused value. */

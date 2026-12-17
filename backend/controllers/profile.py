@@ -10,11 +10,13 @@ from sqlalchemy.orm import Session
 
 from backend.config.db import get_session
 from backend.config.members import CurrentMember, OptionalMember
-from backend.config.settings import IMAGES_DIR
-from backend.models.models import Painting, User
+from backend.config import settings
+from backend.controllers.member import PaintingId, require_painting
+from backend.models.models import InteractionType, User
 from backend.repositories.member_repository import Conflict, MemberRepository
 from backend.repositories.painting_repository import PaintingRepository
 from backend.repositories.profile_repository import ProfileRepository
+from backend.views.paintings import painting_out
 from backend.views.schemas import (
     ActivityOut,
     FavouritesUpdate,
@@ -47,23 +49,15 @@ def picture_extension(data: bytes) -> str | None:
     return None
 
 
-def painting_view(painting: Painting) -> PaintingOut:
-    out = PaintingOut.model_validate(painting)
-    if (IMAGES_DIR / f"{painting.painting_id}.jpg").is_file():
-        out.image_url = f"/images/{painting.painting_id}.jpg"
-    return out
-
-
 def picture_of(user: User) -> str | None:
     return user.picture_url or user.avatar_url
 
 
 def user_out(user: User) -> UserOut:
-    return UserOut(
-        user_id=user.user_id, email=user.email, display_name=user.display_name, avatar_url=picture_of(user),
-        handle=user.handle, bio=user.bio, location=user.location, website=user.website,
-        uploaded_picture=user.picture_url is not None, created_at=user.created_at,
-    )
+    out = UserOut.model_validate(user)
+    out.avatar_url = picture_of(user)
+    out.uploaded_picture = user.picture_url is not None
+    return out
 
 
 def get_profile_repository(session: SessionDep) -> ProfileRepository:
@@ -71,12 +65,6 @@ def get_profile_repository(session: SessionDep) -> ProfileRepository:
 
 
 ProfileRepo = Annotated[ProfileRepository, Depends(get_profile_repository)]
-
-
-def require_painting(painting_id: str, session: SessionDep) -> str:
-    if PaintingRepository(session).get(painting_id) is None:
-        raise HTTPException(404, "Painting not found")
-    return painting_id
 
 
 # ----------------------------------------------------------- the member's own
@@ -103,7 +91,7 @@ def set_favourites(body: FavouritesUpdate, member: CurrentMember, repo: ProfileR
         repo.set_favourites(member, body.painting_ids)
     except Conflict as e:
         raise HTTPException(409, str(e))
-    return [painting_view(p) for p in repo.favourites(member)]
+    return [painting_out(p) for p in repo.favourites(member)]
 
 
 @router.post("/me/picture", response_model=UserOut)
@@ -114,7 +102,7 @@ async def upload_picture(file: UploadFile, member: CurrentMember, session: Sessi
     ext = picture_extension(data)
     if ext is None:
         raise HTTPException(415, "The picture must be a PNG, JPEG or WebP image")
-    folder = IMAGES_DIR / MEMBER_PICTURES
+    folder = settings.IMAGES_DIR / MEMBER_PICTURES
     folder.mkdir(parents=True, exist_ok=True)
     # A new name per upload, so browsers and the nav never show the previous picture from cache.
     name = f"{member.user_id}-{secrets.token_hex(4)}.{ext}"
@@ -135,11 +123,11 @@ def remove_picture(member: CurrentMember, session: SessionDep):
 
 def _remove_picture_file(member: User) -> None:
     if member.picture_url:
-        (IMAGES_DIR / MEMBER_PICTURES / member.picture_url.rsplit("/", 1)[-1]).unlink(missing_ok=True)
+        (settings.IMAGES_DIR / MEMBER_PICTURES / member.picture_url.rsplit("/", 1)[-1]).unlink(missing_ok=True)
 
 
 @router.post("/me/paintings/{painting_id}/views", status_code=204)
-def record_view(painting_id: Annotated[str, Depends(require_painting)], member: CurrentMember, session: SessionDep):
+def record_view(painting_id: PaintingId, member: CurrentMember, session: SessionDep):
     MemberRepository(session).record_view(member, painting_id)
     return Response(status_code=204)
 
@@ -164,8 +152,8 @@ def get_profile(handle: str, viewer: OptionalMember, repo: ProfileRepo):
     owner = _owner(user, viewer)
     return ProfileOut(
         handle=user.handle, display_name=user.display_name, avatar_url=picture_of(user), bio=user.bio,
-        location=user.location, website=user.website, created_at=user.created_at, is_owner=owner,
-        favourites=[painting_view(p) for p in repo.favourites(user)],
+        created_at=user.created_at, is_owner=owner,
+        favourites=[painting_out(p) for p in repo.favourites(user)],
         banner_painting_id=user.banner_painting_id, **repo.profile(user, owner),
     )
 
@@ -173,7 +161,7 @@ def get_profile(handle: str, viewer: OptionalMember, repo: ProfileRepo):
 def _shelf(repo: ProfileRepository, user: User, kind: str) -> list[ShelfItem]:
     return [
         ShelfItem(
-            painting=painting_view(p), rating=s.rating, seen_how=s.seen_how, seen_on=s.seen_on, liked=s.reaction == 1,
+            painting=painting_out(p), rating=s.rating, seen_how=s.seen_how, seen_on=s.seen_on, liked=s.reaction == 1,
             view_count=s.view_count if kind == "viewed" else None,
             last_seen_at=s.last_seen_at if kind == "viewed" else None,
         )
@@ -197,7 +185,7 @@ def get_reviews(handle: str, repo: ProfileRepo):
     user = _member(handle, repo)
     return [
         ProfileReviewOut(
-            id=r.id, painting=painting_view(p), text=r.text, created_at=r.created_at,
+            id=r.id, painting=painting_out(p), text=r.text, created_at=r.created_at,
             rating=s.rating if s else None, seen_how=s.seen_how if s else None,
         )
         for r, p, s in repo.reviews(user)
@@ -211,9 +199,9 @@ def get_lists(handle: str, repo: ProfileRepo, session: SessionDep):
     return [
         ProfileListOut(
             id=lst.id, name=lst.name, painting_count=len(lst.items),
-            paintings=[painting_view(p) for p in paintings.get_many([i.painting_id for i in lst.items][:4])],
+            paintings=[painting_out(p) for p in paintings.get_many([i.painting_id for i in lst.items][:4])],
         )
-        for lst in repo.lists(user)
+        for lst in MemberRepository(session).my_lists(user)
     ]
 
 
@@ -225,8 +213,10 @@ def get_activity(
     user = _member(handle, repo)
     return [
         ActivityOut(
-            id=e.id, kind=e.event_type.value, painting=painting_view(p), rating=e.rating,
+            id=e.id, kind=e.event_type.value, painting=painting_out(p),
+            rating=e.rating if e.event_type == InteractionType.RATE else (state.rating if state else None),
+            seen_how=state.seen_how if state and e.event_type == InteractionType.SEEN else None,
             list_name=list_name, created_at=e.created_at,
         )
-        for e, p, list_name in repo.activity(user, _owner(user, viewer), limit, offset)
+        for e, p, list_name, state in repo.activity(user, _owner(user, viewer), limit, offset)
     ]

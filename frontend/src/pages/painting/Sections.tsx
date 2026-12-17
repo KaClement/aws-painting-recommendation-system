@@ -22,7 +22,8 @@ function Section({ id, title, children, className = "" }: { id: string; title: R
 
 /* ---------- Ratings ---------- */
 
-export function RatingsSection({ summary, className }: { summary: RatingSummary; className?: string }) {
+/** `footer` replaces the painting's "Seen by / In lists" line, e.g. on a member's profile. */
+export function RatingsSection({ summary, className, footer }: { summary: RatingSummary; className?: string; footer?: ReactNode }) {
   const { histogram, seenCount, listCount } = summary;
   const count = histogram.reduce((a, b) => a + b, 0);
   const average = count ? histogram.reduce((sum, n, i) => sum + n * (i + 1) * 0.5, 0) / count : 0;
@@ -58,10 +59,12 @@ export function RatingsSection({ summary, className }: { summary: RatingSummary;
           </span>
         </div>
       </div>
-      <p className={styles.counts}>
-        Seen by <strong>{seenCount.toLocaleString()}</strong> · In <strong>{listCount}</strong>{" "}
-        {listCount === 1 ? "list" : "lists"}
-      </p>
+      {footer ?? (
+        <p className={styles.counts}>
+          Seen by <strong>{seenCount.toLocaleString()}</strong> · In <strong>{listCount}</strong>{" "}
+          {listCount === 1 ? "list" : "lists"}
+        </p>
+      )}
     </Section>
   );
 }

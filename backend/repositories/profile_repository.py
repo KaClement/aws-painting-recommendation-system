@@ -1,15 +1,15 @@
 """Profiles: the editable fields, favourites, and the public reads (counts, shelves, activity).
 
 A member's seen, liked, rated, reviews and lists are public. Watchlist and viewed (pages
-opened) belong to the owner: the repository answers them only for the owner, and the
-controller turns a refusal into a 404 so a visitor cannot tell the shelf exists.
+opened) belong to the owner: shelf() answers any kind for anyone, so the controller checks
+the owner first and answers 404 to everyone else, so a visitor cannot tell the shelf exists.
 
 No commit here: the get_session dependency commits at the end of the request."""
 import re
 import unicodedata
 from sqlalchemy import and_, func, or_, select, text
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session, joinedload, selectinload
+from sqlalchemy.orm import Session, joinedload
 
 from backend.models.models import (
     InteractionType,
@@ -21,7 +21,7 @@ from backend.models.models import (
     UserPaintingInteraction,
     UserPaintingState,
 )
-from backend.repositories.member_repository import Conflict, MemberRepository
+from backend.repositories.member_repository import Conflict, rating_histogram
 
 HANDLE_MAX = 30
 # Events a profile shows. Undo events (unlike, unseen, unreview, list_remove, unwatchlist)
@@ -78,9 +78,9 @@ class ProfileRepository:
         for field, value in patch.items():
             setattr(user, field, value)
         try:
-            with self.session.begin_nested():
-                self.session.flush()
+            self.session.flush()
         except IntegrityError:
+            # The request ends here, and get_session rolls the whole edit back.
             raise HandleTaken("That handle is taken") from None
         return user
 
@@ -121,10 +121,8 @@ class ProfileRepository:
 
     def profile(self, user: User, owner: bool) -> dict:
         S = UserPaintingState
-        histogram = [0] * 10
         rated = select(S.rating, func.count()).where(S.user_id == user.user_id, S.rating.is_not(None)).group_by(S.rating)
-        for rating, n in self.session.execute(rated):
-            histogram[round(rating * 2) - 1] = n
+        histogram = rating_histogram(self.session.execute(rated))
         split = dict(
             self.session.execute(
                 select(S.seen_how, func.count()).where(S.user_id == user.user_id, S.seen, S.seen_how.is_not(None)).group_by(S.seen_how)
@@ -185,18 +183,10 @@ class ProfileRepository:
         )
         return [tuple(row) for row in self.session.execute(stmt).unique()]
 
-    def lists(self, user: User) -> list[PaintingList]:
-        stmt = (
-            select(PaintingList)
-            .where(PaintingList.user_id == user.user_id)
-            .order_by(PaintingList.created_at, PaintingList.id)
-            .options(selectinload(PaintingList.items))
-        )
-        return list(self.session.scalars(stmt))
-
-    def activity(self, user: User, owner: bool, limit: int, offset: int) -> list[tuple[UserPaintingInteraction, Painting, str | None]]:
+    def activity(self, user: User, owner: bool, limit: int, offset: int) -> list[tuple[UserPaintingInteraction, Painting, str | None, UserPaintingState | None]]:
         """Newest first. A repeat of the same event on the same painting (and list) on the
-        same day collapses into its latest one, before the page is cut."""
+        same day collapses into its latest one, before the page is cut. Each row also carries the
+        member's current state of the painting (how it was seen, its rating)."""
         E = UserPaintingInteraction
         kinds = PUBLIC_KINDS + ((InteractionType.WATCHLIST,) if owner else ())
         day = func.date_trunc("day", E.created_at.op("AT TIME ZONE")(text("'UTC'")))
@@ -215,10 +205,14 @@ class ProfileRepository:
             .subquery()
         )
         stmt = (
-            select(E, Painting, PaintingList.name)
+            select(E, Painting, PaintingList.name, UserPaintingState)
             .join(ranked, and_(ranked.c.id == E.id, ranked.c.rank == 1))
             .join(Painting, Painting.painting_id == E.painting_id)
             .outerjoin(PaintingList, PaintingList.id == E.list_id)
+            .outerjoin(
+                UserPaintingState,
+                and_(UserPaintingState.user_id == E.user_id, UserPaintingState.painting_id == E.painting_id),
+            )
             .order_by(E.created_at.desc(), E.id.desc())
             .limit(limit)
             .offset(offset)

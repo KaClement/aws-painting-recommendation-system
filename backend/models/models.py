@@ -93,8 +93,6 @@ class User(Base):
     # gives one to a member who signed up before profiles existed)
     handle: Mapped[str | None] = mapped_column(String(30))
     bio: Mapped[str | None] = mapped_column(String())
-    location: Mapped[str | None] = mapped_column(String())
-    website: Mapped[str | None] = mapped_column(String())
     # an uploaded picture ("/images/members/..."); wins over avatar_url, which the provider
     # refreshes on every sign-in
     picture_url: Mapped[str | None] = mapped_column(String())

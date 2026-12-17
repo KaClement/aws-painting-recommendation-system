@@ -25,9 +25,16 @@ export class ApiError extends Error {
   constructor(
     readonly status: number,
     message: string,
+    /** The API's own explanation, when it gave a plain one ("That handle is taken"). */
+    readonly detail?: string,
   ) {
     super(message);
   }
+}
+
+async function failure(res: Response, what: string): Promise<ApiError> {
+  const body = (await res.json().catch(() => null)) as { detail?: unknown } | null;
+  return new ApiError(res.status, `${what} failed: ${res.status}`, typeof body?.detail === "string" ? body.detail : undefined);
 }
 
 /** GET /api/<path>. Resolves to undefined on 404, throws on any other failure. */
@@ -37,7 +44,7 @@ export async function apiGet<T>(path: string, params: Record<string, string | nu
   const qs = query.size ? `?${query}` : "";
   const res = await fetch(`/api${path}${qs}`);
   if (res.status === 404) return undefined;
-  if (!res.ok) throw new ApiError(res.status, `GET /api${path} failed: ${res.status}`);
+  if (!res.ok) throw await failure(res, `GET /api${path}`);
   return camelize((await res.json()) as T);
 }
 
@@ -59,7 +66,7 @@ export async function apiSend<T = undefined>(method: "POST" | "PUT" | "PATCH" | 
     headers: body ? { "Content-Type": "application/json" } : undefined,
     body: body ? JSON.stringify(snakeize(body)) : undefined,
   });
-  if (!res.ok) throw new ApiError(res.status, `${method} /api${path} failed: ${res.status}`);
+  if (!res.ok) throw await failure(res, `${method} /api${path}`);
   if (res.status === 204) return undefined;
   return camelize((await res.json()) as T);
 }
@@ -69,6 +76,6 @@ export async function apiUpload<T>(path: string, file: File) {
   const form = new FormData();
   form.set("file", file);
   const res = await fetch(`/api${path}`, { method: "POST", body: form });
-  if (!res.ok) throw new ApiError(res.status, `POST /api${path} failed: ${res.status}`);
+  if (!res.ok) throw await failure(res, `POST /api${path}`);
   return camelize((await res.json()) as T);
 }

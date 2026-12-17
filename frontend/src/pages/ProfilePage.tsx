@@ -3,7 +3,7 @@ import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import Avatar from "../components/Avatar";
 import PaintingTile from "../components/PaintingTile";
 import SiteNav from "../components/SiteNav";
-import { StarRow, Stars, formatRating } from "../components/StarRating";
+import { Stars } from "../components/StarRating";
 import { memberPath } from "../links";
 import { friendOf } from "../services/member";
 import { promptSignIn, useAuth } from "../services/auth";
@@ -22,6 +22,7 @@ import {
 } from "../services/profile";
 import type { Painting } from "../types";
 import EditProfile from "./profile/EditProfile";
+import { RatingsSection } from "./painting/Sections";
 import NotFoundPage from "./NotFoundPage";
 import styles from "./ProfilePage.module.css";
 
@@ -116,23 +117,6 @@ export default function ProfilePage() {
 
 /* ---------- Header ---------- */
 
-function websiteLabel(url: string) {
-  try {
-    return new URL(url).host;
-  } catch {
-    return url;
-  }
-}
-
-/** Only http(s) addresses become links; anything else is shown as text. */
-function isWebAddress(url: string) {
-  try {
-    return ["http:", "https:"].includes(new URL(url).protocol);
-  } catch {
-    return false;
-  }
-}
-
 function Header({ profile: p, onEdit }: { profile: Profile; onEdit: () => void }) {
   const banner = p.favourites.find((f) => f.id === p.bannerPaintingId);
   const since = p.memberSince.toLocaleDateString("en", { month: "long", year: "numeric" });
@@ -160,20 +144,6 @@ function Header({ profile: p, onEdit }: { profile: Profile; onEdit: () => void }
             @{p.handle} · Member since {since}
           </p>
           {p.bio && <p className={styles.bio}>{p.bio}</p>}
-          {(p.location || p.website) && (
-            <p className={styles.meta}>
-              {p.location}
-              {p.location && p.website && " · "}
-              {p.website &&
-                (isWebAddress(p.website) ? (
-                  <a href={p.website} rel="nofollow noopener noreferrer" target="_blank">
-                    {websiteLabel(p.website)}
-                  </a>
-                ) : (
-                  p.website
-                ))}
-            </p>
-          )}
         </div>
         <ul className={styles.stats} aria-label="Totals">
           {stats.map(([label, n]) => (
@@ -386,7 +356,12 @@ function ActivityLine({ activity: a }: { activity: Activity }) {
     case "like":
       return <span>Liked {painting}</span>;
     case "seen":
-      return <span>Saw {painting}</span>;
+      return (
+        <span>
+          Saw {painting}
+          {a.seenHow && ` ${HOW[a.seenHow]}`}
+        </span>
+      );
     case "rate":
       return (
         <span>
@@ -394,7 +369,11 @@ function ActivityLine({ activity: a }: { activity: Activity }) {
         </span>
       );
     case "review":
-      return <span>Reviewed {painting}</span>;
+      return (
+        <span>
+          Reviewed {painting} {a.rating > 0 && <Stars value={a.rating} />}
+        </span>
+      );
     case "list_add":
       return (
         <span>
@@ -469,42 +448,23 @@ function ListsPanel({ profile: p }: { profile: Profile }) {
 /* ---------- Ratings aside ---------- */
 
 function RatingsAside({ profile: p }: { profile: Profile }) {
-  const total = p.histogram.reduce((a, b) => a + b, 0);
-  const average = total ? p.histogram.reduce((sum, n, i) => sum + n * (i + 1) * 0.5, 0) / total : 0;
-  const max = Math.max(1, ...p.histogram);
   const split = p.inPerson + p.online;
   return (
-    <aside className={styles.aside} aria-labelledby="ratings-heading">
-      <h2 id="ratings-heading" className={styles.sectionHeading}>
-        Ratings
-      </h2>
-      <div className={styles.average}>
-        <span className={styles.averageNumber}>{total ? average.toFixed(1) : "–"}</span>
-        <Stars value={Math.round(average * 2) / 2} />
-        <span className={styles.caption}>{total.toLocaleString()} {total === 1 ? "rating" : "ratings"}</span>
-      </div>
-      <div className={styles.histogram}>
-        <StarRow value={0.5} size={10} />
-        <ol className={styles.bars} aria-label="Ratings from ½ to 5 stars">
-          {p.histogram.map((n, i) => (
-            <li key={i} style={{ height: `${Math.max(4, (n / max) * 100)}%` }} title={`${n} × ${formatRating((i + 1) * 0.5)}★`}>
-              <span className="visually-hidden">
-                {formatRating((i + 1) * 0.5)} stars: {n}
-              </span>
-            </li>
-          ))}
-        </ol>
-        <StarRow value={5} size={10} />
-      </div>
-      <p className={styles.caption}>
-        {split === 0 ? "No paintings seen yet" : `${p.inPerson} in person · ${p.online} online`}
-      </p>
-      {split > 0 && (
-        <div className={styles.split} aria-hidden="true">
-          <span style={{ flexGrow: p.inPerson }} />
-          <span style={{ flexGrow: p.online }} />
-        </div>
-      )}
+    <aside className={styles.aside}>
+      <RatingsSection
+        summary={{ histogram: p.histogram, seenCount: 0, listCount: 0 }}
+        footer={
+          <>
+            <p className={styles.caption}>{split === 0 ? "No paintings seen yet" : `${p.inPerson} in person · ${p.online} online`}</p>
+            {split > 0 && (
+              <div className={styles.split} aria-hidden="true">
+                <span style={{ flexGrow: p.inPerson }} />
+                <span style={{ flexGrow: p.online }} />
+              </div>
+            )}
+          </>
+        }
+      />
     </aside>
   );
 }

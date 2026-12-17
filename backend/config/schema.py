@@ -13,8 +13,6 @@ _NEW_COLUMNS = [
     ("user_painting_state", "watchlist", "BOOLEAN NOT NULL DEFAULT false"),
     ("users", "handle", "VARCHAR(30)"),
     ("users", "bio", "VARCHAR"),
-    ("users", "location", "VARCHAR"),
-    ("users", "website", "VARCHAR"),
     ("users", "picture_url", "VARCHAR"),
     ("users", "banner_painting_id", "VARCHAR REFERENCES paintings (painting_id) ON DELETE SET NULL"),
     ("user_painting_interactions", "rating", "NUMERIC(2,1)"),

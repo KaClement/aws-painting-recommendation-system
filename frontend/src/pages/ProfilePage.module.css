@@ -289,50 +289,12 @@
   overflow-wrap: anywhere;
 }
 
-/* Ratings aside */
+/* Ratings aside: the histogram itself is RatingsSection's. */
 .aside {
   padding: 20px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface-bar);
-}
-
-.average {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.averageNumber {
-  font-family: var(--font-serif);
-  font-size: 44px;
-  line-height: 1;
-}
-
-.histogram {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: end;
-  gap: 8px;
-  margin: 16px 0 12px;
-}
-
-.bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 3px;
-  height: 64px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.bars li {
-  flex: 1;
-  background: var(--accent);
-  border-radius: 1px;
-  opacity: 0.85;
 }
 
 .split {
@@ -402,7 +364,85 @@
 
 .slots {
   display: grid;
-  gap: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 420px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slot {
+  position: relative;
+}
+
+.slotButton,
+.gridButton {
+  width: 100%;
+  border: 1px dashed var(--line-strong);
+  border-radius: 2px;
+  background: var(--bg-deep);
+  color: var(--muted);
+}
+
+.slotButton {
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  overflow: hidden;
+  font-size: 28px;
+}
+
+.slotButton[aria-pressed="true"] {
+  border: 2px solid var(--accent);
+}
+
+.slotImage {
+  width: 100%;
+  height: 100%;
+}
+
+.slotClear {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg-deep);
+  color: var(--text);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 12px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gridButton {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 0 6px;
+  border-style: solid;
+  font-size: 12px;
+  text-align: left;
+}
+
+.gridButton:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.gridButton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.gridButton .slotImage {
+  aspect-ratio: 4 / 5;
 }
 
 .error {

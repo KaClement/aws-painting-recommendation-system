@@ -1,5 +1,5 @@
 """Intent: the approved profile plan (public profile at /members/{handle}; bio, four favourite
-paintings, a banner from them, location, website and an uploaded picture; seen, liked, rated,
+paintings, a banner from them and an uploaded picture; seen, liked, rated,
 reviews, lists and an activity feed public; watchlist and viewed only for their owner; one
 view recorded per painting page open)."""
 import uuid
@@ -44,7 +44,6 @@ def test_edit_profile_round_trip(client):
     mark(client, MAJA, seen=True)
     patch = client.patch("/api/me", json={
         "display_name": "Maya Kovacs", "handle": "maya", "bio": "  Prado on Sundays.  ",
-        "location": "Madrid", "website": "https://maya.example/art",
     })
     assert patch.status_code == 200
     assert client.put("/api/me/favourites", json={"painting_ids": [MENINAS, MAJA]}).status_code == 200
@@ -52,31 +51,27 @@ def test_edit_profile_round_trip(client):
 
     profile = client.get("/api/members/maya").json()
     assert (profile["display_name"], profile["handle"], profile["bio"]) == ("Maya Kovacs", "maya", "Prado on Sundays.")
-    assert (profile["location"], profile["website"], profile["is_owner"]) == ("Madrid", "https://maya.example/art", True)
+    assert profile["is_owner"] is True
     assert [f["painting_id"] for f in profile["favourites"]] == [MENINAS, MAJA]
     assert profile["banner_painting_id"] == MENINAS
     assert client.get("/api/me").json()["bio"] == "Prado on Sundays."
 
 
-def test_clearing_optional_fields(client):
-    client.patch("/api/me", json={"bio": "x", "location": "Madrid", "website": "https://a.example"})
-    client.patch("/api/me", json={"bio": "", "location": None, "website": ""})
-    me = client.get("/api/me").json()
-    assert (me["bio"], me["location"], me["website"]) == (None, None, None)
+def test_clearing_the_bio(client):
+    client.patch("/api/me", json={"bio": "x"})
+    client.patch("/api/me", json={"bio": ""})
+    assert client.get("/api/me").json()["bio"] is None
 
 
 @pytest.mark.parametrize("body", [
-    {"bio": "x" * 301}, {"website": "javascript:alert(1)"}, {"website": "data:text/html,x"}, {"website": "ftp://a.example"},
-    {"website": "https://"}, {"display_name": "  "}, {"display_name": None}, {"handle": None}, {"unknown": 1},
+    {"bio": "x" * 301}, {"location": "Madrid"}, {"website": "https://a.example"}, {"display_name": "  "}, {"display_name": None}, {"handle": None}, {"unknown": 1},
     {"avatar_url": "https://tracker.example/p.png"},
 ])
 def test_invalid_profile_edits_are_refused(client, body):
     assert client.patch("/api/me", json=body).status_code == 422
 
 
-def test_website_is_http_or_https_and_bio_stays_plain_text(client):
-    assert client.patch("/api/me", json={"website": "maya.example"}).json()["website"] == "https://maya.example"
-    assert client.patch("/api/me", json={"website": "http://maya.example:8080/a"}).json()["website"] == "http://maya.example:8080/a"
+def test_bio_stays_plain_text(client):
     bio = "<script>alert(1)</script> & *stars*"
     assert client.patch("/api/me", json={"bio": bio}).json()["bio"] == bio
 
@@ -171,6 +166,25 @@ def test_the_banner_is_one_of_the_favourites(client):
     client.patch("/api/me", json={"banner_painting_id": MENINAS})
     assert client.patch("/api/me", json={"banner_painting_id": None}).status_code == 200
     assert client.get("/api/members/maya-k").json()["banner_painting_id"] is None
+
+
+def test_unmarking_a_painting_seen_removes_it_from_favourites_and_the_banner(client):
+    """Favourites come from paintings you have seen: saving the profile must keep working."""
+    mark(client, MAJA, seen=True)
+    mark(client, MENINAS, seen=True)
+    client.put("/api/me/favourites", json={"painting_ids": [MAJA, MENINAS]})
+    client.patch("/api/me", json={"banner_painting_id": MAJA})
+    mark(client, MAJA, seen=False)
+    profile = client.get("/api/members/maya-k").json()
+    assert [f["painting_id"] for f in profile["favourites"]] == [MENINAS]
+    assert profile["banner_painting_id"] is None
+    assert client.put("/api/me/favourites", json={"painting_ids": [MENINAS]}).status_code == 200
+
+
+def test_me_keeps_the_linked_providers_and_last_sign_in(client):
+    me = client.get("/api/me").json()
+    assert [a["provider"] for a in me["oauth_accounts"]] == ["google"]
+    assert me["last_login_at"] is not None
 
 
 # --------------------------------------------------------------- shelves
@@ -283,6 +297,14 @@ def test_activity_is_newest_first_and_hides_undo_events(client):
         ("review", MAJA, None), ("rate", THIRD_OF_MAY, 4.0), ("seen", WITCHES, None),
         ("like", MENINAS, None), ("like", MAJA, None), ("seen", MAJA, None),
     ]
+
+
+def test_activity_lines_carry_how_it_was_seen_and_the_review_rating(client):
+    mark(client, MAJA, seen=True, seen_how="online", rating=4.5)
+    client.post(f"/api/paintings/{MAJA}/reviews", json={"text": "x"})
+    by_kind = {a["kind"]: a for a in client.get("/api/members/maya-k/activity").json()}
+    assert by_kind["seen"]["seen_how"] == "online"
+    assert (by_kind["review"]["rating"], by_kind["rate"]["rating"]) == (4.5, 4.5)
 
 
 def test_activity_collapses_repeats_on_the_same_day_but_not_across_days(client, engine):

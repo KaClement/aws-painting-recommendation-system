@@ -6,7 +6,6 @@ also it performs data validation with pydantic. """
 import re
 import uuid
 from datetime import date, datetime
-from urllib.parse import urlsplit
 from typing import Annotated, Literal
 
 from pydantic import (
@@ -118,14 +117,12 @@ BIO_MAX = 300
 
 class UserUpdate(BaseModel):
     """Input (client -> server) for PATCH /me: only the fields sent change, null or "" clears
-    the optional ones. email is not editable (it comes from the provider) and the picture
+    the bio. email is not editable (it comes from the provider) and the picture
     has its own route."""
     model_config = ConfigDict(extra="forbid")
     display_name: str | None = Field(default=None, max_length=100)
     handle: str | None = None
     bio: str | None = Field(default=None, max_length=BIO_MAX)
-    location: str | None = Field(default=None, max_length=100)
-    website: str | None = Field(default=None, max_length=200)
     banner_painting_id: str | None = None
 
     @field_validator("display_name")
@@ -143,24 +140,10 @@ class UserUpdate(BaseModel):
             raise ValueError("handle must be 3 to 30 lowercase letters, digits, - or _")
         return v
 
-    @field_validator("bio", "location")
+    @field_validator("bio")
     @classmethod
     def blank_is_none(cls, v: str | None) -> str | None:
         return (v or "").strip() or None
-
-    @field_validator("website")
-    @classmethod
-    def http_only(cls, v: str | None) -> str | None:
-        v = (v or "").strip()
-        if not v:
-            return None
-        # A bare "clement.example" means https; javascript:, data: and the like are refused.
-        if "://" not in v and not re.match(r"^[a-z][a-z0-9+.-]*:(?!\d)", v, re.I):
-            v = f"https://{v}"
-        parts = urlsplit(v)
-        if parts.scheme not in ("http", "https") or not parts.hostname:
-            raise ValueError("website must be an http or https address")
-        return v
 
 
 class FavouritesUpdate(BaseModel):
@@ -187,16 +170,17 @@ class OAuthAccountOut(BaseModel):
 class UserOut(BaseModel):
     """Output (server -> client) for GET /me and PATCH /me. avatar_url is the uploaded
     picture when there is one, else the provider's."""
+    model_config = ConfigDict(from_attributes=True)
     user_id: uuid.UUID
     email: EmailStr | None = None
     display_name: str | None = None
     avatar_url: str | None = None
     handle: str | None = None
     bio: str | None = None
-    location: str | None = None
-    website: str | None = None
     uploaded_picture: bool = False
     created_at: datetime
+    last_login_at: datetime | None = None
+    oauth_accounts: list[OAuthAccountOut] = []
     last_login_at: datetime | None = None
     oauth_accounts: list[OAuthAccountOut] = []
 
@@ -315,8 +299,6 @@ class ProfileOut(BaseModel):
     display_name: str | None
     avatar_url: str | None
     bio: str | None
-    location: str | None
-    website: str | None
     created_at: datetime
     is_owner: bool
     favourites: list[PaintingOut]
@@ -361,6 +343,9 @@ class ActivityOut(BaseModel):
     # like, seen, rate, review, list_add, or watchlist (the owner's view only)
     kind: str
     painting: PaintingOut
+    # rate: the rating given; review: the author's current rating
     rating: float | None = None
+    # seen: how the painting was seen, as the member's state says now
+    seen_how: SeenHow | None = None
     list_name: str | None = None
     created_at: datetime
