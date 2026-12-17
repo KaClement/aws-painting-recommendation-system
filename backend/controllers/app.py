@@ -11,10 +11,11 @@ from backend.config.db import SessionLocal, engine, get_session
 from backend.config.members import remove_stand_in_member
 from backend.config.schema import ensure_schema
 from backend.config.settings import IMAGES_DIR, PUBLIC_URL, SESSION_DAYS, session_secret
-from backend.controllers import auth, member
+from backend.controllers import auth, member, profile
 from backend.models.models import Painting
 from backend.repositories.catalogue_repository import CatalogueRepository
 from backend.repositories.painting_repository import PaintingRepository
+from backend.repositories.profile_repository import ProfileRepository
 from backend.repositories.user_repository import UserRepository
 from backend.services.recommendation_service import RecommendationService
 from backend.views.schemas import (
@@ -34,6 +35,7 @@ async def lifespan(_: FastAPI):
     ensure_schema(engine)
     with SessionLocal.begin() as session:
         remove_stand_in_member(session)
+        ProfileRepository(session).backfill_handles()
     yield
 
 
@@ -183,6 +185,7 @@ def health(session: SessionDep):
 app.include_router(api)
 app.include_router(auth.router)
 app.include_router(member.router)
+app.include_router(profile.router)
 
 IMAGES_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/images", StaticFiles(directory=IMAGES_DIR), name="images")

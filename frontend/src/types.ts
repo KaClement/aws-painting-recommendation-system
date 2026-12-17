@@ -45,6 +45,8 @@ export interface Friend {
 export interface Member {
   id: string;
   name: string;
+  /** Where the member's profile lives; null until the server gave them one. */
+  handle: string | null;
   avatarUrl: string | null;
 }
 
@@ -54,6 +56,8 @@ export interface Review {
   friend: Friend;
   /** 0–5 in half steps. */
   rating: number;
+  /** The author's profile handle, when they have one. */
+  authorHandle?: string;
   /** Undefined when the author didn't say. */
   seenInPerson?: boolean;
   text: string;

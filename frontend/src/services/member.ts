@@ -24,6 +24,7 @@ interface ApiState {
 interface ApiReview {
   id: number;
   author: string | null;
+  authorHandle: string | null;
   text: string;
   rating: number | null;
   seenHow: SeenHow | null;
@@ -99,6 +100,7 @@ export async function getReviews(paintingId: string): Promise<ReviewsOfPainting>
   const toReview = (r: ApiReview): Review => ({
     id: String(r.id),
     friend: friendOf(r.author),
+    authorHandle: r.authorHandle ?? undefined,
     rating: r.rating ?? 0,
     seenInPerson: r.seenHow ? r.seenHow === "in-person" : undefined,
     text: r.text,
@@ -138,4 +140,9 @@ export async function addToList(listId: string, paintingId: string): Promise<Pai
 
 export async function removeFromList(listId: string, paintingId: string): Promise<PaintingList> {
   return toList((await apiSend<ApiList>("DELETE", `/me/lists/${id(listId)}/paintings/${id(paintingId)}`))!);
+}
+
+/** One page open: the backend counts it for the member's Viewed shelf. Best effort. */
+export async function recordView(paintingId: string): Promise<void> {
+  await apiSend("POST", `/me/paintings/${id(paintingId)}/views`);
 }

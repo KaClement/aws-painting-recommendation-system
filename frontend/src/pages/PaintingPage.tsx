@@ -14,6 +14,7 @@ import {
   getRatingSummary,
   getReviews,
   postReview as saveReview,
+  recordView,
   removeFromList,
   saveMyReactions,
   type Reactions,
@@ -115,6 +116,15 @@ export default function PaintingPage() {
       cancelled = true;
     };
   }, [id, authStatus, memberId]);
+
+  // One view per open of this page: the ref keeps React's development double-run of
+  // effects from counting twice, and a later visit mounts the page again, so it counts.
+  const viewedId = useRef<string | null>(null);
+  useEffect(() => {
+    if (!memberId || viewedId.current === id) return;
+    viewedId.current = id;
+    recordView(id).catch(() => {});
+  }, [id, memberId]);
 
   useEffect(() => {
     if (state.status === "ready") {

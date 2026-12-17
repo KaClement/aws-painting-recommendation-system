@@ -19,22 +19,31 @@ function set(patch: Partial<AuthState>) {
   listeners.forEach((l) => l());
 }
 
+const toMember = (me: ApiMember): Member => ({
+  id: me.user_id,
+  name: me.display_name ?? "Member",
+  handle: me.handle,
+  avatarUrl: me.avatar_url,
+});
+
 async function load() {
   const [me, providers] = await Promise.all([
     fetch("/api/me").then(async (r) => (r.ok ? ((await r.json()) as ApiMember) : null)),
     fetch("/api/auth/providers").then(async (r) => (r.ok ? ((await r.json()) as OAuthProvider[]) : [])),
   ]);
-  set({
-    status: "ready",
-    member: me && { id: me.user_id, name: me.display_name ?? "Member", avatarUrl: me.avatar_url },
-    providers,
-  });
+  set({ status: "ready", member: me && toMember(me), providers });
 }
 
 interface ApiMember {
   user_id: string;
   display_name: string | null;
   avatar_url: string | null;
+  handle: string | null;
+}
+
+/** Puts a saved profile's name, handle and picture in the header. */
+export function updateMember(me: { userId: string; displayName: string | null; avatarUrl: string | null; handle: string | null }): void {
+  set({ member: toMember({ user_id: me.userId, display_name: me.displayName, avatar_url: me.avatarUrl, handle: me.handle }) });
 }
 
 load().catch(() => set({ status: "ready" }));

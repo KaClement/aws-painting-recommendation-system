@@ -4,7 +4,7 @@ import Avatar from "../../components/Avatar";
 import PaintingImage from "../../components/PaintingImage";
 import PaintingTile from "../../components/PaintingTile";
 import { Stars, StarRow, formatRating } from "../../components/StarRating";
-import { artistPath, museumPath, stylePath, subjectPath } from "../../links";
+import { artistPath, memberPath, museumPath, stylePath, subjectPath } from "../../links";
 import { getPainting } from "../../services/paintings";
 import type { Painting, PaintingList, RatingSummary, Review } from "../../types";
 import styles from "../PaintingPage.module.css";
@@ -74,7 +74,13 @@ function ReviewItem({ review, actions }: { review: Review; actions?: ReactNode }
       <Avatar handle={review.friend.handle} color={review.friend.avatarColor} />
       <div className={styles.reviewBody}>
         <p className={styles.reviewMeta}>
-          <strong>{review.friend.handle}</strong>
+          {review.authorHandle ? (
+            <Link to={memberPath(review.authorHandle)}>
+              <strong>{review.friend.handle}</strong>
+            </Link>
+          ) : (
+            <strong>{review.friend.handle}</strong>
+          )}
           {review.rating > 0 && (
             <>
               {" "}

@@ -17,7 +17,7 @@ interface ApiMuseum {
   country: string | null;
   address: string | null;
 }
-interface ApiPainting {
+export interface ApiPainting {
   paintingId: string;
   name: string | null;
   artistId: string | null;
@@ -38,7 +38,7 @@ function commonsFilePage(link: string | null): string | undefined {
   return m ? `https://commons.wikimedia.org/wiki/File:${m[1]}` : undefined;
 }
 
-function toPainting(p: ApiPainting): Painting {
+export function toPainting(p: ApiPainting): Painting {
   return {
     id: p.paintingId,
     name: p.name ?? "Untitled",

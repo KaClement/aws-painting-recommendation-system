@@ -78,6 +78,7 @@ class OAuthProvider(str, enum.Enum):
 class User(Base):
     """Profile only: login goes through third-party providers (no password)."""
     __tablename__ = "users"
+    __table_args__ = (Index("ix_users_handle", "handle", unique=True),)
     user_id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
     # nullable: some providers (GitHub) can hide the email
     email: Mapped[str | None] = mapped_column(String(), unique=True)
@@ -88,6 +89,18 @@ class User(Base):
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
     last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # public profile. handle is lowercase and unique (NULL only until the startup backfill
+    # gives one to a member who signed up before profiles existed)
+    handle: Mapped[str | None] = mapped_column(String(30))
+    bio: Mapped[str | None] = mapped_column(String())
+    location: Mapped[str | None] = mapped_column(String())
+    website: Mapped[str | None] = mapped_column(String())
+    # an uploaded picture ("/images/members/..."); wins over avatar_url, which the provider
+    # refreshes on every sign-in
+    picture_url: Mapped[str | None] = mapped_column(String())
+    banner_painting_id: Mapped[str | None] = mapped_column(
+        ForeignKey("paintings.painting_id", ondelete="SET NULL")
+    )
 
     oauth_accounts: Mapped[list["OAuthAccount"]] = relationship(
         back_populates="user", cascade="all, delete-orphan", passive_deletes=True
@@ -113,6 +126,23 @@ class OAuthAccount(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     user: Mapped[User] = relationship(back_populates="oauth_accounts")
+
+
+class UserFavourite(Base):
+    """The four paintings a member shows on their profile; position 1 to 4."""
+    __tablename__ = "user_favourites"
+    __table_args__ = (
+        UniqueConstraint("user_id", "painting_id"),
+        CheckConstraint("position BETWEEN 1 AND 4", name="ck_favourite_position"),
+    )
+
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.user_id", ondelete="CASCADE"), primary_key=True
+    )
+    position: Mapped[int] = mapped_column(SmallInteger, primary_key=True)
+    painting_id: Mapped[str] = mapped_column(
+        ForeignKey("paintings.painting_id", ondelete="RESTRICT"), index=True
+    )
 
 
 # ---------------------------------------------------------- interactions
