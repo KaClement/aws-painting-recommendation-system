@@ -6,6 +6,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from backend.models.models import OAuthAccount, OAuthProvider, User
+from backend.repositories.profile_repository import ProfileRepository
 from backend.views.schemas import UserCreate
 
 
@@ -25,6 +26,7 @@ class UserRepository:
             email=data.email if data.email and not self._email_taken(data.email) else None,
             display_name=data.display_name,
             avatar_url=data.avatar_url,
+            handle=ProfileRepository(self.session).free_handle(data.display_name),
             last_login_at=datetime.now(UTC),
         )
         user.oauth_accounts.append(

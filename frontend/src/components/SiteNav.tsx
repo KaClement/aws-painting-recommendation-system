@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { NavLink } from "react-router-dom";
-import { siteSections } from "../links";
+import { Link, NavLink } from "react-router-dom";
+import { memberPath, siteSections } from "../links";
 import { promptSignIn, signIn, signOut, useAuth } from "../services/auth";
 import Avatar from "./Avatar";
 import Icon from "./Icon";
@@ -59,12 +59,14 @@ export default function SiteNav({ className = "" }: { className?: string }) {
 
       {member ? (
         <div className={styles.member}>
-          {member.avatarUrl ? (
-            <img src={member.avatarUrl} alt="" width={30} height={30} className={styles.picture} referrerPolicy="no-referrer" />
-          ) : (
-            <Avatar handle={member.name} color="#6b5b8a" size={30} />
-          )}
-          <span className={styles.handle}>{member.name}</span>
+          <Link to={member.handle ? memberPath(member.handle) : "/profile"} className={styles.profileLink}>
+            {member.avatarUrl ? (
+              <img src={member.avatarUrl} alt="" width={30} height={30} className={styles.picture} referrerPolicy="no-referrer" />
+            ) : (
+              <Avatar handle={member.name} color="#6b5b8a" size={30} />
+            )}
+            <span className={styles.handle}>{member.name}</span>
+          </Link>
           <button type="button" className={styles.signOut} onClick={() => void signOut()}>
             Sign out
           </button>

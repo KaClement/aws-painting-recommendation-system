@@ -23,6 +23,7 @@ if not TEST_URL or "test" not in (make_url(TEST_URL).database or ""):
 os.environ["DATABASE_URL"] = TEST_URL
 
 from backend.config.db import get_session
+from backend.config import settings
 from backend.controllers import app as app_module, auth as auth_module
 from backend.models.models import Artist, Base, Museum, Painting
 
@@ -141,7 +142,7 @@ def anon_client(engine, tmp_path, monkeypatch):
             yield session
             session.commit()
 
-    monkeypatch.setattr(app_module, "IMAGES_DIR", tmp_path)
+    monkeypatch.setattr(settings, "IMAGES_DIR", tmp_path)
     app_module.app.dependency_overrides[get_session] = override
     yield TestClient(app_module.app)
     app_module.app.dependency_overrides.clear()

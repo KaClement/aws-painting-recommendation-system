@@ -1,0 +1,482 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 64px;
+}
+
+.loading {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.nav {
+  padding: 8px var(--gutter);
+}
+
+.note,
+.private {
+  color: var(--muted);
+}
+
+.private {
+  font-size: 14px;
+  margin: 0 0 16px;
+}
+
+.sectionHeading {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: 22px;
+}
+
+/* Header */
+.header {
+  margin-top: 8px;
+}
+
+.banner {
+  height: clamp(120px, 20vw, 240px);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--surface), var(--bg-deep));
+  position: relative;
+}
+
+.banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.75;
+}
+
+/* Fades the painting into the page so the name stays readable. */
+.banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, var(--bg) 100%);
+}
+
+.identity {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px 20px;
+  align-items: end;
+  margin: -44px 16px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.picture {
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--bg);
+}
+
+.who {
+  min-width: 0;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 32px;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.bio {
+  margin: 8px 0 0;
+  max-width: 62ch;
+  color: var(--text-soft);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.stats {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.stats strong {
+  color: var(--text);
+  font-size: 18px;
+}
+
+.edit,
+.primary,
+.secondary {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 2px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.edit,
+.secondary {
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+}
+
+.edit:hover,
+.secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.primary {
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.primary:hover {
+  background: var(--accent-hover);
+}
+
+.primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Favourites */
+.favourites {
+  margin-top: 32px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 760px;
+}
+
+/* Tabs and aside */
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 40px;
+  margin-top: 40px;
+  align-items: start;
+}
+
+.tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tab {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tab[aria-selected="true"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.count {
+  margin-left: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.panel {
+  padding-top: 24px;
+}
+
+.shelf,
+.cover {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 24px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cover {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 560px;
+}
+
+.caption {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.activity,
+.reviews,
+.lists {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.activity li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.activity time {
+  flex: none;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.onlyYou {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--muted);
+  font-size: 12px;
+  font-style: normal;
+}
+
+.reviews li,
+.lists li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.reviews h3,
+.lists h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 18px;
+}
+
+.reviewText {
+  margin: 8px 0 0;
+  max-width: 68ch;
+  font-family: var(--font-serif);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Ratings aside: the histogram itself is RatingsSection's. */
+.aside {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-bar);
+}
+
+.split {
+  display: flex;
+  gap: 2px;
+  height: 6px;
+  margin-top: 8px;
+}
+
+.split span:first-child {
+  background: var(--accent);
+}
+
+.split span:last-child {
+  background: var(--line-strong);
+}
+
+/* Edit form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 560px;
+  margin-top: 24px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-soft);
+  padding: 0;
+}
+
+.field input:not([type="file"]),
+.field textarea,
+.field select {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-deep);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.pictureRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 420px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slot {
+  position: relative;
+}
+
+.slotButton,
+.gridButton {
+  width: 100%;
+  border: 1px dashed var(--line-strong);
+  border-radius: 2px;
+  background: var(--bg-deep);
+  color: var(--muted);
+}
+
+.slotButton {
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  overflow: hidden;
+  font-size: 28px;
+}
+
+.noneChoice {
+  font-size: 14px;
+}
+
+.slotButton[aria-pressed="true"] {
+  border: 2px solid var(--accent);
+}
+
+.slotImage {
+  width: 100%;
+  height: 100%;
+}
+
+.slotClear {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg-deep);
+  color: var(--text);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 12px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gridButton {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 0 6px;
+  border-style: solid;
+  font-size: 12px;
+  text-align: left;
+}
+
+.gridButton:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.gridButton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.gridButton .slotImage {
+  aspect-ratio: 4 / 5;
+}
+
+.error {
+  margin: 0;
+  color: #ff9d8f;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+@media (max-width: 900px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .identity {
+    grid-template-columns: auto 1fr;
+  }
+
+  .edit {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}

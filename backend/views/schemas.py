@@ -3,6 +3,7 @@
 so here, we receive json,and send json. we need to make sure these object serialize and deserialize with the correct types.
 
 also it performs data validation with pydantic. """
+import re
 import uuid
 from datetime import date, datetime
 from typing import Annotated, Literal
@@ -110,8 +111,52 @@ class UserCreate(UserBase):
     email: EmailStr | None = None
 
 
-class UserUpdate(UserBase):
-    """Input (client -> server) for PATCH /me. email is not editable: it comes from the provider."""
+HANDLE_PATTERN = re.compile(r"[a-z0-9_-]{3,30}")
+BIO_MAX = 300
+
+
+class UserUpdate(BaseModel):
+    """Input (client -> server) for PATCH /me: only the fields sent change, null or "" clears
+    the bio. email is not editable (it comes from the provider) and the picture
+    has its own route."""
+    model_config = ConfigDict(extra="forbid")
+    display_name: str | None = Field(default=None, max_length=100)
+    handle: str | None = None
+    bio: str | None = Field(default=None, max_length=BIO_MAX)
+    banner_painting_id: str | None = None
+
+    @field_validator("display_name")
+    @classmethod
+    def name_not_blank(cls, v: str | None) -> str | None:
+        if v is None or not v.strip():
+            raise ValueError("display_name must not be blank")
+        return v.strip()
+
+    @field_validator("handle")
+    @classmethod
+    def handle_shape(cls, v: str | None) -> str:
+        v = (v or "").strip().lower()
+        if not HANDLE_PATTERN.fullmatch(v):
+            raise ValueError("handle must be 3 to 30 lowercase letters, digits, - or _")
+        return v
+
+    @field_validator("bio")
+    @classmethod
+    def blank_is_none(cls, v: str | None) -> str | None:
+        return (v or "").strip() or None
+
+
+class FavouritesUpdate(BaseModel):
+    """Input of PUT /me/favourites: the whole list, in order, at most four."""
+    model_config = ConfigDict(extra="forbid")
+    painting_ids: list[str] = Field(max_length=4)
+
+    @field_validator("painting_ids")
+    @classmethod
+    def distinct(cls, v: list[str]) -> list[str]:
+        if len(set(v)) != len(v):
+            raise ValueError("a painting can be a favourite once")
+        return v
 
 
 class OAuthAccountOut(BaseModel):
@@ -122,11 +167,17 @@ class OAuthAccountOut(BaseModel):
     created_at: datetime
 
 
-class UserOut(UserBase):
-    """Output (server -> client) for GET /me. Built from ORM objects."""
+class UserOut(BaseModel):
+    """Output (server -> client) for GET /me and PATCH /me. avatar_url is the uploaded
+    picture when there is one, else the provider's."""
     model_config = ConfigDict(from_attributes=True)
     user_id: uuid.UUID
     email: EmailStr | None = None
+    display_name: str | None = None
+    avatar_url: str | None = None
+    handle: str | None = None
+    bio: str | None = None
+    uploaded_picture: bool = False
     created_at: datetime
     last_login_at: datetime | None = None
     oauth_accounts: list[OAuthAccountOut] = []
@@ -195,6 +246,8 @@ class ReviewOut(BaseModel):
     rating: float | None = None
     seen_how: SeenHow | None = None
     mine: bool
+    # None while the author has no handle yet
+    author_handle: str | None = None
     created_at: datetime
 
 
@@ -223,3 +276,74 @@ class ListOut(BaseModel):
     owner: str | None
     painting_ids: list[str]
 
+
+
+# ------------------------------------------------------------- profiles
+
+
+class ProfileCounts(BaseModel):
+    seen: int
+    liked: int
+    rated: int
+    reviews: int
+    lists: int
+    # only in the owner's own view
+    watchlist: int | None = None
+    viewed: int | None = None
+
+
+class ProfileOut(BaseModel):
+    handle: str
+    display_name: str | None
+    avatar_url: str | None
+    bio: str | None
+    created_at: datetime
+    is_owner: bool
+    favourites: list[PaintingOut]
+    banner_painting_id: str | None
+    counts: ProfileCounts
+    # histogram[i] = ratings of (i + 1) / 2 stars
+    histogram: list[int]
+    in_person: int
+    online: int
+
+
+class ShelfItem(BaseModel):
+    painting: PaintingOut
+    rating: float | None = None
+    seen_how: SeenHow | None = None
+    seen_on: date | None = None
+    liked: bool = False
+    # Viewed shelf only
+    view_count: int | None = None
+    last_seen_at: datetime | None = None
+
+
+class ProfileReviewOut(BaseModel):
+    id: int
+    painting: PaintingOut
+    text: str
+    rating: float | None
+    seen_how: SeenHow | None
+    created_at: datetime
+
+
+class ProfileListOut(BaseModel):
+    id: int
+    name: str
+    painting_count: int
+    # the first four, as a cover
+    paintings: list[PaintingOut]
+
+
+class ActivityOut(BaseModel):
+    id: int
+    # like, seen, rate, review, list_add, or watchlist (the owner's view only)
+    kind: str
+    painting: PaintingOut
+    # rate: the rating given; review: the author's current rating
+    rating: float | None = None
+    # seen: how the painting was seen, as the member's state says now
+    seen_how: SeenHow | None = None
+    list_name: str | None = None
+    created_at: datetime

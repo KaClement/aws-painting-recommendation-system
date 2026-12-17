@@ -10,11 +10,11 @@ from fastapi.responses import RedirectResponse
 from sqlalchemy.orm import Session
 
 from backend.config.db import get_session
-from backend.config.members import SESSION_USER_KEY, CurrentMember
+from backend.config.members import SESSION_USER_KEY
 from backend.config.settings import PUBLIC_URL, provider_credentials
 from backend.models.models import OAuthProvider
 from backend.repositories.user_repository import UserRepository
-from backend.views.schemas import UserCreate, UserOut
+from backend.views.schemas import UserCreate
 
 router = APIRouter(prefix="/api")
 
@@ -128,8 +128,3 @@ async def callback(
 def logout(request: Request):
     request.session.clear()
     return Response(status_code=204)
-
-
-@router.get("/me", response_model=UserOut)
-def me(member: CurrentMember):
-    return member

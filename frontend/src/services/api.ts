@@ -20,6 +20,23 @@ export function camelize<T>(value: T): Camel<T> {
   return value as Camel<T>;
 }
 
+/** A failed call; `status` tells a taken handle (409) from a refused value (422). */
+export class ApiError extends Error {
+  constructor(
+    readonly status: number,
+    message: string,
+    /** The API's own explanation, when it gave a plain one ("That handle is taken"). */
+    readonly detail?: string,
+  ) {
+    super(message);
+  }
+}
+
+async function failure(res: Response, what: string): Promise<ApiError> {
+  const body = (await res.json().catch(() => null)) as { detail?: unknown } | null;
+  return new ApiError(res.status, `${what} failed: ${res.status}`, typeof body?.detail === "string" ? body.detail : undefined);
+}
+
 /** GET /api/<path>. Resolves to undefined on 404, throws on any other failure. */
 export async function apiGet<T>(path: string, params: Record<string, string | number | undefined> = {}) {
   const query = new URLSearchParams();
@@ -27,7 +44,7 @@ export async function apiGet<T>(path: string, params: Record<string, string | nu
   const qs = query.size ? `?${query}` : "";
   const res = await fetch(`/api${path}${qs}`);
   if (res.status === 404) return undefined;
-  if (!res.ok) throw new Error(`GET /api${path} failed: ${res.status}`);
+  if (!res.ok) throw await failure(res, `GET /api${path}`);
   return camelize((await res.json()) as T);
 }
 
@@ -43,13 +60,22 @@ function snakeize(value: unknown): unknown {
 
 /** POST/PUT/DELETE /api/<path> with a camelCase body sent as snake_case. Resolves to
  *  undefined when the answer has no body (204); throws on any failure, 409 included. */
-export async function apiSend<T = undefined>(method: "POST" | "PUT" | "DELETE", path: string, body?: object) {
+export async function apiSend<T = undefined>(method: "POST" | "PUT" | "PATCH" | "DELETE", path: string, body?: object) {
   const res = await fetch(`/api${path}`, {
     method,
     headers: body ? { "Content-Type": "application/json" } : undefined,
     body: body ? JSON.stringify(snakeize(body)) : undefined,
   });
-  if (!res.ok) throw new Error(`${method} /api${path} failed: ${res.status}`);
+  if (!res.ok) throw await failure(res, `${method} /api${path}`);
   if (res.status === 204) return undefined;
+  return camelize((await res.json()) as T);
+}
+
+/** POST /api/<path> with one file as multipart form data. */
+export async function apiUpload<T>(path: string, file: File) {
+  const form = new FormData();
+  form.set("file", file);
+  const res = await fetch(`/api${path}`, { method: "POST", body: form });
+  if (!res.ok) throw await failure(res, `POST /api${path}`);
   return camelize((await res.json()) as T);
 }

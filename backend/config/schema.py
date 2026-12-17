@@ -11,6 +11,10 @@ _NEW_COLUMNS = [
     ("user_painting_state", "seen_how", "VARCHAR"),
     ("user_painting_state", "seen_on", "DATE"),
     ("user_painting_state", "watchlist", "BOOLEAN NOT NULL DEFAULT false"),
+    ("users", "handle", "VARCHAR(30)"),
+    ("users", "bio", "VARCHAR"),
+    ("users", "picture_url", "VARCHAR"),
+    ("users", "banner_painting_id", "VARCHAR REFERENCES paintings (painting_id) ON DELETE SET NULL"),
     ("user_painting_interactions", "rating", "NUMERIC(2,1)"),
     ("user_painting_interactions", "list_id", "INTEGER"),
 ]
@@ -21,6 +25,8 @@ def ensure_schema(engine: Engine) -> None:
     with engine.begin() as conn:
         for table, column, ddl in _NEW_COLUMNS:
             conn.execute(text(f"ALTER TABLE {table} ADD COLUMN IF NOT EXISTS {column} {ddl}"))
+        # create_all() builds this index only with a new users table.
+        conn.execute(text("CREATE UNIQUE INDEX IF NOT EXISTS ix_users_handle ON users (handle)"))
     # A value added in a transaction can't be used until it commits, so this gets its own.
     with engine.begin() as conn:
         for event in InteractionType:

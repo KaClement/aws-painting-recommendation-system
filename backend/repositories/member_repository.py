@@ -3,9 +3,9 @@ an event to user_painting_interactions, which is what the recommender reads.
 
 No commit here: the get_session dependency commits at the end of the request, so a
 change and its events are saved together or not at all."""
-from datetime import date
+from datetime import UTC, date, datetime
 
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session, selectinload
 
 from backend.models.models import (
@@ -14,6 +14,7 @@ from backend.models.models import (
     PaintingList,
     Review,
     User,
+    UserFavourite,
     UserPaintingInteraction,
     UserPaintingState,
 )
@@ -29,6 +30,14 @@ class Forbidden(Exception):
 
 class Conflict(Exception):
     pass
+
+
+def rating_histogram(rows) -> list[int]:
+    """(rating, count) rows -> counts of 0.5, 1 ... 5 stars."""
+    histogram = [0] * 10
+    for rating, n in rows:
+        histogram[round(rating * 2) - 1] = n
+    return histogram
 
 
 class MemberRepository:
@@ -84,6 +93,7 @@ class MemberRepository:
             elif not patch["seen"] and row.seen:
                 row.seen, row.seen_how, row.seen_on = False, None, None
                 event(InteractionType.UNSEEN)
+                self._drop_favourite(user, painting_id)
 
         if (patch.get("seen_how") is not None or patch.get("seen_on") is not None) and not row.seen:
             raise Conflict("seen_how and seen_on need the painting to be marked seen")
@@ -101,6 +111,29 @@ class MemberRepository:
 
         self.session.flush()
         return row
+
+    def record_view(self, user: User, painting_id: str) -> None:
+        """One call is one page open: a VIEW event, view_count + 1 and last_seen_at."""
+        row = self.get_state(user, painting_id)
+        if row is None:
+            row = UserPaintingState(
+                user_id=user.user_id, painting_id=painting_id,
+                reaction=0, seen=False, watchlist=False, view_count=0, total_dwell_ms=0,
+            )
+            self.session.add(row)
+        row.view_count += 1
+        row.last_seen_at = datetime.now(UTC)
+        self._event(user, painting_id, InteractionType.VIEW)
+        self.session.flush()
+
+    def _drop_favourite(self, user: User, painting_id: str) -> None:
+        """Favourites are paintings the member has seen: a painting no longer seen leaves them,
+        and stops being the banner."""
+        self.session.execute(
+            delete(UserFavourite).where(UserFavourite.user_id == user.user_id, UserFavourite.painting_id == painting_id)
+        )
+        if user.banner_painting_id == painting_id:
+            user.banner_painting_id = None
 
     # ---------------------------------------------------------- reviews
 
@@ -132,7 +165,7 @@ class MemberRepository:
 
     def list_reviews(self, user: User | None, painting_id: str) -> list[dict]:
         stmt = (
-            select(Review, User.display_name, UserPaintingState.rating, UserPaintingState.seen_how)
+            select(Review, User.display_name, User.handle, UserPaintingState.rating, UserPaintingState.seen_how)
             .join(User, User.user_id == Review.user_id)
             .outerjoin(
                 UserPaintingState,
@@ -144,24 +177,22 @@ class MemberRepository:
         )
         return [
             {
-                "id": r.id, "painting_id": r.painting_id, "author": author, "text": r.text,
+                "id": r.id, "painting_id": r.painting_id, "author": author, "author_handle": handle, "text": r.text,
                 "rating": rating, "seen_how": seen_how, "mine": user is not None and r.user_id == user.user_id,
                 "created_at": r.created_at,
             }
-            for r, author, rating, seen_how in self.session.execute(stmt)
+            for r, author, handle, rating, seen_how in self.session.execute(stmt)
         ]
 
     # ---------------------------------------------------------- ratings
 
     def ratings(self, painting_id: str) -> dict:
-        histogram = [0] * 10
         stmt = (
             select(UserPaintingState.rating, func.count())
             .where(UserPaintingState.painting_id == painting_id, UserPaintingState.rating.is_not(None))
             .group_by(UserPaintingState.rating)
         )
-        for rating, n in self.session.execute(stmt):
-            histogram[round(rating * 2) - 1] = n
+        histogram = rating_histogram(self.session.execute(stmt))
         seen = self.session.scalar(
             select(func.count()).where(UserPaintingState.painting_id == painting_id, UserPaintingState.seen)
         )

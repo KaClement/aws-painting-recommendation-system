@@ -4,7 +4,7 @@ import Avatar from "../../components/Avatar";
 import PaintingImage from "../../components/PaintingImage";
 import PaintingTile from "../../components/PaintingTile";
 import { Stars, StarRow, formatRating } from "../../components/StarRating";
-import { artistPath, museumPath, stylePath, subjectPath } from "../../links";
+import { artistPath, memberPath, museumPath, stylePath, subjectPath } from "../../links";
 import { getPainting } from "../../services/paintings";
 import type { Painting, PaintingList, RatingSummary, Review } from "../../types";
 import styles from "../PaintingPage.module.css";
@@ -22,7 +22,8 @@ function Section({ id, title, children, className = "" }: { id: string; title: R
 
 /* ---------- Ratings ---------- */
 
-export function RatingsSection({ summary, className }: { summary: RatingSummary; className?: string }) {
+/** `footer` replaces the painting's "Seen by / In lists" line, e.g. on a member's profile. */
+export function RatingsSection({ summary, className, footer }: { summary: RatingSummary; className?: string; footer?: ReactNode }) {
   const { histogram, seenCount, listCount } = summary;
   const count = histogram.reduce((a, b) => a + b, 0);
   const average = count ? histogram.reduce((sum, n, i) => sum + n * (i + 1) * 0.5, 0) / count : 0;
@@ -58,10 +59,12 @@ export function RatingsSection({ summary, className }: { summary: RatingSummary;
           </span>
         </div>
       </div>
-      <p className={styles.counts}>
-        Seen by <strong>{seenCount.toLocaleString()}</strong> · In <strong>{listCount}</strong>{" "}
-        {listCount === 1 ? "list" : "lists"}
-      </p>
+      {footer ?? (
+        <p className={styles.counts}>
+          Seen by <strong>{seenCount.toLocaleString()}</strong> · In <strong>{listCount}</strong>{" "}
+          {listCount === 1 ? "list" : "lists"}
+        </p>
+      )}
     </Section>
   );
 }
@@ -74,7 +77,13 @@ function ReviewItem({ review, actions }: { review: Review; actions?: ReactNode }
       <Avatar handle={review.friend.handle} color={review.friend.avatarColor} />
       <div className={styles.reviewBody}>
         <p className={styles.reviewMeta}>
-          <strong>{review.friend.handle}</strong>
+          {review.authorHandle ? (
+            <Link to={memberPath(review.authorHandle)}>
+              <strong>{review.friend.handle}</strong>
+            </Link>
+          ) : (
+            <strong>{review.friend.handle}</strong>
+          )}
           {review.rating > 0 && (
             <>
               {" "}
