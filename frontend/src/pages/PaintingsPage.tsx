@@ -60,16 +60,19 @@ export default function PaintingsPage() {
             </button>
           </form>
 
-          {state.status === "loading" && <p className={styles.note} aria-busy="true">Loading…</p>}
-          {state.status === "error" && <p className={styles.note}>The catalogue couldn’t be reached. Try again in a moment.</p>}
-          {state.status === "ready" && state.paintings.length === 0 && <p className={styles.note}>No paintings match.</p>}
-          {state.status === "ready" && state.paintings.length > 0 && (
-            <div className={styles.grid}>
-              {state.paintings.map((p) => (
-                <PaintingTile key={p.id} painting={p} />
-              ))}
-            </div>
-          )}
+          {/* The ad slots start level with the first painting, and stay there while it loads. */}
+          <div data-ad-anchor>
+            {state.status === "loading" && <p className={styles.note} aria-busy="true">Loading…</p>}
+            {state.status === "error" && <p className={styles.note}>The catalogue couldn’t be reached. Try again in a moment.</p>}
+            {state.status === "ready" && state.paintings.length === 0 && <p className={styles.note}>No paintings match.</p>}
+            {state.status === "ready" && state.paintings.length > 0 && (
+              <div className={styles.grid}>
+                {state.paintings.map((p) => (
+                  <PaintingTile key={p.id} painting={p} />
+                ))}
+              </div>
+            )}
+          </div>
 
           <p className={styles.credits}>
             Details from{" "}
