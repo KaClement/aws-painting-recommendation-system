@@ -64,9 +64,13 @@ export default function ActionBar({
         <div className={styles.titleBlock}>
           <h1 className={styles.title}>{painting.name}</h1>
           <p className={styles.byline}>
-            <Link to={artistPath(artist.id)} className={`${styles.link} ${styles.artistName}`}>
-              {artist.fullName}
-            </Link>
+            {artist.id ? (
+              <Link to={artistPath(artist.id)} className={`${styles.link} ${styles.artistName}`}>
+                {artist.fullName}
+              </Link>
+            ) : (
+              <span className={styles.artistName}>{artist.fullName}</span>
+            )}
             {painting.style && (
               <>
                 {" · "}

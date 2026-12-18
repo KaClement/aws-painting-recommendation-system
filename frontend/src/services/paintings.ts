@@ -102,6 +102,9 @@ export async function getSimilarPaintings(paintingId: string, limit = 6): Promis
 }
 
 export async function getMoreByArtist(paintingId: string, artistId: string, limit = 6): Promise<Painting[]> {
+  // A painting with no known artist has an empty id, which apiGet drops: the
+  // request would then list the whole catalogue as this artist's work.
+  if (!artistId) return [];
   const rows = await listPaintings({ artistId, limit: limit + 1 });
   return rows.filter((p) => p.id !== paintingId).slice(0, limit);
 }
