@@ -245,9 +245,13 @@ export function DetailsSection({ painting, className }: { painting: Painting; cl
       <dl className={styles.detailList}>
         <dt>Artist</dt>
         <dd>
-          <Link to={artistPath(artist.id)} className={styles.link}>
-            {artist.fullName}
-          </Link>
+          {artist.id ? (
+            <Link to={artistPath(artist.id)} className={styles.link}>
+              {artist.fullName}
+            </Link>
+          ) : (
+            artist.fullName
+          )}
           {artistFacts(artist)}
         </dd>
         {painting.year && (
