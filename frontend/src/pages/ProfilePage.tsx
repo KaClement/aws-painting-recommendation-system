@@ -129,7 +129,7 @@ function Header({ profile: p, onEdit }: { profile: Profile; onEdit: () => void }
   ];
   return (
     <header className={styles.header}>
-      <div className={styles.banner} data-empty={!banner?.imageUrl || undefined}>
+      <div className={styles.banner} data-empty={!banner?.imageUrl || undefined} data-ad-anchor>
         {banner?.imageUrl && <img src={banner.imageUrl} alt="" />}
       </div>
       <div className={styles.identity}>

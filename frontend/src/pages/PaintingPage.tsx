@@ -270,7 +270,7 @@ export default function PaintingPage() {
     <div ref={pageRef} className={styles.page}>
       <section className={styles.stage} aria-label="Painting">
         <SiteNav className={styles.stageBar} />
-        <div ref={imageRef} className={styles.imageWrap}>
+        <div ref={imageRef} className={styles.imageWrap} data-ad-anchor>
           <PaintingImage painting={painting} fit="contain" className={styles.image} />
           {/* Bottom-right of the painting; shown on hover or keyboard focus. */}
           <div className={styles.imageTools}>
