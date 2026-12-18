@@ -3,7 +3,7 @@ import type { CatalogueStats, Painting } from "../types";
 import { apiGet } from "./api";
 
 // Shapes of the API's responses after camelize(); see backend/views/schemas.py.
-interface ApiArtist {
+export interface ApiArtist {
   artistId: string;
   fullName: string | null;
   nationality: string | null;

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import Icon from "../components/Icon";
 import PaintingImage from "../components/PaintingImage";
 import SiteNav from "../components/SiteNav";
@@ -19,6 +19,7 @@ import {
   saveMyReactions,
   type Reactions,
 } from "../services/member";
+import { artistPath } from "../links";
 import { getMoreByArtist, getPainting, getSimilarPaintings } from "../services/paintings";
 import { promptSignIn, useAuth } from "../services/auth";
 import type { Painting, PaintingList, RatingSummary, Review } from "../types";
@@ -308,7 +309,22 @@ export default function PaintingPage() {
         <WhereSection painting={painting} className={styles.areaWhere} />
         <DetailsSection painting={painting} className={styles.areaDetails} />
         <PaintingRow id="similar-heading" title="Similar paintings" paintings={similar} />
-        <PaintingRow id="artist-heading" title={`More by ${painting.artist.fullName}`} paintings={byArtist} />
+        <PaintingRow
+          id="artist-heading"
+          title={
+            <>
+              More by{" "}
+              {painting.artist.id ? (
+                <Link to={artistPath(painting.artist.id)} className={styles.link}>
+                  {painting.artist.fullName}
+                </Link>
+              ) : (
+                painting.artist.fullName
+              )}
+            </>
+          }
+          paintings={byArtist}
+        />
         <ListsSection lists={lists} />
         <CreditsSection painting={painting} />
       </main>
