@@ -1,5 +1,5 @@
-// Paths for the catalogue's browse pages. Only /paintings exists so far; the
-// others currently land on the 404 page.
+// Paths for the catalogue's pages. /paintings and an artist's page exist so far;
+// the others currently land on the 404 page.
 const slug = (s: string) =>
   s
     .toLowerCase()

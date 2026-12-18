@@ -9,6 +9,12 @@ export interface Artist {
   death?: number;
 }
 
+/** What an artist's page shows about them. */
+export interface ArtistDetails extends Artist {
+  /** Wikidata's movements for the artist, e.g. ["Romanticism", "Rococo"]. */
+  movements: string[];
+}
+
 export interface Museum {
   id: string;
   name: string;

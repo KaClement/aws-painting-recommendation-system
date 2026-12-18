@@ -3,11 +3,17 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
+}
+
+.painting {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   color: var(--text);
   text-decoration: none;
 }
 
-.tile:hover {
+.painting:hover {
   color: var(--text);
 }
 
@@ -21,8 +27,8 @@
   transition: outline-color 140ms ease;
 }
 
-.tile:hover .image,
-.tile:focus-visible .image {
+.painting:hover .image,
+.painting:focus-visible .image {
   outline-color: var(--accent);
 }
 
@@ -33,7 +39,18 @@
   line-height: 1.2;
 }
 
-.artist {
+.caption {
+  align-self: flex-start;
   font-size: 13px;
   color: var(--muted);
+}
+
+.artist {
+  text-decoration: none;
+}
+
+.artist:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
