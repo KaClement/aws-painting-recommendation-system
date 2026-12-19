@@ -232,3 +232,8 @@
     gap: 24px 16px;
   }
 }
+
+/* The museum page's map, above its facts */
+.sideMap {
+  height: 240px;
+}

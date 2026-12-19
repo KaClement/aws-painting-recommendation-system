@@ -30,8 +30,8 @@ from backend.models.models import Artist, Base, Museum, Painting
 # Rows as the loader wrote them from Wikidata (Goya, Q5432).
 def _rows():
     """Fresh ORM objects per test: an instance can't be inserted into two sessions."""
-    prado = Museum(museum_id="Q160112", name="Museo del Prado", address="Paseo del Prado, 28014 Madrid", city="Madrid", country="Spain")
-    galdiano = Museum(museum_id="Q386570", name="Lázaro Galdiano Museum", address="Calle Serrano 122, 28006 Madrid", city="Madrid", country="Spain")
+    prado = Museum(museum_id="Q160112", name="Museo del Prado", address="Paseo del Prado, 28014 Madrid", city="Madrid", country="Spain", lat=40.413888888, lon=-3.692222222)
+    galdiano = Museum(museum_id="Q386570", name="Lázaro Galdiano Museum", address="Calle Serrano 122, 28006 Madrid", city="Madrid", country="Spain", lat=40.436911, lon=-3.685848)
     goya = Artist(
         artist_id="Q5432", full_name="Francisco Goya", first_name="Francisco José", last_name="Goya",
         nationality="Spain", style="Romanticism, Rococo", birth=1746, death=1828,

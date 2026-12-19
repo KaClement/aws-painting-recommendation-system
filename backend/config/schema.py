@@ -11,6 +11,8 @@ _NEW_COLUMNS = [
     ("user_painting_state", "seen_how", "VARCHAR"),
     ("user_painting_state", "seen_on", "DATE"),
     ("user_painting_state", "watchlist", "BOOLEAN NOT NULL DEFAULT false"),
+    ("museums", "lat", "DOUBLE PRECISION"),
+    ("museums", "lon", "DOUBLE PRECISION"),
     ("users", "handle", "VARCHAR(30)"),
     ("users", "bio", "VARCHAR"),
     ("users", "picture_url", "VARCHAR"),

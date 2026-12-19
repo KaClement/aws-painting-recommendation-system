@@ -26,6 +26,9 @@ export interface Museum {
 /** What a museum's page and the museums index show. */
 export interface MuseumDetails extends Museum {
   paintingCount: number;
+  /** Undefined when Wikidata has no coordinates for the museum or its parent. */
+  lat?: number;
+  lon?: number;
 }
 
 export interface Painting {

@@ -64,10 +64,34 @@ class MuseumOut(BaseModel):
     address: str | None = None
     city: str | None = None
     country: str | None = None
+    lat: float | None = None
+    lon: float | None = None
 
 
 class MuseumWithCount(MuseumOut):
     painting_count: int = 0
+
+
+class MapPainting(BaseModel):
+    """One painting in a museum's pin popup."""
+    painting_id: str
+    name: str | None = None
+    artist_id: str | None = None
+    artist_name: str | None = None
+    year: int | None = None
+    image_url: str | None = None
+
+
+class MapMuseum(BaseModel):
+    """Output of GET /api/museums/map: a museum with coordinates and everything its pin shows."""
+    museum_id: str
+    name: str | None = None
+    city: str | None = None
+    country: str | None = None
+    lat: float
+    lon: float
+    painting_count: int
+    paintings: list[MapPainting]
 
 
 class PaintingOut(PaintingBase):

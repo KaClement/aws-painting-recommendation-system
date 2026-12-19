@@ -38,3 +38,30 @@
   color: var(--muted);
   white-space: nowrap;
 }
+
+.map {
+  height: 400px;
+  margin-bottom: 24px;
+}
+
+.row {
+  padding-inline: 12px;
+  margin-inline: -12px;
+  border-left: 3px solid transparent;
+  transition: background 0.12s;
+}
+
+.row:hover,
+.selected {
+  background: var(--surface);
+}
+
+.selected {
+  border-left-color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .map {
+    height: 300px;
+  }
+}

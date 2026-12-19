@@ -1,5 +1,7 @@
 """Intent: the catalogue API of the task's brief: filters on /api/paintings,
 joins on artists and museums, the /similar route, stats and health."""
+from sqlalchemy import text
+
 from backend.controllers import app as app_module
 
 
@@ -77,3 +79,32 @@ def test_artists_and_museums_carry_their_painting_counts(client):
 def test_stats_and_health(client):
     assert client.get("/api/stats").json() == {"paintings": 4, "artists": 2, "museums": 2}
     assert client.get("/api/health").json() == {"status": "ok"}
+
+
+def test_museum_map_lists_museums_with_coordinates_and_their_paintings(client):
+    """The map brief: GET /api/museums/map returns each museum with coordinates, its count and paintings."""
+    r = client.get("/api/museums/map")
+    assert r.status_code == 200
+    prado = next(m for m in r.json() if m["museum_id"] == "Q160112")
+    assert (prado["name"], prado["city"], prado["lat"], prado["lon"], prado["painting_count"]) == (
+        "Museo del Prado", "Madrid", 40.413888888, -3.692222222, 3
+    )
+    # by year: Las Meninas (1656), La maja desnuda (1795), The Third of May (1814)
+    assert [(p["painting_id"], p["artist_id"], p["artist_name"], p["year"]) for p in prado["paintings"]] == [
+        ("Q1173", "Q297", "Diego Velázquez", 1656),
+        ("Q152867", "Q5432", "Francisco Goya", 1795),
+        ("Q1091086", "Q5432", "Francisco Goya", 1814),
+    ]
+
+
+def test_museum_map_leaves_out_museums_without_coordinates(client, engine):
+    with engine.begin() as c:
+        c.execute(text("UPDATE museums SET lat = NULL, lon = NULL WHERE museum_id = 'Q386570'"))
+    assert [m["museum_id"] for m in client.get("/api/museums/map").json()] == ["Q160112"]
+
+
+def test_museum_and_museum_list_carry_lat_and_lon(client):
+    assert client.get("/api/museums/Q386570").json()["lat"] == 40.436911
+    assert {m["museum_id"]: m["lon"] for m in client.get("/api/museums").json()} == {
+        "Q160112": -3.692222222, "Q386570": -3.685848
+    }

@@ -1023,7 +1023,9 @@
     "museumLabel",
     "addr",
     "city",
-    "country"
+    "country",
+    "coord",
+    "parentCoord"
    ]
   },
   "results": {
@@ -1052,6 +1054,16 @@
       "xml:lang": "en",
       "type": "literal",
       "value": "Spain"
+     },
+     "coord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(-3.692222222 40.413888888)"
+     },
+     "parentCoord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(-3.6925 40.413889)"
      }
     },
     {
@@ -1078,6 +1090,16 @@
       "xml:lang": "en",
       "type": "literal",
       "value": "Spain"
+     },
+     "coord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(-3.685848 40.436911)"
+     },
+     "parentCoord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(-3.685848055 40.436911111)"
      }
     },
     {
@@ -1099,6 +1121,16 @@
       "xml:lang": "en",
       "type": "literal",
       "value": "Spain"
+     },
+     "coord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(-3.7007 40.4178)"
+     },
+     "parentCoord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(-3.7102 40.4152)"
      }
     }
    ]

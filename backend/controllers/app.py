@@ -22,6 +22,8 @@ from backend.views.schemas import (
     ArtistOut,
     ArtistWithCount,
     HealthOut,
+    MapMuseum,
+    MapPainting,
     MuseumOut,
     MuseumWithCount,
     PaintingOut,
@@ -142,6 +144,29 @@ def list_museums(repo: CatalogueRepo, limit: Limit = 50, offset: Offset = 0):
     return [
         MuseumWithCount(**MuseumOut.model_validate(m).model_dump(), painting_count=n)
         for m, n in repo.list_museums(limit, offset)
+    ]
+
+
+@api.get("/museums/map", response_model=list[MapMuseum])
+def museums_map(repo: CatalogueRepo):
+    """Declared before /museums/{museum_id}, which would otherwise take "map" as an id."""
+    return [
+        MapMuseum(
+            **MuseumOut.model_validate(m).model_dump(),
+            painting_count=len(paintings),
+            paintings=[
+                MapPainting(
+                    painting_id=p.painting_id,
+                    name=p.name,
+                    artist_id=p.artist_id,
+                    artist_name=p.artist.full_name if p.artist else None,
+                    year=p.year,
+                    image_url=painting_out(p).image_url,
+                )
+                for p in paintings
+            ],
+        )
+        for m, paintings in repo.map_museums()
     ]
 
 

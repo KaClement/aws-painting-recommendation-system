@@ -9,6 +9,7 @@ from sqlalchemy import (
     Date,
     DateTime,
     Enum,
+    Float,
     ForeignKey,
     Index,
     Integer,
@@ -65,6 +66,9 @@ class Museum(Base):
     address: Mapped[str | None] = mapped_column(String())
     city: Mapped[str | None] = mapped_column(String())
     country: Mapped[str | None] = mapped_column(String())
+    # WGS84 degrees; null when Wikidata has no coordinates for the museum or its parent.
+    lat: Mapped[float | None] = mapped_column(Float())
+    lon: Mapped[float | None] = mapped_column(Float())
 
 
 # ---------------------------------------------------------------- users

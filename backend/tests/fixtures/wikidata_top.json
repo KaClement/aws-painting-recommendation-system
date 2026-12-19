@@ -1438,7 +1438,9 @@
     "museumLabel",
     "addr",
     "city",
-    "country"
+    "country",
+    "coord",
+    "parentCoord"
    ]
   },
   "results": {
@@ -1467,6 +1469,16 @@
       "xml:lang": "en",
       "type": "literal",
       "value": "Spain"
+     },
+     "coord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(-3.692222222 40.413888888)"
+     },
+     "parentCoord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(-3.6925 40.413889)"
      }
     },
     {
@@ -1493,6 +1505,11 @@
       "xml:lang": "en",
       "type": "literal",
       "value": "Spain"
+     },
+     "coord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(-3.6939961 40.40857143)"
      }
     },
     {
@@ -1514,6 +1531,11 @@
       "xml:lang": "en",
       "type": "literal",
       "value": "United States"
+     },
+     "coord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(-73.963333333 40.779444444)"
      }
     },
     {
@@ -1535,6 +1557,16 @@
       "xml:lang": "en",
       "type": "literal",
       "value": "United States"
+     },
+     "coord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(-73.9775 40.761666666)"
+     },
+     "parentCoord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(-73.984166666 40.754722222)"
      }
     },
     {
@@ -1561,6 +1593,16 @@
       "xml:lang": "en",
       "type": "literal",
       "value": "Netherlands"
+     },
+     "coord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(4.885277777 52.36)"
+     },
+     "parentCoord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(4.885333333 52.359972222)"
      }
     },
     {
@@ -1587,6 +1629,16 @@
       "xml:lang": "en",
       "type": "literal",
       "value": "Netherlands"
+     },
+     "coord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(4.314305555 52.080388888)"
+     },
+     "parentCoord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(4.314166666 52.080277777)"
      }
     },
     {
@@ -1613,6 +1665,16 @@
       "xml:lang": "en",
       "type": "literal",
       "value": "Netherlands"
+     },
+     "coord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(4.881111111 52.358333333)"
+     },
+     "parentCoord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(4.88107 52.35837)"
      }
     },
     {
@@ -1639,6 +1701,16 @@
       "xml:lang": "en",
       "type": "literal",
       "value": "Netherlands"
+     },
+     "coord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(4.890833 52.370278)"
+     },
+     "parentCoord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(4.890589 52.370422)"
      }
     },
     {
@@ -1665,6 +1737,11 @@
       "xml:lang": "en",
       "type": "literal",
       "value": "Italy"
+     },
+     "coord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(11.255277777 43.768333333)"
      }
     },
     {
@@ -1691,6 +1768,11 @@
       "xml:lang": "en",
       "type": "literal",
       "value": "France"
+     },
+     "coord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(2.267383323 48.859279605)"
      }
     },
     {
@@ -1707,6 +1789,16 @@
       "xml:lang": "en",
       "type": "literal",
       "value": "France"
+     },
+     "coord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(2.335833 48.861111)"
+     },
+     "parentCoord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(2.335833333 48.861111111)"
      }
     },
     {
@@ -1728,6 +1820,16 @@
       "xml:lang": "en",
       "type": "literal",
       "value": "France"
+     },
+     "coord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(2.326527 48.859972)"
+     },
+     "parentCoord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(2.325391666 48.860283333)"
      }
     }
    ]

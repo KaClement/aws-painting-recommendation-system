@@ -22,6 +22,7 @@ and museums VALUES_BATCH QIDs at a time.
 """
 
 import argparse
+import re
 import time
 from itertools import batched
 from pathlib import Path
@@ -30,8 +31,9 @@ import requests
 from sqlalchemy import func, select
 
 from backend.config.db import SessionLocal, engine
+from backend.config.schema import ensure_schema
 from backend.config.settings import IMAGES_DIR
-from backend.models.models import Artist, Base, Museum, Painting
+from backend.models.models import Artist, Museum, Painting
 
 SPARQL_URL = "https://query.wikidata.org/sparql"
 # Wikimedia asks automated clients for a descriptive User-Agent
@@ -121,9 +123,13 @@ GROUP BY ?artist ?artistLabel
 
 MUSEUMS_QUERY = """
 SELECT ?museum ?museumLabel (SAMPLE(?address) AS ?addr) (SAMPLE(?cityLabel) AS ?city)
-       (SAMPLE(?countryLabel) AS ?country)
+       (SAMPLE(?countryLabel) AS ?country) (SAMPLE(?own) AS ?coord) (SAMPLE(?inherited) AS ?parentCoord)
 WHERE {
   VALUES ?museum { %s }
+  OPTIONAL { ?museum wdt:P625 ?own }
+  # A museum with no coordinates of its own takes those of what it is part of, where it is
+  # located or the organisation it belongs to.
+  OPTIONAL { ?museum wdt:P361|wdt:P276|wdt:P749 ?parent . ?parent wdt:P625 ?inherited }
   OPTIONAL { ?museum wdt:P6375 ?address }
   OPTIONAL { ?museum wdt:P131 ?c . ?c rdfs:label ?cityLabel . FILTER(LANG(?cityLabel) = "en") }
   OPTIONAL { ?museum wdt:P17 ?co . ?co rdfs:label ?countryLabel . FILTER(LANG(?countryLabel) = "en") }
@@ -171,6 +177,14 @@ def sparql_by_qid(query: str, qids: list[str]) -> list[dict[str, str]]:
 
 def qid(uri: str | None) -> str | None:
     return uri.rsplit("/", 1)[-1] if uri else None
+
+
+def coordinates(row: dict[str, str]) -> tuple[float, float] | None:
+    """(lat, lon) from the museum's own P625 or else its parent's. Wikidata writes a
+    point as WKT, "Point(<lon> <lat>)": longitude first."""
+    wkt = row.get("coord") or row.get("parentCoord")
+    match = wkt and re.fullmatch(r"Point\(\s*(-?[\d.]+)\s+(-?[\d.]+)\s*\)", wkt)
+    return (float(match[2]), float(match[1])) if match else None
 
 
 def commons_url(uri: str | None) -> str | None:
@@ -266,6 +280,8 @@ def build_rows(
             address=m.get("addr"),
             city=m.get("city"),
             country=m.get("country"),
+            lat=(point := coordinates(m)) and point[0],
+            lon=point and point[1],
         )
         for m in museum_rows
     ]
@@ -299,7 +315,8 @@ def main() -> None:
     args = parser.parse_args()
     limit = args.limit or (ARTIST_LIMIT if args.artist else TOP_LIMIT)
 
-    Base.metadata.create_all(engine)
+    # The loader runs before the backend on `docker compose up`, so it adds new columns itself.
+    ensure_schema(engine)
     IMAGES_DIR.mkdir(parents=True, exist_ok=True)
 
     print("Querying Wikidata...")

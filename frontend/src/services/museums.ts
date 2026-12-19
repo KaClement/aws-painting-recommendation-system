@@ -10,6 +10,8 @@ interface ApiMuseumWithCount {
   country: string | null;
   address: string | null;
   paintingCount: number;
+  lat: number | null;
+  lon: number | null;
 }
 
 const toMuseum = (m: ApiMuseumWithCount): MuseumDetails => ({
@@ -19,6 +21,8 @@ const toMuseum = (m: ApiMuseumWithCount): MuseumDetails => ({
   country: m.country ?? undefined,
   address: m.address ?? undefined,
   paintingCount: m.paintingCount,
+  lat: m.lat ?? undefined,
+  lon: m.lon ?? undefined,
 });
 
 // The API's largest page.
@@ -58,4 +62,65 @@ export async function getSeenInPerson(id: string): Promise<number | undefined> {
   } catch {
     return undefined;
   }
+}
+
+/** A museum with coordinates, as one map pin shows it. */
+export interface MapMuseum {
+  id: string;
+  name: string;
+  city?: string;
+  country?: string;
+  lat: number;
+  lon: number;
+  paintingCount: number;
+  paintings: MapPainting[];
+}
+
+export interface MapPainting {
+  id: string;
+  name: string;
+  artistId?: string;
+  artistName?: string;
+  year?: number;
+  imageUrl?: string;
+}
+
+interface ApiMapMuseum {
+  museumId: string;
+  name: string | null;
+  city: string | null;
+  country: string | null;
+  lat: number;
+  lon: number;
+  paintingCount: number;
+  paintings: {
+    paintingId: string;
+    name: string | null;
+    artistId: string | null;
+    artistName: string | null;
+    year: number | null;
+    imageUrl: string | null;
+  }[];
+}
+
+/** Every museum with coordinates, its painting count and its paintings, in one call. */
+export async function getMuseumMap(): Promise<MapMuseum[]> {
+  const rows = (await apiGet<ApiMapMuseum[]>("/museums/map")) ?? [];
+  return rows.map((m) => ({
+    id: m.museumId,
+    name: m.name ?? "Museum",
+    city: m.city ?? undefined,
+    country: m.country ?? undefined,
+    lat: m.lat,
+    lon: m.lon,
+    paintingCount: m.paintingCount,
+    paintings: m.paintings.map((p) => ({
+      id: p.paintingId,
+      name: p.name ?? "Untitled",
+      artistId: p.artistId ?? undefined,
+      artistName: p.artistName ?? undefined,
+      year: p.year ?? undefined,
+      imageUrl: p.imageUrl ?? undefined,
+    })),
+  }));
 }

@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 import requests
-from sqlalchemy import func, select
+from sqlalchemy import func, select, text
 from sqlalchemy.orm import sessionmaker
 
 from backend.models.models import (
@@ -118,6 +118,8 @@ def test_loads_ten_goya_paintings_with_their_details(wikidata, engine, tmp_path)
         assert (third_of_may.name, third_of_may.year, third_of_may.artist_id) == ("The Third of May 1808", 1814, "Q5432")
         prado = s.get(Museum, "Q160112")
         assert (prado.name, prado.city, prado.country) == ("Museo del Prado", "Madrid", "Spain")
+        # Wikidata's Point(<lon> <lat>) is stored as lat, lon
+        assert (prado.lat, prado.lon) == (40.413888888, -3.692222222)
         goya = s.get(Artist, "Q5432")
         assert (goya.full_name, goya.birth, goya.death) == ("Francisco Goya", 1746, 1828)
     assert len(list((tmp_path / "images").glob("Q*.jpg"))) == 10
@@ -163,3 +165,19 @@ def test_wikidata_outage_on_an_empty_database_fails_loudly(wikidata, monkeypatch
     monkeypatch.setattr(loader.requests, "get", down)
     with pytest.raises(requests.ConnectionError):
         run_loader()
+
+
+def test_a_museum_without_coordinates_of_its_own_takes_its_parents():
+    """Wikidata's coordinates of the museum, else of its part of, location or parent organisation."""
+    own = {"coord": "Point(-3.692222222 40.413888888)", "parentCoord": "Point(-3.6925 40.413889)"}
+    assert loader.coordinates(own) == (40.413888888, -3.692222222)
+    assert loader.coordinates({"parentCoord": "Point(-73.984166666 40.754722222)"}) == (40.754722222, -73.984166666)
+    assert loader.coordinates({}) is None
+
+
+def test_loader_adds_the_coordinate_columns_to_an_older_database(wikidata, engine):
+    with engine.begin() as c:
+        c.execute(text("ALTER TABLE museums DROP COLUMN lat, DROP COLUMN lon"))
+    run_loader("--artist", "Q5432")
+    with sessionmaker(engine)() as s:
+        assert s.get(Museum, "Q386570").lat == 40.436911
