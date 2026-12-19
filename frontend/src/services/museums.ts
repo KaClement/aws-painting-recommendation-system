@@ -1,24 +1,22 @@
-// Museums and their paintings, for the museum pages.
-import type { MuseumDetails, Painting } from "../types";
+// A museum and its paintings, for the page a painting's museum tag opens.
+import type { Museum, Painting } from "../types";
 import { apiGet } from "./api";
 import { toPainting, type ApiPainting } from "./paintings";
 
-interface ApiMuseumWithCount {
+interface ApiMuseum {
   museumId: string;
   name: string | null;
   city: string | null;
   country: string | null;
   address: string | null;
-  paintingCount: number;
 }
 
-const toMuseum = (m: ApiMuseumWithCount): MuseumDetails => ({
+const toMuseum = (m: ApiMuseum): Museum => ({
   id: m.museumId,
   name: m.name ?? "Museum",
   city: m.city ?? undefined,
   country: m.country ?? undefined,
   address: m.address ?? undefined,
-  paintingCount: m.paintingCount,
 });
 
 // The API's largest page.
@@ -34,28 +32,12 @@ async function allPages<T>(path: string): Promise<T[]> {
   }
 }
 
-/** Every museum in the catalogue, in the API's order (by name). */
-export async function getMuseums(): Promise<MuseumDetails[]> {
-  return (await allPages<ApiMuseumWithCount>("/museums")).map(toMuseum);
-}
-
 /** Undefined when there is no such museum. */
-export async function getMuseum(id: string): Promise<MuseumDetails | undefined> {
-  const m = await apiGet<ApiMuseumWithCount>(`/museums/${encodeURIComponent(id)}`);
+export async function getMuseum(id: string): Promise<Museum | undefined> {
+  const m = await apiGet<ApiMuseum>(`/museums/${encodeURIComponent(id)}`);
   return m && toMuseum(m);
 }
 
 export async function getMuseumPaintings(id: string): Promise<Painting[]> {
   return (await allPages<ApiPainting>(`/museums/${encodeURIComponent(id)}/paintings`)).map(toPainting);
-}
-
-/** How many of the museum's paintings the signed-in member saw in person. Undefined
- *  when signed out or when the count can't be read; the page then just omits the line. */
-export async function getSeenInPerson(id: string): Promise<number | undefined> {
-  try {
-    const r = await apiGet<{ seenInPerson: number }>(`/me/museums/${encodeURIComponent(id)}/seen`);
-    return r?.seenInPerson;
-  } catch {
-    return undefined;
-  }
 }

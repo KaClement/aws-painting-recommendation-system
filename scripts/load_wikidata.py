@@ -27,7 +27,8 @@ from itertools import batched
 from pathlib import Path
 
 import requests
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select, update
+from sqlalchemy.orm import Session
 
 from backend.config.db import SessionLocal, engine
 from backend.config.settings import IMAGES_DIR
@@ -186,13 +187,17 @@ def size_label(height: str | None, width: str | None) -> str | None:
 
 
 def first_per_painting(rows: list[dict[str, str]]) -> list[dict[str, str]]:
-    """A painting comes back once per current collection and per image; keep its first row."""
-    seen, out = set(), []
+    """A painting comes back once per current collection and per image; keep its first row
+    whose collection is an item, else its first row. A collection given as "unknown value"
+    comes back as a blank node (.well-known/genid/<hash>), not an item, so it counts as none:
+    a painting whose only current collection is unknown gets no museum."""
+    kept: dict[str, dict[str, str]] = {}
     for row in rows:
-        if row["painting"] not in seen:
-            seen.add(row["painting"])
-            out.append(row)
-    return out
+        row = {k: v for k, v in row.items() if k != "collection" or v.startswith(ENTITY)}
+        first = kept.setdefault(row["painting"], row)
+        if "collection" in row and "collection" not in first:
+            kept[row["painting"]] = row
+    return list(kept.values())
 
 
 def fetch_paintings(artist: str, limit: int) -> list[dict[str, str]]:
@@ -288,6 +293,19 @@ def build_rows(
     return artists, museums, paintings
 
 
+def remove_unknown_value_museums(session: Session) -> int:
+    """Delete the museums whose id is not a QID, after unlinking their paintings, and return
+    how many. A database loaded before first_per_painting dropped "unknown value" collections
+    holds one per such collection, keyed and named by the blank node's hash."""
+    not_a_qid = ~Museum.museum_id.regexp_match(r"^Q[0-9]+$")
+    session.execute(
+        update(Painting)
+        .where(Painting.museum_id.in_(select(Museum.museum_id).where(not_a_qid)))
+        .values(museum_id=None)
+    )
+    return session.execute(delete(Museum).where(not_a_qid)).rowcount
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -323,6 +341,8 @@ def main() -> None:
 
     print(f"Upserting into {engine.url.render_as_string(hide_password=True)}")
     with SessionLocal.begin() as session:
+        if removed := remove_unknown_value_museums(session):
+            print(f"  removed {removed} museums named by an unknown value's hash")
         for parent in [*artists, *museums]:
             session.merge(parent)
         session.flush()  # parents first, so the paintings' foreign keys resolve

@@ -1,8 +1,9 @@
 """Intent: scripts/load_wikidata.py upserts by QID and never drops tables, so a re-run
 keeps users and interactions; by default it loads the paintings with the most Wikipedia
 sitelinks across all painters, asking Wikidata in batches, and --artist still loads one
-painter's. Rows are built from real Wikidata answers (fixtures/wikidata_goya.json and
-fixtures/wikidata_top.json, saved from the live query service)."""
+painter's. Rows are built from real Wikidata answers (fixtures/wikidata_goya.json,
+fixtures/wikidata_top.json and fixtures/wikidata_unknown_value.json, saved from the live
+query service)."""
 import json
 import re
 import sys
@@ -22,6 +23,10 @@ from scripts import load_wikidata as loader
 FIXTURES = Path(__file__).parents[1] / "fixtures"
 GOYA = json.loads((FIXTURES / "wikidata_goya.json").read_text())
 TOP = json.loads((FIXTURES / "wikidata_top.json").read_text())
+# Rembrandt (Q5598) and Gauguin (Q37693): each has a painting whose current collection
+# Wikidata gives as "unknown value". "museums" also holds Wikidata's answer for those
+# values' hashes, a row named by the hash.
+UNKNOWN = json.loads((FIXTURES / "wikidata_unknown_value.json").read_text())
 
 
 class FakeResponse:
@@ -39,20 +44,22 @@ class FakeResponse:
 
 
 def answer(query):
-    """The saved live answer to `query`; a VALUES query gets the saved rows for its QIDs."""
+    """The saved live answer to `query`; a VALUES query gets the saved rows for its QIDs.
+    One painter's paintings are Goya's unless that painter's answer was saved."""
     if "hint:rangeSafe" in query:  # one sitelink band, saved by its lower bound
         return TOP["bands"][re.search(r"\?sitelinks >= (\d+)", query).group(1)]
     if "wdt:P170 wd:" in query:  # one painter's paintings
-        return GOYA["paintings"]
+        painter = re.search(r"wdt:P170 wd:(Q\d+)", query).group(1)
+        return UNKNOWN["paintings"].get(painter, GOYA["paintings"])
     var, qids = re.search(r"VALUES \?(\w+) \{([^}]*)\}", query).groups()
-    saved = {"painting": [TOP["paintings"]], "artist": [GOYA["artist"], TOP["artists"]],
-             "museum": [GOYA["museums"], TOP["museums"]]}[var]
+    saved = {"painting": [TOP["paintings"]], "artist": [GOYA["artist"], TOP["artists"], UNKNOWN["artists"]],
+             "museum": [GOYA["museums"], TOP["museums"], UNKNOWN["museums"]]}[var]
     wanted = qids.replace("wd:", "").split()
     rows, source = [], {}
     for a in saved:
         for row in a["results"]["bindings"]:
             q = row[var]["value"].rsplit("/", 1)[1]
-            # a QID saved in both files (the Prado) answers from the first only
+            # a QID saved in more than one file (the Prado, Rembrandt) answers from the first only
             if q in wanted and source.setdefault(q, id(a)) == id(a):
                 rows.append(row)
     return {"head": saved[0]["head"], "results": {"bindings": rows}}
@@ -121,6 +128,39 @@ def test_loads_ten_goya_paintings_with_their_details(wikidata, engine, tmp_path)
         goya = s.get(Artist, "Q5432")
         assert (goya.full_name, goya.birth, goya.death) == ("Francisco Goya", 1746, 1828)
     assert len(list((tmp_path / "images").glob("Q*.jpg"))) == 10
+
+
+def test_unknown_value_collection_is_not_a_museum(wikidata, engine):
+    """Bug: Wikidata answers a collection given as "unknown value" with a blank node
+    (.well-known/genid/<hash>), and the loader saved it as a museum keyed and named by the
+    hash, which the museums index then listed."""
+    run_loader("--artist", "Q37693")  # Gauguin
+    run_loader("--artist", "Q5598")  # Rembrandt
+    with sessionmaker(engine)() as s:
+        assert [m for m in s.scalars(select(Museum.museum_id)) if not re.fullmatch(r"Q\d+", m)] == []
+        # When Will You Marry?: its only current collection is unknown
+        assert s.get(Painting, "Q3869871").museum_id is None
+        # The Storm on the Sea of Galilee: current collections unknown and the Gardner,
+        # the unknown one first in the answer
+        assert s.get(Painting, "Q2246489").museum.name == "Isabella Stewart Gardner Museum"
+
+
+def test_rerun_deletes_hash_named_museums_an_older_load_saved(wikidata, engine):
+    """A database an older loader filled keeps those hash-named museums until the next run,
+    which deletes them even when it does not load their paintings again."""
+    hash_id = "1119d02a1b171b4be94134e569168011"  # When Will You Marry?'s unknown collection
+    with sessionmaker(engine).begin() as s:
+        s.add(Museum(museum_id=hash_id, name=hash_id))
+        s.flush()
+        s.add(Painting(painting_id="Q3869871", name="When Will You Marry?", museum_id=hash_id))
+
+    run_loader("--artist", "Q5432")  # Goya
+
+    with sessionmaker(engine)() as s:
+        assert s.get(Museum, hash_id) is None
+        marry = s.get(Painting, "Q3869871")
+        assert (marry.name, marry.museum_id) == ("When Will You Marry?", None)
+        assert s.get(Museum, "Q160112").name == "Museo del Prado"
 
 
 def test_rerun_keeps_users_interactions_and_does_not_duplicate(wikidata, engine):

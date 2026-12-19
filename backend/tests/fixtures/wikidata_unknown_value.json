@@ -1,0 +1,2449 @@
+{
+ "paintings": {
+  "Q5598": {
+   "head": {
+    "vars": [
+     "painting",
+     "paintingLabel",
+     "image",
+     "collection",
+     "height",
+     "width",
+     "sitelinks",
+     "creator",
+     "year",
+     "genres",
+     "movements"
+    ]
+   },
+   "results": {
+    "bindings": [
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q219831"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The Night Watch"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/La%20ronda%20de%20noche%2C%20por%20Rembrandt%20van%20Rijn.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1820897"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "363"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "437"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "59"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1642"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "schutterstuk"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Dutch Golden Age painting"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q219831"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The Night Watch"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/La%20ronda%20de%20noche%2C%20por%20Rembrandt%20van%20Rijn.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q190804"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "363"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "437"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "59"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1642"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "schutterstuk"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Dutch Golden Age painting"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q661378"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The Anatomy Lesson of Dr. Nicolaes Tulp"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt%20-%20The%20Anatomy%20Lesson%20of%20Dr%20Nicolaes%20Tulp.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q221092"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "169.5"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "216.5"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "45"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1632"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "group portrait, portrait"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Dutch Golden Age painting"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q766782"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The Jewish Bride"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt%20Harmensz.%20van%20Rijn%20-%20Portret%20van%20een%20paar%20als%20oudtestamentische%20figuren%2C%20genaamd%20%27Het%20Joodse%20bruidje%27%20-%20Google%20Art%20Project.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q19750488"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "121.5"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "166.5"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "33"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1667"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "genre art, portrait"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Dutch Golden Age painting, Baroque painting"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q766782"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The Jewish Bride"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt%20Harmensz.%20van%20Rijn%20-%20Portret%20van%20een%20paar%20als%20oudtestamentische%20figuren%2C%20genaamd%20%27Het%20Joodse%20bruidje%27%20-%20Google%20Art%20Project.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q190804"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "121.5"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "166.5"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "33"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1667"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "genre art, portrait"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Dutch Golden Age painting, Baroque painting"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q766782"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The Jewish Bride"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt%20Harmensz.%20van%20Rijn%20-%20Portret%20van%20een%20paar%20als%20oudtestamentische%20figuren%2C%20genaamd%20%27Het%20Joodse%20bruidje%27%20-%20Google%20Art%20Project.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1820897"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "121.5"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "166.5"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "33"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1667"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "genre art, portrait"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Dutch Golden Age painting, Baroque painting"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q2246489"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The Storm on the Sea of Galilee"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt%20Christ%20in%20the%20Storm%20on%20the%20Lake%20of%20Galilee.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/.well-known/genid/2e89c9c36387f07afb0008c4a71ae2ef"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "160"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "128"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "32"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1633"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "religious art, marine art"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Dutch Golden Age painting"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q2246489"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The Storm on the Sea of Galilee"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt%20Christ%20in%20the%20Storm%20on%20the%20Lake%20of%20Galilee.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q49135"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "160"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "128"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "32"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1633"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "religious art, marine art"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Dutch Golden Age painting"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q512755"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Return of the Prodigal Son"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt%20Harmensz%20van%20Rijn%20-%20Return%20of%20the%20Prodigal%20Son%20-%20Google%20Art%20Project.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q132783"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "262"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "205"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "30"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1668"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "religious art"
+      },
+      "movements": {
+       "type": "literal",
+       "value": ""
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q2294441"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Danaë"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt%20Harmensz.%20van%20Rijn%20026.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q16540811"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "185"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "202.5"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "27"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1636"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "mythological painting, nude"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Dutch Golden Age painting"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q2294441"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Danaë"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt%20Harmensz.%20van%20Rijn%20026.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q132783"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "185"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "202.5"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "27"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1636"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "mythological painting, nude"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Dutch Golden Age painting"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1167932"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Belshazzar's Feast"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt-Belsazar.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q180788"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "167.6"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "209.2"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "26"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1636"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "religious art"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Dutch Golden Age painting"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q2404992"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Aristotle with a Bust of Homer"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt%20-%20Aristotle%20with%20a%20Bust%20of%20Homer%20-%20WGA19232.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q160236"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "143.5"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "136.5"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "23"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1653"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "historiated portrait"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Dutch Golden Age painting"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1170480"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Syndics of the Drapers' Guild"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt%20-%20De%20Staalmeesters-%20het%20college%20van%20staalmeesters%20%28waardijns%29%20van%20het%20Amsterdamse%20lakenbereidersgilde%20-%20Google%20Art%20Project.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q190804"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "191.5"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "279"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "22"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1662"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "group portrait"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Dutch Golden Age painting"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1170480"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Syndics of the Drapers' Guild"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt%20-%20De%20Staalmeesters-%20het%20college%20van%20staalmeesters%20%28waardijns%29%20van%20het%20Amsterdamse%20lakenbereidersgilde%20-%20Google%20Art%20Project.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1820897"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "191.5"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "279"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "22"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1662"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "group portrait"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Dutch Golden Age painting"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q32496"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Bathsheba at Her Bath"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Bethsab%C3%A9e%20au%20bain%20tenant%20la%20lettre%20du%20roi%20David%20-%20Rembrandt%20-%20Mus%C3%A9e%20du%20Louvre%20Peintures%20MI%20957.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q3044768"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "142"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "142"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "18"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1654"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "religious art, nude"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Dutch Golden Age painting"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q325267"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Moses Breaking the Tablets of the Law"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt%20-%20Moses%20with%20the%20Ten%20Commandments%20-%20Google%20Art%20Project.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q165631"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "168.5"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "136.5"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "18"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1659"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "religious art"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Dutch Golden Age painting"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1243299"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The Abduction of Europa"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt%20-%20The%20Abduction%20of%20Europa%20-%20Google%20Art%20Project.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q731126"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "64.6"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "78.7"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "17"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1632"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "mythological painting"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Dutch Golden Age painting"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q2646680"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The Stoning of Saint Stephen"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt%20Harmensz.%20van%20Rijn%20150.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q511"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "89.5"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "123.6"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "17"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1624"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "religious art"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Dutch Golden Age painting"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1111394"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Rembrandt and Saskia in the parable of the Prodigal Son"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt%20-%20Rembrandt%20and%20Saskia%20in%20the%20Scene%20of%20the%20Prodigal%20Son%20-%20Google%20Art%20Project.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q653002"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "161"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "131"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "17"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1635"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "historiated portrait, religious art, self-portrait"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Dutch Golden Age painting"
+      }
+     }
+    ]
+   }
+  },
+  "Q37693": {
+   "head": {
+    "vars": [
+     "painting",
+     "paintingLabel",
+     "image",
+     "collection",
+     "height",
+     "width",
+     "sitelinks",
+     "creator",
+     "year",
+     "genres",
+     "movements"
+    ]
+   },
+   "results": {
+    "bindings": [
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q890678"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Where Do We Come From? What Are We? Where Are We Going?"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Gauguin%20-%20Where%20Do%20We%20Come%20From%3F%20What%20Are%20We%3F%20Where%20Are%20We%20Going%3F%20%281897-98%29.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q49133"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "139.1"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "374.6"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "33"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1897"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "genre art"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Post-impressionism"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q500951"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The Yellow Christ"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Paul%20Gauguin%20-%20The%20Yellow%20Christ%20%28Le%20Christ%20jaune%29%201889.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1970945"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "92.07"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "73.34"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "32"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1889"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "religious art"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Impressionism, primitivism, cloisonnism, Symbolism, Post-impressionism, Pont-Aven School"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q3869871"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "When Will You Marry?"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Paul%20Gauguin%2C%20Nafea%20Faa%20Ipoipo%3F%20%28When%20Will%20You%20Marry%3F%29%201892%2C%20oil%20on%20canvas%2C%20101%20x%2077%20cm.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/.well-known/genid/1119d02a1b171b4be94134e569168011"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "101"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "77"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "31"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1892"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "figure painting, genre art, portrait"
+      },
+      "movements": {
+       "type": "literal",
+       "value": ""
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q930535"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Tahitian Women on the Beach"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Paul%20Gauguin%20056.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q23402"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "69"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "91.5"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "23"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1890"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "figure painting, genre art, portrait"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Post-impressionism"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1764395"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Vision After the Sermon"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/La%20vision%20apr%C3%A8s%20le%20sermon%20%28Paul%20Gauguin%29.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q2051997"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "72.2"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "91"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "19"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1888"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "religious art"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Pont-Aven School"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q609572"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Manaò tupapaú"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Paul%20Gauguin%20-%20Mana%C3%B2%20tupapa%C3%BA%20%28Spirit%20of%20the%20Dead%20Watching%29%20-%201965-1%20-%20Albright%E2%80%93Knox%20Art%20Gallery.tiff"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1970945"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "28.75"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "36.375"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "18"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1892"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "genre art, portrait, nude"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Post-impressionism"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q609572"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Manaò tupapaú"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Paul%20Gauguin%20-%20Mana%C3%B2%20tupapa%C3%BA%20%28Spirit%20of%20the%20Dead%20Watching%29%20-%201965-1%20-%20Albright%E2%80%93Knox%20Art%20Gallery.tiff"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1970945"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "72.4"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "36.375"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "18"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1892"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "genre art, portrait, nude"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Post-impressionism"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q609572"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Manaò tupapaú"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Paul%20Gauguin%20-%20Mana%C3%B2%20tupapa%C3%BA%20%28Spirit%20of%20the%20Dead%20Watching%29%20-%201965-1%20-%20Albright%E2%80%93Knox%20Art%20Gallery.tiff"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1970945"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "28.75"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "92.4"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "18"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1892"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "genre art, portrait, nude"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Post-impressionism"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q609572"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Manaò tupapaú"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Paul%20Gauguin%20-%20Mana%C3%B2%20tupapa%C3%BA%20%28Spirit%20of%20the%20Dead%20Watching%29%20-%201965-1%20-%20Albright%E2%80%93Knox%20Art%20Gallery.tiff"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1970945"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "72.4"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "92.4"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "18"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1892"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "genre art, portrait, nude"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Post-impressionism"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q2504917"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The Green Christ"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Paul%20Gauguin%20-%20The%20Green%20Christ%20%281889%29.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q377500"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "92"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "73.5"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "17"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1889"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "religious art"
+      },
+      "movements": {
+       "type": "literal",
+       "value": ""
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1627187"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Aha Oe Feii?"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Gauguin%20-%20Aha%20Oe%20Feii%3F%20%28What%3F%20Are%20You%20Jealous%3F%29%201892.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q4872"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "66.2"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "89.3"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "16"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1892"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "genre art, nude"
+      },
+      "movements": {
+       "type": "literal",
+       "value": ""
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q2093283"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Vincent van Gogh Painting Sunflowers"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Vincent%20van%20Gogh%20zonnebloemen%20schilderend%20-%20s0225V1962%20-%20Van%20Gogh%20Museum.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q224124"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "73"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "91"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "16"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1888"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "portrait"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Post-impressionism"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1118465"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Ia Orana Maria"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Paul%20Gauguin%20Ia%20Orana%20Maria%20%28Hail%20Mary%29%20The%20Metropolitan%20Museum%20of%20Art1.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q160236"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "113.7"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "87.6"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "15"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1891"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "religious art, genre art"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Les Nabis"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q3235403"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Two Tahitian Women"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Paul%20Gauguin%20-%20Deux%20Tahitiennes.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q160236"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "94"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "72.4"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "14"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1899"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "genre art"
+      },
+      "movements": {
+       "type": "literal",
+       "value": ""
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q4091893"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Nevermore"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Nevermore%20de%20Paul%20Gauguin%20%28Fondation%20Vuitton%2C%20Paris%29%20%2832480723757%29.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q734266"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "60"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "161"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "13"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1897"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "nude"
+      },
+      "movements": {
+       "type": "literal",
+       "value": ""
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q4179482"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Tahitian Woman with a Flower"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Paul%20Gauguin%20-%20Tahitian%20Woman%20with%20a%20Flower%20-%20Google%20Art%20Project.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1140507"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "70.5"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "46.5"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "13"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1891"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "portrait"
+      },
+      "movements": {
+       "type": "literal",
+       "value": ""
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q4354644"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Fatata te Miti"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Paul%20Gauguin%20-%20Fatata%20te%20Miti%20%28By%20the%20Sea%29%20-%20Google%20Art%20Project.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q214867"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "67.9"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "91.5"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "13"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1892"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "genre art"
+      },
+      "movements": {
+       "type": "literal",
+       "value": ""
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q4528214"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Study of a Nude"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Paul%20Gauguin%20001.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q671384"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "114.5"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "79.5"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "13"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1880"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "nude"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Impressionism"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q4528214"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Study of a Nude"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Paul%20Gauguin%20001.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1140507"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "114.5"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "79.5"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "13"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1880"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "nude"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Impressionism"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q3622074"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Arearea"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Paul%20Gauguin%20-%20Arearea%20-%20Google%20Art%20Project.jpg"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q23402"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "74.5"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "93.5"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "12"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1892"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "religious art, genre art, landscape painting"
+      },
+      "movements": {
+       "type": "literal",
+       "value": ""
+      }
+     }
+    ]
+   }
+  }
+ },
+ "artists": {
+  "head": {
+   "vars": [
+    "artist",
+    "artistLabel",
+    "given",
+    "family",
+    "nationality",
+    "movements",
+    "birthYear",
+    "deathYear"
+   ]
+  },
+  "results": {
+   "bindings": [
+    {
+     "artist": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q37693"
+     },
+     "artistLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Paul Gauguin"
+     },
+     "given": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Henri"
+     },
+     "family": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Gauguin"
+     },
+     "nationality": {
+      "type": "literal",
+      "value": "France"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Post-impressionism, Impressionism, Symbolism, Pont-Aven School, synthetism, primitivism, cloisonnism"
+     },
+     "birthYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1848"
+     },
+     "deathYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1903"
+     }
+    },
+    {
+     "artist": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q5598"
+     },
+     "artistLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Rembrandt"
+     },
+     "given": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Rembrandt"
+     },
+     "family": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Van Rijn"
+     },
+     "nationality": {
+      "type": "literal",
+      "value": "Dutch Republic"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Dutch Golden Age painting"
+     },
+     "birthYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1606"
+     },
+     "deathYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1669"
+     }
+    }
+   ]
+  }
+ },
+ "museums": {
+  "head": {
+   "vars": [
+    "museum",
+    "museumLabel",
+    "addr",
+    "city",
+    "country"
+   ]
+  },
+  "results": {
+   "bindings": [
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q160236"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Metropolitan Museum of Art"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Manhattan"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "United States"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1970945"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Buffalo AKG Art Museum"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Buffalo"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "United States"
+     },
+     "addr": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "1285 Elmwood Avenue"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q49135"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Isabella Stewart Gardner Museum"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Boston"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "United States"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q49133"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Museum of Fine Arts Boston"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Boston"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "United States"
+     },
+     "addr": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Huntington Avenue 465"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q190804"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Rijksmuseum"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Amsterdam"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Netherlands"
+     },
+     "addr": {
+      "xml:lang": "nl",
+      "type": "literal",
+      "value": "Museumstraat 1"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q221092"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Mauritshuis"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "The Hague"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Netherlands"
+     },
+     "addr": {
+      "xml:lang": "nl",
+      "type": "literal",
+      "value": "Plein 29"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q224124"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Van Gogh Museum"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Amsterdam"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Netherlands"
+     },
+     "addr": {
+      "xml:lang": "nl",
+      "type": "literal",
+      "value": "Paulus Potterstraat 7"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1820897"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Amsterdam Museum"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Amsterdam"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Netherlands"
+     },
+     "addr": {
+      "xml:lang": "nl",
+      "type": "literal",
+      "value": "Herengracht 603 (hoofdkantoor)"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q19750488"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "collection Adriaan van der Hoop"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Amsterdam"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Netherlands"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q3044768"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Department of Paintings of the Louvre"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "France"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q23402"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Musée d'Orsay"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "7th arrondissement of Paris"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "France"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q377500"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Royal Museums of Fine Arts of Belgium"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Brussels-Capital Region"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Belgium"
+     },
+     "addr": {
+      "xml:lang": "fr",
+      "type": "literal",
+      "value": "Rue de la Régence 3"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q180788"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "National Gallery"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "City of Westminster"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "United Kingdom"
+     },
+     "addr": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Trafalgar Square, London WC2N 5DN"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q2051997"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "National Galleries Scotland"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "City of Edinburgh"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "United Kingdom"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q132783"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Hermitage Museum"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Saint Petersburg"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Russia"
+     },
+     "addr": {
+      "xml:lang": "ru",
+      "type": "literal",
+      "value": "Санкт-Петербург, Дворцовая набережная, 34"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q4872"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Pushkin Museum of Fine Arts"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Khamovniki District"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Russia"
+     },
+     "addr": {
+      "xml:lang": "ru",
+      "type": "literal",
+      "value": "улица Волхонка, 12"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q16540811"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Crozat Collection"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/1119d02a1b171b4be94134e569168011"
+     },
+     "museumLabel": {
+      "type": "literal",
+      "value": "1119d02a1b171b4be94134e569168011"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/2e89c9c36387f07afb0008c4a71ae2ef"
+     },
+     "museumLabel": {
+      "type": "literal",
+      "value": "2e89c9c36387f07afb0008c4a71ae2ef"
+     }
+    }
+   ]
+  }
+ }
+}
