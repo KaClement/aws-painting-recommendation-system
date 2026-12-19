@@ -12,7 +12,8 @@ interactions survive. An image already on disk is not downloaded again.
 Images: Commons' Special:FilePath redirects to the file; `?width=1280` returns a
 1280 px copy (asking for more returns the multi-megabyte original). Saved as
 data/images/<QID>.jpg, which .gitignore keeps out of git. `paintings.link` keeps
-the Commons URL, which the frontend uses for the image credit.
+the Commons URL, which the frontend uses for the image credit. A painting whose
+file Commons answers 404 for keeps its row and gets no image.
 
 "Famous" = number of Wikipedia sitelinks (language editions with an article).
 Sorting every painting on Wikidata by sitelinks in one query runs into the query
@@ -233,16 +234,24 @@ def fetch_top_paintings(limit: int) -> list[dict[str, str]]:
     return sorted(rows, key=lambda r: rank[qid(r["painting"])])
 
 
-def download_image(link: str, dest: Path) -> bool:
-    """Fetch the 1280 px copy to `dest`. Returns False when Commons doesn't give a JPEG."""
-    r = get(link, {"width": IMAGE_WIDTH})
+def download_image(link: str, dest: Path) -> str:
+    """Fetch the 1280 px copy to `dest`; return the status the run prints for the painting."""
+    try:
+        r = get(link, {"width": IMAGE_WIDTH})
+    except requests.HTTPError as e:
+        # Wikidata can still name a file Commons has deleted: "Magritte treachery.jpg"
+        # answered 404 in December 2026. Skipping it lets the run finish, which compose
+        # waits for before it starts the backend.
+        if e.response is not None and e.response.status_code == 404:
+            return "image skipped (Commons answered 404)"
+        raise
     if r.headers.get("content-type", "").split(";")[0] != "image/jpeg":
-        return False
+        return "image skipped (not a JPEG)"
     # write then rename, so an interrupted run never leaves a truncated file
     tmp = dest.with_suffix(".part")
     tmp.write_bytes(r.content)
     tmp.replace(dest)
-    return True
+    return "image downloaded"
 
 
 def build_rows(
@@ -356,7 +365,7 @@ def main() -> None:
         elif dest.exists():
             status = "image kept"
         else:
-            status = "image downloaded" if download_image(p.link, dest) else "image skipped (not a JPEG)"
+            status = download_image(p.link, dest)
         print(f"  {p.painting_id:<10} {p.name:<40} {status}")
 
     print(f"Done. Artists: {len(artists)}, museums: {len(museums)}, paintings: {len(paintings)}.")

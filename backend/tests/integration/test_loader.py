@@ -2,13 +2,14 @@
 keeps users and interactions; by default it loads the paintings with the most Wikipedia
 sitelinks across all painters, asking Wikidata in batches, and --artist still loads one
 painter's. Rows are built from real Wikidata answers (fixtures/wikidata_goya.json,
-fixtures/wikidata_top.json and fixtures/wikidata_unknown_value.json, saved from the live
-query service)."""
+fixtures/wikidata_top.json, fixtures/wikidata_unknown_value.json and
+fixtures/wikidata_magritte.json, saved from the live query service)."""
 import json
 import re
 import sys
 import uuid
 from pathlib import Path
+from urllib.parse import unquote
 
 import pytest
 import requests
@@ -27,6 +28,10 @@ TOP = json.loads((FIXTURES / "wikidata_top.json").read_text())
 # Wikidata gives as "unknown value". "museums" also holds Wikidata's answer for those
 # values' hashes, a row named by the hash.
 UNKNOWN = json.loads((FIXTURES / "wikidata_unknown_value.json").read_text())
+# Magritte (Q7836): Wikidata names "Magritte treachery.jpg" as The Treachery of Images'
+# image, and Commons answers 404 for it; "commons" holds that answer.
+MAGRITTE = json.loads((FIXTURES / "wikidata_magritte.json").read_text())
+PAINTERS = {**UNKNOWN["paintings"], **MAGRITTE["paintings"]}
 
 
 class FakeResponse:
@@ -50,10 +55,11 @@ def answer(query):
         return TOP["bands"][re.search(r"\?sitelinks >= (\d+)", query).group(1)]
     if "wdt:P170 wd:" in query:  # one painter's paintings
         painter = re.search(r"wdt:P170 wd:(Q\d+)", query).group(1)
-        return UNKNOWN["paintings"].get(painter, GOYA["paintings"])
+        return PAINTERS.get(painter, GOYA["paintings"])
     var, qids = re.search(r"VALUES \?(\w+) \{([^}]*)\}", query).groups()
-    saved = {"painting": [TOP["paintings"]], "artist": [GOYA["artist"], TOP["artists"], UNKNOWN["artists"]],
-             "museum": [GOYA["museums"], TOP["museums"], UNKNOWN["museums"]]}[var]
+    saved = {"painting": [TOP["paintings"]],
+             "artist": [GOYA["artist"], TOP["artists"], UNKNOWN["artists"], MAGRITTE["artists"]],
+             "museum": [GOYA["museums"], TOP["museums"], UNKNOWN["museums"], MAGRITTE["museums"]]}[var]
     wanted = qids.replace("wd:", "").split()
     rows, source = [], {}
     for a in saved:
@@ -65,21 +71,29 @@ def answer(query):
     return {"head": saved[0]["head"], "results": {"bindings": rows}}
 
 
+def commons_answer(url):
+    """Commons' answer for an image: the saved one for a file it no longer has, else a JPEG."""
+    saved = MAGRITTE["commons"].get(unquote(url.rsplit("/", 1)[1]), {"status": 200, "content-type": "image/jpeg"})
+    r = requests.Response()
+    r.status_code, r.url = saved["status"], url
+    r.headers["content-type"] = saved["content-type"]
+    r._content = b"\xff\xd8 jpeg" if saved["status"] == 200 else b"<!DOCTYPE html>"
+    return r
+
+
 @pytest.fixture
 def wikidata(monkeypatch, engine, tmp_path):
-    """Answer the loader's SPARQL queries from the saved answers; record the queries sent."""
+    """Answer the loader's SPARQL queries from the saved answers and its image requests as
+    Commons does; record the queries sent."""
     queries = []
 
     def get(url, params=None, **kwargs):
+        if url != loader.SPARQL_URL:
+            return commons_answer(url)
         queries.append(params["query"])
         return FakeResponse(answer(params["query"]))
 
-    def download(link, dest):
-        dest.write_bytes(b"\xff\xd8 jpeg")
-        return True
-
     monkeypatch.setattr(loader.requests, "get", get)
-    monkeypatch.setattr(loader, "download_image", download)
     monkeypatch.setattr(loader, "engine", engine)
     monkeypatch.setattr(loader, "SessionLocal", sessionmaker(engine, expire_on_commit=False))
     monkeypatch.setattr(loader, "IMAGES_DIR", tmp_path / "images")
@@ -161,6 +175,20 @@ def test_rerun_deletes_hash_named_museums_an_older_load_saved(wikidata, engine):
         marry = s.get(Painting, "Q3869871")
         assert (marry.name, marry.museum_id) == ("When Will You Marry?", None)
         assert s.get(Museum, "Q160112").name == "Museo del Prado"
+
+
+def test_image_commons_answers_404_for_is_skipped_and_the_run_finishes(wikidata, engine, tmp_path, capsys):
+    """Bug: Commons answers 404 for The Treachery of Images' file, and the loader stopped
+    there with an HTTPError, leaving the later images undownloaded and exiting with an
+    error, so compose never started the backend."""
+    run_loader("--artist", "Q7836")  # Magritte; The Treachery of Images is his first
+    out = capsys.readouterr().out
+    assert re.search(r"Q1061035 +The Treachery of Images +image skipped \(Commons answered 404\)", out)
+    assert "Done. Artists: 1, museums: 5, paintings: 10." in out
+    with sessionmaker(engine)() as s:
+        treachery = s.get(Painting, "Q1061035")
+        assert (treachery.name, treachery.museum_id) == ("The Treachery of Images", "Q57657304")
+    assert not (tmp_path / "images" / "Q1061035.jpg").exists()
 
 
 def test_rerun_keeps_users_interactions_and_does_not_duplicate(wikidata, engine):
