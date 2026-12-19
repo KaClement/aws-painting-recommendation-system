@@ -1,5 +1,6 @@
-// Paths for the catalogue's pages. /paintings, an artist's page and the museum pages exist so far;
-// the others currently land on the 404 page.
+// Paths for the catalogue's pages. /paintings, an artist's page and a museum's paintings exist so far;
+// the others currently land on the 404 page. A museum is a tag on a painting, so it has no section
+// in the header and no index page.
 const slug = (s: string) =>
   s
     .toLowerCase()
@@ -19,6 +20,5 @@ export const memberPath = (handle: string) => `/members/${encodeURIComponent(han
 export const siteSections = [
   { label: "Paintings", path: "/paintings" },
   { label: "Artists", path: "/artists" },
-  { label: "Museums", path: "/museums" },
   { label: "Lists", path: "/lists" },
 ] as const;
