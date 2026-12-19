@@ -50,7 +50,7 @@ PRADO = "Q160112"
 
 
 def test_museum_seen_counts_only_in_person_paintings_of_that_museum(client):
-    """The museum page's 'You've seen N of M here in person."""
+    """The museum page says how many of its paintings the member saw in person."""
     assert client.get(f"/api/me/museums/{PRADO}/seen").json() == {"seen_in_person": 0, "total": 3}
     client.put("/api/me/paintings/Q152867", json={"seen": True, "seen_how": "in-person"})  # Prado
     client.put("/api/me/paintings/Q1173", json={"seen": True, "seen_how": "online"})  # Prado, online
