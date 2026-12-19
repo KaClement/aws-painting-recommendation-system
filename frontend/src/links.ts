@@ -1,4 +1,4 @@
-// Paths for the catalogue's pages. /paintings and an artist's page exist so far;
+// Paths for the catalogue's pages. /paintings, an artist's page and the museum pages exist so far;
 // the others currently land on the 404 page.
 const slug = (s: string) =>
   s
@@ -15,7 +15,7 @@ export const museumPath = (id: string) => `/museums/${id}`;
 
 export const memberPath = (handle: string) => `/members/${encodeURIComponent(handle)}`;
 
-/** Main sections in the site header. Only Paintings has a page yet. */
+/** Main sections in the site header. Artists and Lists have no page yet. */
 export const siteSections = [
   { label: "Paintings", path: "/paintings" },
   { label: "Artists", path: "/artists" },

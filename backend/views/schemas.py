@@ -200,6 +200,13 @@ class MemberPaintingState(BaseModel):
     liked: bool = False
 
 
+class MuseumSeenOut(BaseModel):
+    """Output of GET /api/me/museums/{id}/seen: how many of the museum's paintings the
+    member marked seen in person, out of all it holds in the catalogue."""
+    seen_in_person: int
+    total: int
+
+
 class MemberPaintingStateUpdate(BaseModel):
     """Input of PUT: only the fields sent change. rating null clears it."""
     model_config = ConfigDict(extra="forbid")

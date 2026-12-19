@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from backend.config.db import get_session
 from backend.config.members import CurrentMember, OptionalMember
 from backend.models.models import PaintingList, UserPaintingState
+from backend.repositories.catalogue_repository import CatalogueRepository
 from backend.repositories.member_repository import Conflict, Forbidden, MemberRepository, NotFound
 from backend.repositories.painting_repository import PaintingRepository
 from backend.views.schemas import (
@@ -15,6 +16,7 @@ from backend.views.schemas import (
     ListOut,
     MemberPaintingState,
     MemberPaintingStateUpdate,
+    MuseumSeenOut,
     RatingsOut,
     ReviewCreate,
     ReviewOut,
@@ -68,6 +70,14 @@ def update_my_state(painting_id: PaintingId, body: MemberPaintingStateUpdate, me
         return state_out(repo.update_state(me, painting_id, body.model_dump(exclude_unset=True)))
     except Conflict as e:
         raise HTTPException(409, str(e))
+
+
+@router.get("/me/museums/{museum_id}/seen", response_model=MuseumSeenOut)
+def my_museum_seen(museum_id: str, me: CurrentMember, repo: MemberRepo, session: SessionDep):
+    if CatalogueRepository(session).get_museum(museum_id) is None:
+        raise HTTPException(404, "Museum not found")
+    seen, total = repo.museum_seen_in_person(me, museum_id)
+    return MuseumSeenOut(seen_in_person=seen, total=total)
 
 
 @router.get("/paintings/{painting_id}/reviews", response_model=list[ReviewOut])

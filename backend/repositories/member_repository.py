@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session, selectinload
 from backend.models.models import (
     InteractionType,
     ListItem,
+    Painting,
     PaintingList,
     Review,
     User,
@@ -50,6 +51,22 @@ class MemberRepository:
         )
 
     # ------------------------------------------------------------ state
+
+    def museum_seen_in_person(self, user: User, museum_id: str) -> tuple[int, int]:
+        """(paintings of the museum the member saw in person, paintings the museum has)."""
+        total = self.session.scalar(select(func.count()).select_from(Painting).where(Painting.museum_id == museum_id))
+        seen = self.session.scalar(
+            select(func.count())
+            .select_from(UserPaintingState)
+            .join(Painting, Painting.painting_id == UserPaintingState.painting_id)
+            .where(
+                UserPaintingState.user_id == user.user_id,
+                UserPaintingState.seen.is_(True),
+                UserPaintingState.seen_how == "in-person",
+                Painting.museum_id == museum_id,
+            )
+        )
+        return seen, total
 
     def get_state(self, user: User, painting_id: str) -> UserPaintingState | None:
         return self.session.get(UserPaintingState, (user.user_id, painting_id))

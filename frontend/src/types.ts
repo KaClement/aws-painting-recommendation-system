@@ -23,6 +23,11 @@ export interface Museum {
   address?: string;
 }
 
+/** What a museum's page and the museums index show. */
+export interface MuseumDetails extends Museum {
+  paintingCount: number;
+}
+
 export interface Painting {
   id: string;
   name: string;
