@@ -3,6 +3,7 @@ import { useParams, useSearchParams } from "react-router-dom";
 import PaintingTile from "../components/PaintingTile";
 import SiteNav from "../components/SiteNav";
 import { getArtist, getArtistPaintings, splitLabels } from "../services/artists";
+import { PAINTING_SORTS as SORTS, sortPaintings } from "../paintingSort";
 import type { ArtistDetails, Painting } from "../types";
 import NotFoundPage from "./NotFoundPage";
 import styles from "./ArtistPage.module.css";
@@ -13,28 +14,7 @@ type LoadState =
   | { status: "error" }
   | { status: "ready"; artist: ArtistDetails; paintings: Painting[] };
 
-type SortId = "earliest" | "newest" | "name";
-
-const SORTS: { id: SortId; label: string }[] = [
-  { id: "earliest", label: "Year, earliest first" },
-  { id: "newest", label: "Year, newest first" },
-  { id: "name", label: "Name" },
-];
-
 const decadeOf = (year: number) => Math.floor(year / 10) * 10;
-
-function sortPaintings(paintings: Painting[], sort: SortId): Painting[] {
-  const byName = [...paintings].sort((a, b) => a.name.localeCompare(b.name));
-  if (sort === "name") return byName;
-  const direction = sort === "newest" ? -1 : 1;
-  // Paintings without a year go last either way; ties keep name order (the sort is stable).
-  return byName.sort((a, b) => {
-    if (a.year === b.year) return 0;
-    if (a.year === undefined) return 1;
-    if (b.year === undefined) return -1;
-    return (a.year - b.year) * direction;
-  });
-}
 
 export default function ArtistPage() {
   const { id = "" } = useParams();

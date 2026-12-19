@@ -46,6 +46,26 @@ def test_seen_rating_like_survive_and_leave_events(client, engine):
     ]
 
 
+PRADO = "Q160112"
+
+
+def test_museum_seen_counts_only_in_person_paintings_of_that_museum(client):
+    """The museum page says how many of its paintings the member saw in person."""
+    assert client.get(f"/api/me/museums/{PRADO}/seen").json() == {"seen_in_person": 0, "total": 3}
+    client.put("/api/me/paintings/Q152867", json={"seen": True, "seen_how": "in-person"})  # Prado
+    client.put("/api/me/paintings/Q1173", json={"seen": True, "seen_how": "online"})  # Prado, online
+    client.put("/api/me/paintings/Q1091086", json={"watchlist": True})  # Prado, not seen
+    client.put("/api/me/paintings/Q2736334", json={"seen": True, "seen_how": "in-person"})  # Galdiano
+    assert client.get(f"/api/me/museums/{PRADO}/seen").json() == {"seen_in_person": 1, "total": 3}
+    assert client.get("/api/me/museums/Q386570/seen").json() == {"seen_in_person": 1, "total": 1}
+
+
+def test_museum_seen_needs_sign_in_and_a_known_museum(client, anon_client):
+    assert client.get("/api/me/museums/Q0/seen").status_code == 404
+    client.cookies.clear()
+    assert anon_client.get(f"/api/me/museums/{PRADO}/seen").status_code == 401
+
+
 def test_unchanged_values_append_no_event(client, engine):
     put(client, rating=3, watchlist=True)
     put(client, rating=3, watchlist=True)

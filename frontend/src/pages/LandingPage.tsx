@@ -26,7 +26,7 @@ const features: { icon: IconName; title: string; text: string }[] = [
   {
     icon: "pin",
     title: "Find where it hangs",
-    text: "Every painting links to its museum, with address and opening hours.",
+    text: "Every painting links to its museum, with address.",
   },
 ];
 
