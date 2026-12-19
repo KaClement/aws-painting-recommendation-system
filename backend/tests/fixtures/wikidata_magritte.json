@@ -1,0 +1,1056 @@
+{
+ "paintings": {
+  "Q7836": {
+   "head": {
+    "vars": [
+     "painting",
+     "paintingLabel",
+     "image",
+     "collection",
+     "height",
+     "width",
+     "sitelinks",
+     "creator",
+     "year",
+     "genres",
+     "movements"
+    ]
+   },
+   "results": {
+    "bindings": [
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1061035"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The Treachery of Images"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q57657304"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "60.3"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "81.12"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "32"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1929"
+      },
+      "genres": {
+       "type": "literal",
+       "value": ""
+      },
+      "movements": {
+       "type": "literal",
+       "value": "surrealism"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Magritte%20treachery.jpg"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1061035"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The Treachery of Images"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1641836"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "60.3"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "81.12"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "32"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1929"
+      },
+      "genres": {
+       "type": "literal",
+       "value": ""
+      },
+      "movements": {
+       "type": "literal",
+       "value": "surrealism"
+      },
+      "image": {
+       "type": "uri",
+       "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Magritte%20treachery.jpg"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1151384"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The Son of Man"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/.well-known/genid/d110ada40cea2a451cd2a8ccee7fc869"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "116"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "90"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "24"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1964"
+      },
+      "genres": {
+       "type": "literal",
+       "value": ""
+      },
+      "movements": {
+       "type": "literal",
+       "value": "surrealism"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q663481"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Golconda"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1888308"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "80"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "100.3"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "14"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1953"
+      },
+      "genres": {
+       "type": "literal",
+       "value": ""
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Belgian surrealism"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q2022606"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Not to be Reproduced"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q679527"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "81.3"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "65"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "10"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1937"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "portrait"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "surrealism, Belgian surrealism"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q134533"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The Mysteries of the Horizon"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/.well-known/genid/1e790d49a2e91bae72abf3a454429409"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "65"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "10"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1955"
+      },
+      "genres": {
+       "type": "literal",
+       "value": ""
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Belgian surrealism"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q3230453"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The lovers"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q188740"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "21.375"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "28.875"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "9"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1928"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "figurative art"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "surrealism"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q3230453"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The lovers"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q188740"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "54"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "28.875"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "9"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1928"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "figurative art"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "surrealism"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q3230453"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The lovers"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q188740"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "21.375"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "73.4"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "9"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1928"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "figurative art"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "surrealism"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q3230453"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The lovers"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q188740"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "54"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "73.4"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "9"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1928"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "figurative art"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "surrealism"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q2918824"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The Portrait"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q188740"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "9"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1935"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "still life"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Belgian surrealism"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q3818801"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The Menaced Assassin"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q188740"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "59.25"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "76.875"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "8"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1927"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "interior view"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "surrealism, Belgian surrealism"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q3818801"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The Menaced Assassin"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q188740"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "150.4"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "76.875"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "8"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1927"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "interior view"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "surrealism, Belgian surrealism"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q3818801"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The Menaced Assassin"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q188740"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "59.25"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "195.2"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "8"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1927"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "interior view"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "surrealism, Belgian surrealism"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q3818801"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The Menaced Assassin"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q188740"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "150.4"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "195.2"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "8"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1927"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "interior view"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "surrealism, Belgian surrealism"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1923232"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The Castle of the Pyrenees"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q46815"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "200"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "145"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "8"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1959"
+      },
+      "genres": {
+       "type": "literal",
+       "value": ""
+      },
+      "movements": {
+       "type": "literal",
+       "value": "Belgian surrealism"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q7747550"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The Listening Room"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1888308"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "45.2"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "55.2"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "7"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1952"
+      },
+      "genres": {
+       "type": "literal",
+       "value": ""
+      },
+      "movements": {
+       "type": "literal",
+       "value": ""
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q7805163"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "Time Transfixed"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q239303"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "6"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1938"
+      },
+      "genres": {
+       "type": "literal",
+       "value": ""
+      },
+      "movements": {
+       "type": "literal",
+       "value": "surrealism"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q15355687"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The Telescope"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1888308"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "176.1"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "114.9"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "6"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1963"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "interior view, marine art"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "surrealism"
+      }
+     },
+     {
+      "painting": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q22043538"
+      },
+      "paintingLabel": {
+       "xml:lang": "en",
+       "type": "literal",
+       "value": "The Sixteenth of September"
+      },
+      "collection": {
+       "type": "uri",
+       "value": "http://www.wikidata.org/entity/Q1471477"
+      },
+      "height": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "115"
+      },
+      "width": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+       "type": "literal",
+       "value": "88"
+      },
+      "sitelinks": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "6"
+      },
+      "year": {
+       "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+       "type": "literal",
+       "value": "1956"
+      },
+      "genres": {
+       "type": "literal",
+       "value": "landscape painting, nocturne"
+      },
+      "movements": {
+       "type": "literal",
+       "value": "surrealism"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "artists": {
+  "head": {
+   "vars": [
+    "artist",
+    "artistLabel",
+    "given",
+    "family",
+    "nationality",
+    "movements",
+    "birthYear",
+    "deathYear"
+   ]
+  },
+  "results": {
+   "bindings": [
+    {
+     "artist": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q7836"
+     },
+     "artistLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "René Magritte"
+     },
+     "given": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "François"
+     },
+     "nationality": {
+      "type": "literal",
+      "value": "Belgium"
+     },
+     "movements": {
+      "type": "literal",
+      "value": "Belgian surrealism"
+     },
+     "birthYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1898"
+     },
+     "deathYear": {
+      "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+      "type": "literal",
+      "value": "1967"
+     }
+    }
+   ]
+  }
+ },
+ "museums": {
+  "head": {
+   "vars": [
+    "museum",
+    "museumLabel",
+    "addr",
+    "city",
+    "country"
+   ]
+  },
+  "results": {
+   "bindings": [
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q188740"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Museum of Modern Art"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Manhattan"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "United States"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1888308"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Menil Collection"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Houston"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "United States"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q57657304"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Mr. and Mrs. William Preston Harrison Collection"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Los Angeles"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "United States"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q679527"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Museum Boijmans Van Beuningen"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Rotterdam"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Netherlands"
+     },
+     "addr": {
+      "xml:lang": "nl",
+      "type": "literal",
+      "value": "Museumpark 18"
+     }
+    },
+    {
+     "museum": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q46815"
+     },
+     "museumLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Israel Museum"
+     },
+     "city": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Jerusalem"
+     },
+     "country": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Israel"
+     },
+     "addr": {
+      "xml:lang": "und",
+      "type": "literal",
+      "value": "Derech Ruppin 11"
+     }
+    }
+   ]
+  }
+ },
+ "commons": {
+  "Magritte treachery.jpg": {
+   "status": 404,
+   "content-type": "text/html; charset=UTF-8"
+  }
+ }
+}
